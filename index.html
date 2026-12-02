@@ -1,1008 +1,120 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Khôi & Thư — Hà Nội · Ninh Bình 2026</title>
-<meta name="description" content="Hành trình Hà Nội – Ninh Bình của Khôi & Thư, 18–22.11.2026.">
-<meta name="theme-color" content="#1D1730">
-<link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Five Days, One Autumn — Khôi & Thư</title>
+<meta name="description" content="Hà Nội · Ninh Bình, 18–22.11.2026">
+<meta property="og:title" content="Five Days, One Autumn"><meta property="og:description" content="Hà Nội · Ninh Bình — Khôi & Thư, 18–22.11.2026">
+<meta property="og:image" content="assets/film/trailer.jpg"><meta name="theme-color" content="#0e0d0b">
+<link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-:root{
-  --bg:#FAF8FD; --bg2:#F3EEFB; --ink:#1D1730; --ink2:#5F5876; --ink3:#8C86A0; --line:rgba(29,23,48,.1);
-  --lav:#9B84E0; --lav2:#C9B8F2; --soft:#ECE4FB; --deep:#5E45A8; --plum:#2A2045; --rose:#E9CFE0;
-  --r:22px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
-  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);color:var(--ink);background:var(--bg);overflow-x:hidden;line-height:1.6;font-weight:400}
-img,video,svg{display:block;max-width:100%}
+:root{--bg:#0e0d0b;--ink:#efe8dc;--mute:#a59d90;--line:rgba(239,232,220,.14);--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.01em}
+.cap{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
 a{color:inherit}
-button{font:inherit;color:inherit}
-::selection{background:var(--lav2);color:var(--ink)}
-.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
-  radial-gradient(60vw 50vh at 0% 10%,rgba(201,184,242,.45),transparent 70%),
-  radial-gradient(50vw 50vh at 100% 40%,rgba(233,207,224,.45),transparent 70%),
-  radial-gradient(60vw 50vh at 30% 100%,rgba(206,212,250,.5),transparent 70%),var(--bg)}
-.glass{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.38));
-  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
-  border:1px solid rgba(255,255,255,.75);border-radius:var(--r);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(29,23,48,.04),0 16px 40px -24px rgba(46,30,100,.35);isolation:isolate}
-.glass.dark{background:linear-gradient(150deg,rgba(30,22,52,.55),rgba(30,22,52,.3));border-color:rgba(255,255,255,.16);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px -20px rgba(0,0,0,.5)}
-.wrap{width:min(1200px,90vw);margin:0 auto}
-.eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--deep);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
-.h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.01em;margin-top:16px}
-.h2 em{font-style:italic;color:var(--deep)}
-.lead{font-size:clamp(1rem,1.4vw,1.12rem);color:var(--ink2);max-width:58ch;margin-top:18px;font-weight:300}
-.pad{padding:clamp(90px,12vw,160px) 0}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:.74rem;font-weight:500;color:var(--ink2);border:1px solid var(--line);background:rgba(255,255,255,.6);white-space:nowrap}
-.num{font-variant-numeric:tabular-nums}
-.topnav{position:fixed;top:calc(16px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:2px;padding:6px 8px 6px 6px;border-radius:99px}
-.topnav .brand{display:flex;align-items:center;gap:10px;padding-right:16px;margin-right:8px;border-right:1px solid var(--line);text-decoration:none}
-.topnav .brand img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px #fff}
-.topnav .brand span{font-family:var(--serif);font-size:1.15rem;font-weight:600;white-space:nowrap}
-.topnav a.l{padding:8px 12px;border-radius:99px;font-size:.82rem;font-weight:500;text-decoration:none;color:var(--ink2);transition:.25s;white-space:nowrap}
-.topnav a.l.on,.topnav a.l:hover{background:var(--ink);color:#fff}
-.tabbar{display:none}
-@media (max-width:900px){
-  .topnav{display:none}
-  .mbrand{position:fixed;top:calc(12px + var(--safe-t));left:12px;z-index:50;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:99px;text-decoration:none}
-  .mbrand img{width:30px;height:30px;border-radius:50%}
-  .mbrand span{font-family:var(--serif);font-weight:600;font-size:1.05rem}
-  .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:50;padding:6px;border-radius:28px}
-  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;border-radius:22px;text-decoration:none;font-size:.62rem;font-weight:600;color:var(--ink2);transition:.25s}
-  .tabbar a svg{width:21px;height:21px}
-  .tabbar a.on{background:var(--ink);color:#fff}
-}
-@media (min-width:901px){.mbrand{display:none}}
-.progress{position:fixed;top:0;left:0;height:2px;z-index:60;background:linear-gradient(90deg,var(--lav),var(--deep));width:0}
-.ph{position:relative;overflow:hidden;background:var(--plum)}
-.ph > svg.fb,.ph > img,.ph > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph > img{transition:opacity .8s}
-.ph > img.loading{opacity:0}
-.credit{position:absolute;right:10px;bottom:8px;z-index:3;font-size:.6rem;color:rgba(255,255,255,.7);text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
-.hero{position:relative;height:100svh;min-height:640px;color:#fff;overflow:hidden}
-.hero .ph{position:absolute;inset:0}
-.hero .ph::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(20,14,40,.45) 0%,rgba(20,14,40,.1) 35%,rgba(20,14,40,.25) 60%,rgba(20,14,40,.85) 100%)}
-.hero-in{position:absolute;z-index:3;left:0;right:0;bottom:clamp(110px,14vh,150px)}
-.hero .kick{font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;font-weight:500;opacity:.9}
-.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,10vw,9.5rem);line-height:.92;letter-spacing:-.02em;margin:18px 0 22px}
-.hero h1 em{font-style:italic;color:#D9CBFA}
-.hero .row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
-.hero .by{font-size:1rem;font-weight:300;max-width:38ch;opacity:.92}
-.cd{display:flex;gap:6px;padding:8px;border-radius:20px}
-.cd div{min-width:64px;text-align:center;padding:8px 6px}
-.cd b{display:block;font-family:var(--serif);font-size:2.1rem;font-weight:600;line-height:1}
-.cd span{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
-.cd-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:8px;text-align:right}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top}
-.split .w > span{display:inline-block}
-.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,7vw,100px);align-items:center}
-@media (max-width:900px){.intro{grid-template-columns:1fr}}
-.facts4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:1px solid var(--line)}
-.facts4 div{padding:22px 12px 0 0;border-right:1px solid var(--line);margin-right:12px}
-.facts4 div:last-child{border:0}
-.facts4 b{display:block;font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:500;line-height:1}
-.facts4 span{font-size:.78rem;color:var(--ink2)}
-@media (max-width:560px){.facts4{grid-template-columns:repeat(2,1fr)}.facts4 div:nth-child(2){border:0}.facts4 div{padding-bottom:16px}}
-.people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-.person{padding:16px 18px;border-radius:18px}
-.person small{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
-.person b{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.1}
-.person p{font-size:.84rem;color:var(--ink2)}
-.frame{position:relative}
-.frame .art{border-radius:28px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 40px 80px -40px rgba(46,30,100,.55)}
-.frame .art img{width:100%;height:100%;object-fit:cover}
-.frame .clip{position:absolute;left:-12%;bottom:-8%;width:46%;aspect-ratio:9/12;border-radius:20px;overflow:hidden;border:5px solid #fff;box-shadow:0 30px 60px -25px rgba(46,30,100,.6)}
-.frame .clip video{width:100%;height:100%;object-fit:cover}
-.frame .tag{position:absolute;right:-10px;top:24px;padding:10px 14px;border-radius:16px;font-size:.78rem}
-.frame .tag b{font-family:var(--serif);font-size:1.1rem;display:block}
-@media (max-width:900px){.frame{margin:0 6% 40px}.frame .clip{left:-6%}}
-.route{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
-@media (max-width:900px){.route{grid-template-columns:1fr}}
-.legs{margin-top:34px;border-top:1px solid var(--line)}
-.leg{display:grid;grid-template-columns:80px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.leg .d{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--deep)}
-.leg b{display:block;font-weight:600;font-size:.98rem}
-.leg small{color:var(--ink2);font-size:.84rem}
-.leg i{font-style:normal;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.map{padding:18px;border-radius:30px}
-.interlude{position:relative;height:92vh;min-height:560px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
-.interlude .ph{position:absolute;inset:-12% 0}
-.interlude .ph::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(20,14,40,.35),rgba(20,14,40,.55))}
-.interlude .t{position:relative;z-index:3;padding:0 6vw}
-.interlude .big{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(4rem,14vw,12rem);line-height:.9}
-.interlude p{letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;opacity:.9}
-.interlude q{display:block;font-family:var(--serif);font-size:clamp(1.2rem,2.2vw,1.6rem);font-style:italic;max-width:34ch;margin:22px auto 0;opacity:.92;quotes:none}
-.glance{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:44px}
-@media (max-width:1000px){.glance{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.glance::-webkit-scrollbar{display:none}.glance>*{scroll-snap-align:start}}
-.gday{padding:20px;border-radius:22px;cursor:pointer;text-align:left;transition:transform .35s}
-.gday:hover{transform:translateY(-4px)}
-.gday .dt{display:flex;justify-content:space-between;align-items:baseline}
-.gday .dt b{font-family:var(--serif);font-size:2.4rem;font-weight:600;line-height:1}
-.gday .dt span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
-.gday h4{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.15;margin:10px 0 10px}
-.gday ul{list-style:none;display:grid;gap:5px;font-size:.82rem;color:var(--ink2)}
-.gday li::before{content:"— ";color:var(--lav)}
-.gday .sleep{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.74rem;color:var(--ink3)}
-.seg{display:flex;gap:4px;padding:5px;border-radius:99px;overflow-x:auto;scrollbar-width:none;margin:46px 0 28px;width:fit-content;max-width:100%}
-.seg::-webkit-scrollbar{display:none}
-.seg button{border:0;background:transparent;padding:10px 18px;border-radius:99px;cursor:pointer;color:var(--ink2);white-space:nowrap;font-size:.86rem;font-weight:500;transition:.3s}
-.seg button b{font-weight:700;margin-right:6px}
-.seg button.on{background:var(--ink);color:#fff}
-.day{display:none}.day.on{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
-@media (max-width:960px){.day.on{grid-template-columns:1fr}}
-.summary{position:sticky;top:96px;padding:26px;border-radius:26px}
-@media (max-width:960px){.summary{position:relative;top:0}}
-.summary .k{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--deep);font-weight:600}
-.summary h3{font-family:var(--serif);font-size:2.1rem;font-weight:600;line-height:1.05;margin:8px 0 6px}
-.summary .dsub{font-size:.88rem;color:var(--ink2)}
-.summary dl{margin-top:20px;border-top:1px solid var(--line)}
-.summary dl div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.86rem}
-.summary dt{color:var(--ink3);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
-.summary dd{font-weight:500}
-.summary .hl{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
-.stop{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
-.stop:first-child{padding-top:4px}
-.stop .t{font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1.1}
-.stop.key .t{color:var(--deep)}
-.stop h4{font-size:1rem;font-weight:600;line-height:1.35}
-.stop.key h4::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lav);margin-left:8px;vertical-align:middle}
-.stop p{color:var(--ink2);font-size:.9rem;margin-top:3px;font-weight:300}
-.stop .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.stop .links a{font-size:.74rem;font-weight:500;color:var(--deep);text-decoration:none;padding:4px 11px;border-radius:99px;border:1px solid rgba(94,69,168,.25);transition:.25s}
-.stop .links a:hover{background:var(--deep);color:#fff}
-.places{background:var(--plum);color:#fff;overflow:hidden}
-.places .eyebrow{color:var(--lav2)}
-.places .h2 em{color:#D9CBFA}
-.places .lead{color:rgba(255,255,255,.7)}
-.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.ctrls{display:flex;gap:8px}
-.ctrls button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);cursor:pointer;display:grid;place-items:center;transition:.25s;color:#fff}
-.ctrls button:hover{background:#fff;color:var(--plum)}
-.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 5vw 10px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;outline:none}
-.rail::-webkit-scrollbar{display:none}
-.rail.drag{cursor:grabbing;scroll-snap-type:none}
-.rail.drag *{pointer-events:none}
-.card{flex:none;width:min(560px,82vw);scroll-snap-align:center;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);user-select:none}
-.card .ph{aspect-ratio:4/3.1}
-.card .ph::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 45%,rgba(20,14,40,.88));pointer-events:none}
-.card .over{position:absolute;z-index:3;left:24px;right:24px;bottom:20px}
-.card .idx{font-size:.72rem;letter-spacing:.2em;color:rgba(255,255,255,.75)}
-.card h3{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:500;line-height:1}
-.card .kick{font-size:.84rem;color:rgba(255,255,255,.8);margin-top:4px}
-.thumbs{position:absolute;z-index:4;top:16px;right:16px;display:flex;gap:6px}
-.thumbs button{width:44px;height:44px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.5);cursor:pointer;padding:0;background:#333;opacity:.75;transition:.25s}
-.thumbs button.on{border-color:#fff;opacity:1}
-.thumbs button img{width:100%;height:100%;object-fit:cover}
-.card .body{padding:20px 24px 24px}
-.card .body p{font-size:.92rem;color:rgba(255,255,255,.78);font-weight:300}
-.kv{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 14px;border-top:1px solid rgba(255,255,255,.12)}
-.kv div{padding:12px 10px 0 0}
-.kv small{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.kv b{font-size:.9rem;font-weight:500}
-.card .tip{font-size:.84rem;color:#E5DAFF;border-left:2px solid var(--lav);padding-left:12px}
-.card .tip + a{display:inline-block;margin-top:14px;font-size:.78rem;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
-.scrub{display:flex;align-items:center;gap:18px;padding:26px 0 0;width:min(1200px,90vw);margin:0 auto}
-.scrub .count{font-family:var(--serif);font-size:1.4rem;min-width:72px}
-.scrub .count b{font-weight:600}
-.range{-webkit-appearance:none;appearance:none;flex:1;height:30px;background:transparent;cursor:pointer}
-.range::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.2) var(--p,0%));border-radius:2px}
-.range::-moz-range-track{height:2px;background:rgba(255,255,255,.2)}
-.range::-moz-range-progress{height:2px;background:#fff}
-.range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-10px;background:#fff;box-shadow:0 0 0 6px rgba(201,184,242,.35),0 4px 12px rgba(0,0,0,.4)}
-.range::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(201,184,242,.35)}
-.drag-hint{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);white-space:nowrap}
-@media (max-width:560px){.drag-hint{display:none}}
-.filter{display:flex;gap:6px;flex-wrap:wrap;margin-top:30px}
-.filter button{border:1px solid var(--line);background:rgba(255,255,255,.6);padding:8px 16px;border-radius:99px;cursor:pointer;font-size:.84rem;font-weight:500;color:var(--ink2);transition:.25s}
-.filter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.menu{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
-@media (max-width:860px){.menu{grid-template-columns:1fr}}
-.dish{display:grid;grid-template-columns:44px 1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
-.dish .n{font-family:var(--serif);font-size:1.3rem;color:var(--lav)}
-.dish h4{font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1.15}
-.dish .w{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);font-weight:600;margin:3px 0 4px}
-.dish p{font-size:.88rem;color:var(--ink2);font-weight:300}
-.dish a{font-size:.74rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:5px 11px;border-radius:99px;white-space:nowrap;transition:.25s}
-.dish a:hover{background:var(--ink);color:#fff}
-.dep{background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2) 80%,var(--bg))}
-.passes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:46px 0}
-@media (max-width:1000px){.passes{grid-template-columns:1fr}}
-.pass{border-radius:24px;overflow:hidden}
-.pass .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border-bottom:1px dashed var(--line)}
-.pass .top span{color:var(--deep)}
-.pass .mid{display:flex;justify-content:space-between;align-items:center;padding:20px}
-.pass .code{font-family:var(--serif);font-size:2.8rem;font-weight:600;line-height:1}
-.pass .mid small{display:block;font-size:.74rem;color:var(--ink2)}
-.pass .line{flex:1;margin:0 14px;height:1px;background:repeating-linear-gradient(90deg,var(--lav) 0 6px,transparent 6px 12px);position:relative}
-.pass .line svg{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);background:#fff;border-radius:50%;padding:3px;color:var(--deep)}
-.pass .bot{display:grid;grid-template-columns:repeat(4,1fr);padding:0 20px 18px;gap:8px}
-.pass .bot small{display:block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.pass .bot b{font-size:.92rem;font-weight:600}
-.pass .foot{padding:12px 20px;font-size:.76rem;color:var(--ink2);background:rgba(255,255,255,.4);border-top:1px solid var(--line)}
-.planner{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
-@media (max-width:1000px){.planner{grid-template-columns:1fr}}
-.calc{padding:26px;border-radius:26px;position:sticky;top:96px}
-@media (max-width:1000px){.calc{position:relative;top:0}}
-.calc label{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px;font-weight:600}
-.calc select,.calc input{width:100%;font:inherit;font-size:.92rem;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--ink);margin-bottom:16px}
-.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tline{margin-top:6px;border-left:1px solid var(--line);padding-left:18px}
-.tline div{position:relative;display:flex;justify-content:space-between;padding:9px 0;font-size:.9rem}
-.tline div::before{content:"";position:absolute;left:-22.5px;top:15px;width:8px;height:8px;border-radius:50%;background:#fff;border:1.5px solid var(--lav)}
-.tline div.hl{font-weight:600;color:var(--deep)}
-.tline div.hl::before{background:var(--deep);border-color:var(--deep)}
-.tline b{font-family:var(--serif);font-size:1.3rem;font-weight:600}
-.steps{display:grid;gap:10px}
-.step{border-radius:20px}
-.step summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr 20px;gap:12px;align-items:center;padding:18px 20px}
-.step summary::-webkit-details-marker{display:none}
-.step .n{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--lav)}
-.step summary b{font-weight:600;font-size:.96rem}
-.step summary small{display:block;font-size:.74rem;color:var(--ink3);font-weight:500}
-.step .chev{transition:.3s;color:var(--ink3)}
-.step[open] .chev{transform:rotate(45deg)}
-.step .c{padding:0 22px 20px 76px;font-size:.9rem;color:var(--ink2)}
-@media (max-width:560px){.step .c{padding-left:22px}}
-.step .c ul{padding-left:1em;display:grid;gap:6px}
-.step .c strong{color:var(--ink);font-weight:600}
-.check{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:22px}
-.check label{display:flex;gap:12px;align-items:center;padding:13px 16px;border-radius:16px;cursor:pointer;font-size:.88rem}
-.check input{appearance:none;width:20px;height:20px;flex:none;border-radius:6px;border:1.5px solid var(--lav);background:#fff;display:grid;place-items:center;transition:.2s}
-.check input:checked{background:var(--ink);border-color:var(--ink)}
-.check input:checked::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.check label:has(input:checked) span{color:var(--ink3);text-decoration:line-through}
-.pbar{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:.8rem;color:var(--ink2)}
-.pbar div{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-.pbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .5s}
-.album{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:44px}
-@media (max-width:900px){.album{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}}
-.album figure{position:relative;border-radius:20px;overflow:hidden;background:var(--soft)}
-.album figure img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
-.album figure:hover img{transform:scale(1.04)}
-.album figcaption{position:absolute;left:12px;bottom:10px;font-size:.74rem;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.album .tall{grid-row:span 2}.album .wide{grid-column:span 2}
-.slot{border:1px dashed rgba(94,69,168,.35);background:rgba(255,255,255,.4)!important;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
-.slot b{font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1.15}
-.slot small{font-size:.72rem;color:var(--ink3)}
-.slot.filled{padding:0;border-style:solid}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;font-weight:500;font-size:.88rem;text-decoration:none;border:0;cursor:pointer;color:#fff;background:var(--ink);transition:.25s}
-.btn:hover{background:var(--deep)}
-.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin-top:40px;border-top:1px solid var(--line)}
-.addr{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
-.addr small{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);font-weight:600}
-.addr b{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:600;margin:4px 0 2px}
-.addr p{font-size:.84rem;color:var(--ink2)}
-.addr a{font-size:.76rem;display:inline-block;margin-top:8px}
-.weather{margin-top:30px;padding:20px 22px;border-radius:20px;font-size:.9rem;color:var(--ink2);display:flex;gap:16px;align-items:flex-start}
-.weather svg{flex:none}
-.weather b{color:var(--ink)}
-footer{background:var(--plum);color:#fff;padding:90px 0 calc(130px + var(--safe-b))}
-footer .sig{display:flex;align-items:center;gap:18px}
-footer .sig img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
-footer .sig b{font-family:var(--serif);font-size:2.2rem;font-weight:500;line-height:1}
-footer .sig span{font-size:.8rem;opacity:.7;letter-spacing:.14em;text-transform:uppercase}
-footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px;font-size:.76rem;color:rgba(255,255,255,.62);line-height:1.7}
-@media (max-width:800px){footer .cols{grid-template-columns:1fr}}
-footer .cols h5{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:10px;font-weight:600}
-footer a{color:rgba(255,255,255,.85)}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);cursor:pointer;transition:opacity 1.2s ease,visibility 1.2s}
+#gate.off{opacity:0;visibility:hidden}
+#gate .in{text-align:center;padding:24px}
+#gate h1{font-size:clamp(40px,9vw,92px);line-height:1;font-style:italic}
+#gate p{margin-top:22px}
+#gate .tap{margin-top:46px;display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:12px 22px;font-size:13px;letter-spacing:.12em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,11,.1) 40%,var(--bg))}
+.hero .t{position:relative;z-index:2;padding:0 7vw 12vh;max-width:900px}
+.hero h2{font-size:clamp(46px,10vw,120px);line-height:.95;margin:14px 0 18px}
+.hero h2 i{display:block}
+.scroll{position:absolute;z-index:2;bottom:28px;right:7vw;writing-mode:vertical-rl}
+/* chapters */
+.ch{padding:16vh 7vw 6vh;max-width:1240px;margin:0 auto}
+.ch .head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:34px}
+.ch .no{font-size:clamp(70px,14vw,150px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(239,232,220,.35);grid-row:span 2}
+.ch h3{font-size:clamp(34px,6vw,64px);line-height:1.02}
+.ch .lede{max-width:560px;color:#d8d0c3;font-size:17px;margin-bottom:34px}
+.row{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:28px;align-items:start}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+.reel{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;cursor:pointer;background:#1a1815;max-width:340px}
+.reel img,.reel video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+.reel:hover img{transform:scale(1.04)}
+.play{position:absolute;inset:auto 16px 16px 16px;display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.06em}
+.play b{width:46px;height:46px;border-radius:50%;background:rgba(239,232,220,.92);display:grid;place-items:center;color:#111;font-size:15px}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.play{z-index:2}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{height:min(62vh,520px);width:auto;border-radius:var(--r);scroll-snap-align:start;cursor:zoom-in;flex:none;background:#1a1815}
+@media(max-width:760px){.gal img{height:56vh}}
+.hint{margin-top:10px}
+/* film */
+.film{padding:18vh 7vw;text-align:center}
+.film h3{font-size:clamp(40px,8vw,96px);font-style:italic;line-height:1}
+.film p{max-width:520px;margin:18px auto 40px;color:#d8d0c3}
+.film .reel{margin:0 auto;max-width:380px}
+.end{padding:14vh 7vw 18vh;text-align:center;border-top:1px solid var(--line)}
+.end .serif{font-size:clamp(28px,5vw,48px);font-style:italic}
+.end .cap{margin-top:28px;line-height:2.2}
+/* modal */
+#modal{position:fixed;inset:0;z-index:60;background:rgba(5,5,4,.96);display:none;align-items:center;justify-content:center}
+#modal.on{display:flex}
+#modal video{max-height:100svh;max-width:100vw;aspect-ratio:9/16;border-radius:10px;background:#000}
+#modal img{max-height:92svh;max-width:94vw;border-radius:10px}
+#x{position:absolute;top:max(16px,env(safe-area-inset-top));right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(14,13,11,.6);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+/* music */
+#mu{position:fixed;z-index:40;right:18px;bottom:max(18px,env(safe-area-inset-bottom));height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:rgba(14,13,11,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);display:flex;align-items:center;gap:10px;font:400 12px "Be Vietnam Pro";letter-spacing:.08em;cursor:pointer}
+#mu .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+#mu .eq i{width:2px;background:var(--ink);height:4px}
+#mu.on .eq i{animation:eq 1s infinite ease-in-out}#mu.on .eq i:nth-child(2){animation-delay:.2s}#mu.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:14px}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s ease}.rv.in{opacity:1;transform:none}
+</style></head><body>
+<div id="gate"><div class="in"><div class="cap">Khôi &amp; Thư</div><h1 class="serif">Five Days,<br>One Autumn</h1><p class="cap">Hà Nội · Ninh Bình — 18–22.11.2026</p><div class="tap"><span class="dot"></span>Chạm để bắt đầu</div></div></div>
 
-/* ---------- Lookbook ---------- */
-.look-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:34px 0 26px;padding-bottom:4px}
-.look-tabs::-webkit-scrollbar{display:none}
-.look-tabs button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.6);padding:9px 16px;border-radius:99px;cursor:pointer;font-size:.86rem;font-weight:500;color:var(--ink2);transition:.25s;white-space:nowrap}
-.look-tabs button b{font-weight:600;color:var(--ink3);margin-left:6px;font-size:.74rem}
-.look-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.look-tabs button.on b{color:var(--lav2)}
-.look{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
-@media (max-width:1000px){.look{grid-template-columns:1fr}}
-.mason{columns:3 220px;column-gap:10px}
-.tile{position:relative;break-inside:avoid;margin-bottom:10px;border-radius:16px;overflow:hidden;cursor:zoom-in;background:linear-gradient(135deg,var(--soft),var(--rose));min-height:120px}
-.tile img{width:100%;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s}
-.tile img.loading{opacity:0;min-height:200px}
-.tile:hover img{transform:scale(1.04)}
-.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 9px;font-size:.74rem;color:#fff;background:linear-gradient(transparent,rgba(20,14,40,.75));opacity:0;transition:.3s}
-.tile:hover figcaption{opacity:1}
-@media (hover:none){.tile figcaption{opacity:1}}
-.tile.err{cursor:default;min-height:160px;display:flex;align-items:flex-end}
-.tile.err figcaption{opacity:1;position:static;background:none;color:var(--ink2);padding:14px}
-.style{padding:24px;border-radius:26px;position:sticky;top:96px}
-@media (max-width:1000px){.style{position:relative;top:0}}
-.style h3{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1}
-.style .mood{font-size:.86rem;color:var(--ink2);margin:6px 0 16px}
-.style h5{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--deep);font-weight:600;margin:18px 0 8px}
-.sw{display:flex;gap:6px}
-.sw span{flex:1;height:54px;border-radius:12px;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.sw span i{position:absolute;left:6px;bottom:4px;font-style:normal;font-size:.58rem;letter-spacing:.04em;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.duo{display:grid;gap:10px}
-.who{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}
-.who .dots{display:flex;flex-direction:column;gap:4px;align-items:center;padding-top:2px}
-.who .dots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.who b{font-size:.82rem;font-weight:600}
-.who p{font-size:.84rem;color:var(--ink2);margin-top:2px}
-.style ul{list-style:none;display:grid;gap:6px;font-size:.84rem;color:var(--ink2)}
-.style ul li{padding-left:16px;position:relative}
-.style ul li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--lav)}
-.style ul.no li::before{background:#E58F9B}
-.look-note{margin-top:14px;font-size:.76rem;color:var(--ink3)}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(14,10,28,.94);display:none;flex-direction:column;color:#fff}
-.lb.on{display:flex}
-.lb .stage{flex:1;display:grid;place-items:center;position:relative;overflow:hidden;touch-action:pan-y}
-.lb .stage img{max-width:94vw;max-height:78vh;object-fit:contain;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.5);transition:opacity .3s}
-.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px calc(14px + var(--safe-b));font-size:.84rem}
-.lb .bar a{color:rgba(255,255,255,.7)}
-.lb .top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + var(--safe-t)) 16px 0}
-.lb button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center}
-.lb .nav{position:absolute;top:50%;transform:translateY(-50%)}
-.lb .nav.l{left:16px}.lb .nav.r{right:16px}
-@media (max-width:700px){.lb .nav{display:none}}
-.lb .strip{display:flex;gap:6px;overflow-x:auto;padding:0 20px 10px;scrollbar-width:none}
-.lb .strip img{width:64px;height:48px;object-fit:cover;border-radius:8px;opacity:.45;cursor:pointer;flex:none;border:2px solid transparent}
-.lb .strip img.on{opacity:1;border-color:#fff}
-.card .more{display:inline-block;margin:14px 0 0 14px;font-size:.78rem;color:#D9CBFA;text-decoration:none;border-bottom:1px solid rgba(217,203,250,.4);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;padding:0}
-
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="ambient"></div>
-<div class="progress" id="progress"></div>
-
-<nav class="topnav glass" aria-label="Điều hướng">
-  <a class="brand" href="#home"><img src="assets/logo.png" alt="Logo Khôi & Thư"><span>Khôi & Thư</span></a>
-  <a class="l" href="#journey">Hành trình</a><a class="l" href="#plan">Lịch trình</a><a class="l" href="#places">Điểm đến</a><a class="l" href="#look">Lookbook</a><a class="l" href="#food">Ăn uống</a><a class="l" href="#depart">Khởi hành</a><a class="l" href="#album">Album</a>
-</nav>
-<a class="mbrand glass" href="#home"><img src="assets/logo.png" alt=""><span>Khôi & Thư</span></a>
-<nav class="tabbar glass" aria-label="Điều hướng mobile">
-  <a href="#home" data-s="home,journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
-  <a href="#plan" data-s="glance,plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Lịch trình</a>
-  <a href="#places" data-s="places,look,food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l6-11 4 6 3-4 7 9z"/></svg>Điểm đến</a>
-  <a href="#depart" data-s="depart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Khởi hành</a>
-  <a href="#album" data-s="album,book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg>Album</a>
-</nav>
-
-<header class="hero" id="home">
-  <div class="ph" id="heroPh">
-    <video autoplay muted loop playsinline poster="assets/poster.jpg" src="assets/clip.mp4"></video>
-    <img data-photo="hero" alt="Hoàng hôn trên cánh đồng Ninh Hải, Ninh Bình" class="loading">
-    <span class="credit" data-credit></span>
-  </div>
-  <div class="hero-in wrap">
-    <div class="kick">Hà Nội — Ninh Bình · 18—22.11.2026</div>
-    <h1 class="split" id="heroTitle">Năm ngày <em>cuối thu</em><br>phương Bắc</h1>
-    <div class="row">
-      <p class="by">Hành trình của Khôi & Thư: núi đá vôi, những con đò xuyên hang và một buổi sáng cà phê bên Hồ Gươm.</p>
-      <div>
-        <div class="cd glass dark"><div><b class="num" id="cd-d">00</b><span>Ngày</span></div><div><b class="num" id="cd-h">00</b><span>Giờ</span></div><div><b class="num" id="cd-m">00</b><span>Phút</span></div><div><b class="num" id="cd-s">00</b><span>Giây</span></div></div>
-        <div class="cd-label" id="cd-label">tới giờ cất cánh · VN254</div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section class="pad" id="journey">
-  <div class="wrap intro">
-    <div>
-      <div class="eyebrow rv">The Journey</div>
-      <h2 class="h2 rv">Lần đầu ra Bắc,<br><em>cùng nhau.</em></h2>
-      <p class="lead rv">Một chuyến đi được lên kế hoạch từng giờ — để hai người chỉ việc tận hưởng. Trang này là lịch trình trong chuyến đi, và sẽ trở thành album sau khi trở về.</p>
-      <div class="facts4 rv">
-        <div><b class="num" data-count="5">5</b><span>ngày</span></div>
-        <div><b class="num" data-count="2">2</b><span>thành phố</span></div>
-        <div><b class="num" data-count="5">5</b><span>điểm Ninh Bình</span></div>
-        <div><b class="num" data-count="2300" data-prefix="≈">≈2.300</b><span>km bay khứ hồi</span></div>
-      </div>
-      <div class="people rv">
-        <div class="person glass"><small>Khôi</small><b>17:00 · 18.11</b><p>VN254, SGN T3 → HAN T1</p></div>
-        <div class="person glass"><small>Thư</small><b>23:00 · 18.11</b><p>Hội ngộ ở Hà Nội lúc nửa đêm</p></div>
-      </div>
-    </div>
-    <div class="frame rv">
-      <div class="art"><img src="assets/illus.jpg" alt="Hình minh hoạ Khôi và Thư ở quán cà phê"></div>
-      <div class="clip"><video autoplay muted loop playsinline poster="assets/poster.jpg" src="assets/clip.mp4"></video></div>
-      <div class="tag glass"><b>Ninh Bình</b>19 → 21.11</div>
-    </div>
-  </div>
-</section>
-
-<section class="pad" style="padding-top:0">
-  <div class="wrap route">
-    <div>
-      <div class="eyebrow rv">Route</div>
-      <h2 class="h2 rv">Sài Gòn → Hà Nội<br>→ <em>Ninh Bình</em></h2>
-      <div class="legs">
-        <div class="leg rv"><span class="d">18.11</span><div><b>Bay ra Hà Nội</b><small>VN254 · 17:00 → 19:10 · Boeing 787</small></div><i>Bay</i></div>
-        <div class="leg rv"><span class="d">19.11</span><div><b>Hà Nội → Ninh Bình</b><small>Xe 09:00 KĐT Đồng Tàu → 10:30 Bích Đào</small></div><i>Xe</i></div>
-        <div class="leg rv"><span class="d">19–21</span><div><b>Hai đêm ở Tam Cốc</b><small>Tam Coc Catalina Hotel</small></div><i>Nghỉ</i></div>
-        <div class="leg rv"><span class="d">21.11</span><div><b>Về Hà Nội · tiệc cưới Ruby</b><small>Xe 13:00 · Maison Nhã, Tây Hồ</small></div><i>Xe</i></div>
-        <div class="leg rv"><span class="d">22.11</span><div><b>Bay về Sài Gòn</b><small>VN231 · 18:30 → 20:45</small></div><i>Bay</i></div>
-      </div>
-    </div>
-    <div class="map glass rv">
-      <svg viewBox="0 0 420 560" id="routeSvg" role="img" aria-label="Bản đồ minh hoạ hành trình">
-        <defs><linearGradient id="rg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C9B8F2"/><stop offset="1" stop-color="#5E45A8"/></linearGradient></defs>
-        <path d="M170 40c40 10 70 30 60 70-8 30-50 40-46 80 4 40 60 60 80 110 18 46 10 90-20 130-24 32-60 50-96 70" fill="none" stroke="rgba(94,69,168,.08)" stroke-width="40" stroke-linecap="round"/>
-        <path d="M170 40c40 10 70 30 60 70-8 30-50 40-46 80 4 40 60 60 80 110 18 46 10 90-20 130-24 32-60 50-96 70" fill="none" stroke="rgba(94,69,168,.25)" stroke-width="1" stroke-dasharray="2 6"/>
-        <path d="M150 505 C 330 430, 360 250, 250 160 S 150 70, 196 74" fill="none" stroke="rgba(94,69,168,.15)" stroke-width="2" stroke-dasharray="4 6"/>
-        <path id="flightPath" d="M150 505 C 330 430, 360 250, 250 160 S 150 70, 196 74" fill="none" stroke="url(#rg)" stroke-width="2.5" stroke-linecap="round"/>
-        <path id="busPath" d="M196 74 C 210 100, 200 120, 214 142" fill="none" stroke="#9B84E0" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>
-        <g font-family="Be Vietnam Pro" fill="#1D1730">
-          <circle cx="150" cy="505" r="6" fill="#fff" stroke="#5E45A8" stroke-width="2.5"/><text x="40" y="500" font-size="15" font-weight="600">Sài Gòn</text><text x="40" y="518" font-size="10" fill="#8C86A0" letter-spacing="1.5">SGN · T3</text>
-          <circle cx="196" cy="74" r="6" fill="#fff" stroke="#5E45A8" stroke-width="2.5"/><text x="214" y="70" font-size="15" font-weight="600">Hà Nội</text><text x="214" y="88" font-size="10" fill="#8C86A0" letter-spacing="1.5">HAN · T1</text>
-          <circle cx="214" cy="142" r="5" fill="#fff" stroke="#9B84E0" stroke-width="2.5"/><text x="230" y="147" font-size="15" font-weight="600">Ninh Bình</text><text x="230" y="164" font-size="10" fill="#8C86A0" letter-spacing="1.5">~95 KM · 1H30</text>
-        </g>
-        <g id="plane"><circle r="15" fill="#fff" stroke="rgba(94,69,168,.25)"/><path d="M11 0c0-1.2-1.6-1.7-3-1.7H3.2L-3 -9.5h-2.6l2.8 7.8h-5L-10 -4.6h-1.8l1.2 4.6-1.2 4.6H-10l2.2-2.9h5l-2.8 7.8H-3l6.2-7.8H8c1.4 0 3-.5 3-1.7z" fill="#5E45A8"/></g>
-        <text x="18" y="548" font-size="9.5" fill="#8C86A0" font-family="Be Vietnam Pro">Bản đồ minh hoạ, không theo tỉ lệ</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section class="interlude" id="interlude">
-  <div class="ph" id="interPh">
-    <svg class="fb" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="isk" x2="0" y2="1"><stop offset="0" stop-color="#8F78C9"/><stop offset=".6" stop-color="#D7BBE8"/><stop offset="1" stop-color="#F3DCE8"/></linearGradient></defs><rect width="1440" height="900" fill="url(#isk)"/><path d="M0 900V480c60-40 90-200 150-210 50-8 60 160 110 170 40 8 60-190 120-200 60-10 70 180 120 190 50 10 70-160 130-170 70-12 80 210 140 210 50 0 70-240 140-250 60-8 70 190 130 200 50 8 70-130 130-140 60-10 80 160 140 160 40 0 70-80 130-90V900z" fill="#A58FD8"/><path d="M0 900V600c50-10 70-180 130-190s70 200 130 200 60-230 130-240 80 220 140 230 60-150 120-160 80 190 150 190 70-250 140-260 80 240 150 250 60-130 120-140 70 150 130 150 50-40 100-50V900z" fill="#7C63BE"/><path d="M0 900V760c200-30 400 20 720 0s520-30 720 0V900z" fill="#E9DFF8"/></svg>
-    <img data-photo="interlude" alt="Núi đá vôi Tràng An" class="loading">
-    <span class="credit" data-credit></span>
-  </div>
-  <div class="t">
-    <p class="rv">Chapter II</p>
-    <div class="big split" id="nbTitle">Ninh Bình</div>
-    <q class="rv">Nơi những dãy núi đá vôi mọc lên từ đồng lúa, và dòng sông chảy xuyên qua lòng núi.</q>
-  </div>
-</section>
-
-<section class="pad" id="glance" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="eyebrow rv">At a glance</div>
-    <h2 class="h2 rv">Năm ngày, <em>trên một màn hình.</em></h2>
-    <div class="glance" id="glanceList"></div>
-  </div>
-</section>
-
-<section class="pad" id="plan" style="padding-top:60px">
-  <div class="wrap">
-    <div class="eyebrow rv">Itinerary</div>
-    <h2 class="h2 rv">Lịch trình <em>từng giờ.</em></h2>
-    <div class="seg glass" id="seg" role="tablist"></div>
-    <div id="days"></div>
-  </div>
-</section>
-
-<section class="places pad" id="places">
-  <div class="wrap phead">
-    <div>
-      <div class="eyebrow rv">Destinations</div>
-      <h2 class="h2 rv">Sáu khung cảnh <em>sẽ đi qua.</em></h2>
-      <p class="lead rv">Kéo, vuốt hoặc dùng thanh trượt bên dưới để xem từng điểm đến. Bấm ảnh nhỏ ở góc để đổi góc chụp.</p>
-    </div>
-    <div class="ctrls"><button id="prev" aria-label="Điểm trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Điểm tiếp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  </div>
-  <div class="rail" id="rail"></div>
-  <div class="scrub"><span class="count num" id="count"><b>01</b> / 06</span><input class="range" id="range" type="range" min="0" max="1000" value="0" aria-label="Thanh trượt điểm đến"><span class="drag-hint">Kéo để xem</span></div>
-</section>
-
-
-<!-- LOOKBOOK -->
-<section class="pad" id="look">
-  <div class="wrap">
-    <div class="eyebrow rv">Lookbook</div>
-    <h2 class="h2 rv">Khung cảnh thật <em>& cách phối đồ.</em></h2>
-    <p class="lead rv">Ảnh thực tế của từng điểm, bảng màu và gợi ý trang phục cho Thư & Khôi để lên đồ hợp cảnh. Chạm vào ảnh để xem toàn màn hình, vuốt để chuyển.</p>
-    <div class="look-tabs" id="lookTabs" role="tablist"></div>
-    <div class="look">
-      <div class="mason" id="mason"></div>
-      <aside class="style glass" id="style"></aside>
-    </div>
-    <p class="look-note" id="lookNote">Ảnh từ Unsplash, Pexels (giấy phép miễn phí) và Wikimedia Commons — tên tác giả ghi trong từng ảnh.</p>
-  </div>
-</section>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
-  <div class="top"><span id="lbCount" class="num"></span><button id="lbClose" aria-label="Đóng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="stage" id="lbStage"><button class="nav l" id="lbPrev" aria-label="Ảnh trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><img id="lbImg" alt=""><button class="nav r" id="lbNext" aria-label="Ảnh sau"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="strip" id="lbStrip"></div>
-  <div class="bar"><span id="lbCap"></span><a id="lbSrc" target="_blank" rel="noopener">Nguồn ↗</a></div>
-</div>
-
-<section class="pad" id="food">
-  <div class="wrap">
-    <div class="eyebrow rv">The Table</div>
-    <h2 class="h2 rv">Dê núi, cơm cháy<br>& <em>cà phê trứng.</em></h2>
-    <div class="filter" id="foodFilter"><button class="on" data-f="all">Tất cả</button><button data-f="nb">Ninh Bình</button><button data-f="hn">Hà Nội</button><button data-f="cafe">Cà phê</button></div>
-    <div class="menu" id="menu"></div>
-  </div>
-</section>
-
-<section class="pad dep" id="depart">
-  <div class="wrap">
-    <div class="eyebrow rv">Departure</div>
-    <h2 class="h2 rv">Lần đầu tự bay —<br><em>từng bước một.</em></h2>
-    <p class="lead rv">Vé ghi: có mặt trước giờ bay 90 phút, quầy thủ tục đóng trước 60 phút. Lịch trình để dư: tới sân bay trước khoảng 2 tiếng.</p>
-    <div class="passes" id="passes"></div>
-    <div class="planner">
-      <div class="calc glass rv">
-        <div class="eyebrow" style="margin-bottom:18px">Giờ rời nhà</div>
-        <label for="fFlight">Chuyến bay</label>
-        <select id="fFlight">
-          <option value="17:00|45|Nhà (267B Phan Văn Khoẻ) → T3 Tân Sơn Nhất|135">VN254 · 18.11 · 17:00 — từ nhà</option>
-          <option value="18:30|40|Maison Nhã, Tây Hồ → T1 Nội Bài|110">VN231 · 22.11 · 18:30 — từ Tây Hồ</option>
-          <option value="23:00|45|Nhà Thư → Tân Sơn Nhất|120">Chuyến của Thư · 18.11 · 23:00</option>
-        </select>
-        <div class="row"><div><label for="fBuf">Tới trước (phút)</label><input id="fBuf" type="number" value="135" min="60" step="5"></div><div><label for="fRide">Đi xe (phút)</label><input id="fRide" type="number" value="45" min="10" step="5"></div></div>
-        <div class="tline" id="calcOut"></div>
-        <p style="font-size:.76rem;color:var(--ink3);margin-top:12px" id="calcRoute"></p>
-      </div>
-      <div class="steps" id="steps"></div>
-    </div>
-    <div style="margin-top:80px" class="rv"><div class="eyebrow">Packing list</div><h3 class="h2" style="font-size:clamp(1.9rem,3.6vw,2.8rem)">Hành lý cần mang</h3></div>
-    <div class="pbar"><span id="pcount" class="num">0/0</span><div><i id="pbar"></i></div></div>
-    <div class="check" id="check"></div>
-  </div>
-</section>
-
-<section class="pad" id="album">
-  <div class="wrap">
-    <div class="eyebrow rv">Album</div>
-    <h2 class="h2 rv">Những khung hình <em>đang chờ.</em></h2>
-    <p class="lead rv">Sau chuyến đi, ảnh thật của hai người sẽ được đặt vào từng ô. Có thể xem thử ngay bằng ảnh trong máy — ảnh chỉ hiển thị trên thiết bị này, không được tải lên.</p>
-    <div style="margin-top:26px" class="rv"><label class="btn" for="up">＋ Xem thử với ảnh của bạn</label><input id="up" type="file" accept="image/*" multiple hidden></div>
-    <div class="album" id="albumGrid"></div>
-  </div>
-</section>
-
-<section class="pad" id="book" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow rv">Address book</div>
-    <h2 class="h2 rv" style="font-size:clamp(2rem,4.4vw,3.4rem)">Ở đâu, <em>đi đâu.</em></h2>
-    <div class="book" id="bookList"></div>
-    <div class="weather glass rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5E45A8" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="4"/><path d="M9 1v2M2.6 3.6l1.4 1.4M1 9h2M17 13a4 4 0 0 0-7.6-1.7A3.5 3.5 0 1 0 9 18h8a3 3 0 0 0 0-6z"/></svg><div><b>Thời tiết tháng 11:</b> miền Bắc thường khô, mát, khoảng 18–25°C; sáng sớm và tối se lạnh, có đợt lạnh xuống ~16°C. Mang áo khoác nhẹ, giày đi bộ êm (Hang Múa ~500 bậc), mũ và kem chống nắng cho buổi đi thuyền.</div></div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="sig"><img src="assets/logo.png" alt=""><div><b>Khôi & Thư</b><br><span>Hà Nội — Ninh Bình · 11.2026</span></div></div>
-    <div class="cols">
-      <div><h5>Nguồn thông tin</h5>
-        <a href="https://www.vietnamairlines.com/be/vi/vietnam-airlines/press-room/press-release/2025/0821-VNA-group-phu-song-toan-dien-T3">Vietnam Airlines – quầy T3</a> ·
-        <a href="https://www.vietnamairlines.com/ca/vi/travel-information/baggage/restricted-baggage/Liquids">VNA – chất lỏng</a> ·
-        <a href="https://mia.vn/quy-dinh-hanh-ly-hang-bay">Quy định sạc dự phòng 2026</a> ·
-        <a href="https://www.grab.com/vn/blog/cap-nhat-diem-don-va-gia-cuoc-grabcar-tai-san-bay-noi-bai/">Grab – điểm đón Nội Bài</a> ·
-        <a href="https://www.vietnamtourism.com/vi/tour-thuyen-trang-an-cam-nang-ay-u-ve-he-thong-uong-thuy-nui">Tràng An 2026</a> ·
-        <a href="https://www.vietnamtourism.com/vi/chi-phi-du-lich-ninh-binh-ngan-sach-thuc-te-theo-tung-ngay-c">Hang Múa & Tam Cốc</a> ·
-        <a href="https://tuoitre.vn/nld/ninh-binhs-hidden-valley-draws-comparisons-to-fenghuang-ancient-town-196260214000941278.htm">Thung Ui</a> ·
-        <a href="https://sunparadiseland.com/SunParadiseLandHaNam/tin-tuc/pho-co-hoa-lu-co-gi-hap-dan-trong-hanh-trinh-du-lich-ninh-binh-38887">Phố cổ Hoa Lư</a>. Tra cứu 16.11.2026; giá vé có thể thay đổi.</div>
-      <div><h5>Ảnh địa điểm</h5><span id="photoCredits"></span></div>
-    </div>
-  </div>
-</footer>
-
-<script src="assets/js/gsap.min.js"></script>
-<script src="assets/js/ScrollTrigger.min.js"></script>
-<script src="assets/js/MotionPathPlugin.min.js"></script>
-<script src="assets/js/lenis.min.js"></script>
+<section class="hero"><video src="assets/film/trailer.mp4" poster="assets/film/trailer.jpg" muted loop playsinline autoplay preload="metadata"></video>
+<div class="t"><div class="cap">Hà Nội · Ninh Bình · 18–22.11.2026</div><h2 class="serif">Five Days,<i>One Autumn</i></h2><p style="max-width:420px;color:#d8d0c3">Năm ngày ngoài Bắc, cuối thu. Hai người, và những thứ muốn giữ lại.</p>
+<div class="reel-t" style="margin-top:26px"><span class="cap" style="cursor:pointer" data-play="trailer">▶&nbsp; Xem trailer</span></div></div>
+<div class="scroll cap">Kéo xuống</div></section>
+<main id="chapters"></main>
+<section class="film rv" id="film"><div class="cap">Toàn bộ chuyến đi</div><h3 class="serif">Một Thời</h3><p>Năm ngày, gói lại trong một thước phim.</p>
+<div class="reel" data-play="film"><img src="assets/film/film.jpg" alt="" loading="lazy"><div class="play"><b>▶</b>Xem phim</div></div></section>
+<section class="end rv"><div class="serif">Rồi sẽ có chuyến sau.</div>
+<div class="cap">Khôi &amp; Thư<br>Nhạc nền: Một Thời — Truant Fu<br><a href="plan.html">Kế hoạch ban đầu →</a></div></section>
+<div id="modal"><button id="x" aria-label="Đóng">×</button><div id="mb"></div></div>
+<button id="mu"><span class="eq"><i></i><i></i><i></i></span><span id="mut">Một Thời</span></button>
+<audio id="bgm" src="assets/motthoi.m4a" loop preload="auto"></audio>
 <script>
-const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const C=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+(w||1600);
-const CP=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'));
-const P2=n=>String(n).padStart(2,'0');
-
-const PHOTOS={
- hero:{f:'Sunset in Ninh Hải, Ninh Binh province, Vietnam, 20240202 1722 5405.jpg',a:'Jakub Hałun',l:'CC BY 4.0',w:2200},
- interlude:{f:'Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1456 5313.jpg',a:'Jakub Hałun',l:'CC BY 4.0',w:2200},
- ta1:{f:'Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1456 5313.jpg',a:'Jakub Hałun',l:'CC BY 4.0'},
- ta2:{f:'Trang An - 05.jpg',a:'Benjamin Smith',l:'CC BY-SA'},
- ta3:{f:'Trang An - 01.jpg',a:'Benjamin Smith',l:'CC BY-SA'},
- tc1:{f:'Tam Cốc-Bích Động in Ninh Binh province 2.jpg',a:'travel oriented',l:'CC BY-SA 2.0'},
- tc2:{f:'Tam Coc Rice Valley (8756354342).jpg',a:'Hoang Giang Hai',l:'CC BY 2.0'},
- tc3:{f:'Đường vào Tam Cốc - Ninh Bình.JPG',a:'Thỏ nâu',l:'CC BY-SA 3.0'},
- hm1:{f:'Mua Cave, Ninh Binh, Vietnam, 20240202 0926 4964.jpg',a:'Jakub Hałun',l:'CC BY 4.0'},
- hm2:{f:'View of Ninh Binh atop limestone rocks near Mua Cave.jpg',a:'ElonggnolE',l:'CC BY-SA 4.0'},
- hm3:{f:'Lying Dragon (Unsplash).jpg',a:'Eila Lifflander',l:'CC0'},
- tu1:{f:'Thung Ui.JPG',a:'Kien1980v',l:'CC BY-SA'},
- tu2:{f:'Chua Bai Dinh X8.JPG',a:'Kien1980v',l:'CC BY-SA'},
- hl1:{f:'Pho-Co-Hoa-Lu-Ninh-Binh.jpg',a:'Hoangtucodon1992',l:'CC BY-SA 4.0'},
- hl2:{f:'Ninh Bình - panorama from Kỳ Lân Mountain Feb 2024.jpg',a:'Wikimedia Commons',l:'CC BY-SA'},
- hn1:{f:'Hanoi-lac-hoan-kiem.jpg',a:'Alex 69200 vx',l:'CC BY-SA'},
- hn2:{f:'The Huc Bridge at night.jpg',a:'Wikimedia Commons',l:'CC BY-SA'},
- hn3:{f:'Tran Quoc Pagoda, Hanoi, Vietnam, 20240123 1217 3314.jpg',a:'Jakub Hałun',l:'CC BY 4.0'}
-};
-function loadPhoto(img,key,w){const p=PHOTOS[key];if(!p)return;img.classList.add('loading');
-  img.onload=()=>{img.classList.remove('loading');const v=img.parentNode.querySelector('video');if(v)v.pause()};
-  img.onerror=()=>{img.remove()};img.src=C(p.f,w||p.w||1400);
-  const cr=img.parentNode.querySelector('[data-credit]');if(cr)cr.textContent='Ảnh: '+p.a+' · '+p.l;}
-document.querySelectorAll('img[data-photo]').forEach(i=>loadPhoto(i,i.dataset.photo));
-
-const DAYS=[
- {id:'d0',date:'18',dow:'Thứ Tư',title:'Sài Gòn → Hà Nội',sub:'Ngày bay. Khôi bay chiều, Thư bay đêm.',
-  sum:[['Di chuyển','Bay 2h10 · Grab ~45′ mỗi đầu'],['Mốc giờ','14:00 rời nhà · 17:00 cất cánh · 19:10 hạ cánh'],['Chuẩn bị','CCCD, sạc dự phòng xách tay, app VNA'],['Nghỉ đêm','Nhà Long, Nghĩa Đô']],
-  hl:['VN254','Đón Thư ~01:10'],glance:['14:00 rời nhà','17:00 bay VN254','Tối ở nhà Long'],
-  stops:[
-  ['12:30','Ăn trưa, kiểm tra hành lý','CCCD bản gốc · sạc dự phòng trong balo xách tay · vali ≤ 23kg.'],
-  ['13:00','Check-in online','App Vietnam Airlines → mã DXXLAW → chọn ghế → lưu thẻ lên máy bay.'],
-  ['13:45','Đặt Grab tới Nhà ga T3 Tân Sơn Nhất','Rời 267B Phan Văn Khoẻ lúc 14:00.',[['Nhà ga T3',M('Nhà ga T3 Sân bay Tân Sơn Nhất')]],1],
-  ['14:45','Tới T3 · quầy VNA 56–109','Ký gửi vali, giữ cuống thẻ hành lý. Quầy đóng 16:00.'],
-  ['15:20','An ninh → cửa ra máy bay','Ăn nhẹ ở khu chờ, theo dõi bảng điện tử.'],
-  ['17:00','Cất cánh VN254','Boeing 787 · 2 giờ 10 phút.',null,1],
-  ['19:10','Hạ cánh Nội Bài T1','Nhận hành lý → Grab tại Làn 3, trước Sảnh E.',[['Nội Bài T1',M('Nhà ga T1 Sân bay Nội Bài')]]],
-  ['20:15','Nhà Long · ăn tối quanh Nghĩa Đô','Số 40 hẻm 79/40/22 Dương Quảng Hàm.',[['Nhà Long',M('79/40/22 Dương Quảng Hàm, Nghĩa Đô, Hà Nội')]]],
-  ['00:15','(Tuỳ chọn) Ra Nội Bài đón Thư','Thư bay 23:00, dự kiến hạ cánh ~01:10. Sau 23h có phụ phí đêm — nên đặt xe trước.',null,1],
-  ['02:30','Về nhà Long nghỉ','Báo thức 07:00 cho chuyến xe sáng.']]},
- {id:'d1',date:'19',dow:'Thứ Năm',title:'Tam Cốc & Hang Múa',sub:'Vào Ninh Bình, đi đò sông Ngô Đồng, ngắm hoàng hôn trên đỉnh núi.',
-  sum:[['Di chuyển','Xe 09:00 → 10:30 · Grab ~20′ về Tam Cốc'],['Điểm chính','Thuyền Tam Cốc · Hang Múa'],['Vé dự kiến','Tam Cốc ~150–250k · Hang Múa ~100k /người'],['Nghỉ đêm','Tam Coc Catalina Hotel']],
-  hl:['Hoàng hôn ~17:15','~500 bậc đá'],glance:['09:00 xe đi Ninh Bình','13:30 thuyền Tam Cốc','15:45 Hang Múa'],
-  stops:[
-  ['07:00','Ăn sáng gần nhà Long','Phở, bánh mì hoặc xôi.'],
-  ['08:00','Grab tới văn phòng xe, KĐT Đồng Tàu','Ki ốt 12, Tòa N9 · có mặt trước 8:45.',[['VP Hà Nội',M('Tòa N9 Khu đô thị Đồng Tàu, Hoàng Mai, Hà Nội')]]],
-  ['09:00','Xe khởi hành đi Ninh Bình','Đón miễn phí · khoảng 1h30.',null,1],
-  ['10:30','Tới VP Ninh Bình · Số 5 Bích Đào','Gọi Grab / Xanh SM về Tam Cốc (~9km).',[['VP Ninh Bình',M('Số 5 Bích Đào, Ninh Bình')]]],
-  ['11:00','Gửi hành lý tại khách sạn · thuê xe máy','Nhận phòng chính thức 14:00.',[['Khách sạn',M('Tam Coc Catalina Hotel, Ninh Bình')]]],
-  ['11:30','Trưa: dê núi & cơm cháy','Chef Hien (1 phút đi bộ) hoặc Hoàng Cuisine (4 phút).'],
-  ['13:30','Thuyền Tam Cốc','Qua Hang Cả, Hang Hai, Hang Ba · 1,5–2 giờ. Bến cách khách sạn vài phút.',[['Bến Tam Cốc',M('Bến thuyền Tam Cốc')]],1],
-  ['15:45','Hang Múa · đỉnh Ngọa Long','Leo ~500 bậc, chờ hoàng hôn trên đỉnh.',[['Hang Múa',M('Hang Múa Ninh Bình')]],1],
-  ['18:00','Nhận phòng, nghỉ ngơi',''],
-  ['19:15','Tối ở phố Tam Cốc','Ăn tối nhẹ, cà phê Dam Khe (3 phút đi bộ).']]},
- {id:'d2',date:'20',dow:'Thứ Sáu',title:'Tràng An, Thung Ui & Hoa Lư',sub:'Di sản UNESCO buổi sáng, thung lũng cổ buổi chiều, phố cổ lên đèn buổi tối.',
-  sum:[['Di chuyển','Xe máy / Grab · mỗi chặng 10–25′'],['Điểm chính','Tràng An · Thung Ui · Phố cổ Hoa Lư'],['Vé dự kiến','Tràng An 250k · Thung Ui xem tại quầy · Hoa Lư miễn phí'],['Nghỉ đêm','Tam Coc Catalina Hotel']],
-  hl:['Ngày dài nhất','Mang áo khoác tối'],glance:['08:15 thuyền Tràng An','13:30 Thung Ui','18:30 Phố cổ Hoa Lư'],
-  stops:[
-  ['07:30','Ăn sáng tại khách sạn','Phục vụ 7:30–9:30.'],
-  ['08:15','Bến thuyền Tràng An','Đi sớm tránh đông. 250.000đ/người gồm thuyền. Tuyến 2 (~2,5–3h) hoặc Tuyến 1 (~3–3,5h, nhiều hang nhất).',[['Tràng An',M('Bến thuyền Tràng An Ninh Bình')]],1],
-  ['11:45','Trưa gần Bái Đính','Nhà hàng Thăng Long — dê núi, cơm cháy; tiện đường đi Thung Ui.',[['Thăng Long',M('Nhà hàng Thăng Long dê núi Ninh Bình')]]],
-  ['13:30','Thung Ui · Đàn Kính Thiên','Thung lũng trong vùng lõi Tràng An, cách Bái Đính ~3km. Đi thuyền, chụp ảnh.',[['Thung Ui',M('Thung Ui Đàn Kính Thiên Ninh Bình')]],1],
-  ['16:30','Về khách sạn nghỉ',''],
-  ['18:30','Phố cổ Hoa Lư về đêm','Bên hồ Kỳ Lân, vào cửa miễn phí. Đèn lồng, tháp giữa hồ, thuyền và hoa đăng; ăn tối ở khu ẩm thực.',[['Phố cổ Hoa Lư',M('Phố cổ Hoa Lư hồ Kỳ Lân Ninh Bình')]],1],
-  ['21:30','Về Tam Cốc (~8km)','']]},
- {id:'d3',date:'21',dow:'Thứ Bảy',title:'Về Hà Nội · tiệc cưới',sub:'Buổi sáng chậm ở Tam Cốc, chiều về Hà Nội, tối dự cưới Ruby rồi dạo phố.',
-  sum:[['Di chuyển','Xe 13:00 · Grab Tây Hồ ↔ Cổ Loa ~35′'],['Mốc giờ','12:00 check-out · 17:15 đi tiệc'],['Buổi tối','Phố đi bộ Hồ Gươm / Tây Hồ'],['Nghỉ đêm','Maison Nhã, 51A Quảng Khánh']],
-  hl:['Mua cơm cháy','VinPalace Cổ Loa'],glance:['12:00 check-out','13:00 xe về Hà Nội','18:00 tiệc cưới Ruby'],
-  stops:[
-  ['06:15','(Tuỳ chọn) Chạy xe ngắm đồng sớm','Cung quanh Tam Cốc – đền Thái Vi lúc sương sớm.'],
-  ['08:00','Ăn sáng · cà phê view núi','Cống Rồng Coffee hoặc An Cafe Tam Cốc.'],
-  ['10:00','Mua cơm cháy làm quà · gói đồ','Trả xe máy.'],
-  ['12:00','Check-out · Grab ra VP Ninh Bình','Số 5 Bích Đào.',[['VP Ninh Bình',M('Số 5 Bích Đào, Ninh Bình')]]],
-  ['13:00','Xe về Hà Nội','Khoảng 1,5–2 giờ.',null,1],
-  ['15:30','Nhận phòng Maison Nhã','51A Quảng Khánh, Tây Hồ — sát Hồ Tây.',[['Maison Nhã',M('51A Quảng Khánh, Tây Hồ, Hà Nội')]]],
-  ['17:15','Khôi đến VinPalace Cổ Loa','~30–40 phút qua cầu Nhật Tân.',[['VinPalace',M('VinPalace Cổ Loa, Đông Anh, Hà Nội')],['Thiệp cưới','https://minhtuan-quynhanh.com/']],1],
-  ['18:00','Thư: hoàng hôn Hồ Tây','Phủ Tây Hồ (2 phút đi bộ), cà phê ven hồ, tối ở Quán Cá 68.'],
-  ['21:30','Hà Nội về đêm','Tối thứ Bảy có phố đi bộ Hồ Gươm. Gần nhà: ốc Bà Già, 173 Trích Sài (mở khuya).',[['Hồ Gươm',M('Hồ Hoàn Kiếm')],['Ốc Bà Già',M('173 Trích Sài, Tây Hồ')]],1]]},
- {id:'d4',date:'22',dow:'Chủ Nhật',title:'Một buổi sáng Hà Nội',sub:'Phở, Hồ Gươm, cà phê trứng — rồi ra sân bay.',
-  sum:[['Di chuyển','Grab nội thành · 16:00 ra Nội Bài'],['Mốc giờ','12:00 check-out · 17:30 quầy đóng'],['Điểm chính','Phố cổ · Hồ Gươm · chùa Trấn Quốc'],['Kết thúc','20:45 về tới SGN T3']],
-  hl:['VN231','Gửi hành lý ở chỗ ở'],glance:['07:30 phở phố cổ','12:00 check-out','18:30 bay VN231'],
-  stops:[
-  ['07:30','Phở sáng phố cổ','Phở Bát Đàn, 49 Bát Đàn.',[['Phở Bát Đàn',M('Phở Bát Đàn 49 Bát Đàn')]]],
-  ['08:30','Hồ Gươm · cầu Thê Húc','Sáng Chủ nhật còn yên, ánh sáng đẹp.'],
-  ['09:30','Cà phê trứng','Cà phê Giảng (39 Nguyễn Hữu Huân) hoặc Laika Cafe nhìn ra hồ.',[['Cà phê Giảng',M('Cà phê Giảng 39 Nguyễn Hữu Huân')]]],
-  ['10:45','Chùa Trấn Quốc','Ngôi chùa cổ trên bán đảo Hồ Tây, gần chỗ ở.',[['Trấn Quốc',M('Chùa Trấn Quốc')]]],
-  ['12:00','Check-out','Nhờ chủ nhà giữ hành lý tới 16:00.',null,1],
-  ['12:15','Trưa: phở cuốn Ngũ Xã','Khu Trúc Bạch – Thanh Niên.'],
-  ['13:30','Cà phê ven Hồ Tây','Thong thả đến chiều.'],
-  ['16:00','Grab ra Nội Bài T1','~35–45 phút. Quầy VN231 đóng 17:30.',[['Nội Bài T1',M('Nhà ga T1 Sân bay Nội Bài')]],1],
-  ['18:30','Cất cánh VN231','Hạ cánh SGN T3 lúc 20:45.',null,1]]}
-];
-
-const PLACES=[
- {name:'Tràng An',kick:'Di sản UNESCO · thuyền xuyên hang',ph:['ta1','ta2','ta3'],desc:'Ngồi đò len qua những hang xuyên thuỷ dưới chân núi đá vôi, nước trong thấy đáy. Một tuyến đi qua bối cảnh phim Kong: Skull Island.',kv:[['Vé','250.000đ'],['Thời gian','2,5–3,5h'],['Từ khách sạn','~15 phút']],tip:'Đi chuyến sớm; mang áo khoác mỏng vì trong hang mát.',q:'Bến thuyền Tràng An'},
- {name:'Tam Cốc',kick:'Sông Ngô Đồng · Hang Cả, Hai, Ba',ph:['tc1','tc2','tc3'],desc:'Dòng sông uốn giữa đồng lúa và núi đá — “Hạ Long trên cạn”. Bến thuyền ngay sát khách sạn.',kv:[['Vé','~150–250k'],['Thời gian','1,5–2h'],['Từ khách sạn','Đi bộ']],tip:'Ngồi đầu thuyền để có khung hình với dãy núi phía trước.',q:'Bến thuyền Tam Cốc'},
- {name:'Hang Múa',kick:'~500 bậc đá · rồng đá trên đỉnh',ph:['hm1','hm2','hm3'],desc:'Lên đỉnh Ngọa Long nhìn toàn cảnh thung lũng Tam Cốc với dòng Ngô Đồng uốn quanh cánh đồng.',kv:[['Vé','~100.000đ'],['Leo','30–45 phút'],['Từ khách sạn','~5 phút']],tip:'Mang nước, giày đế bám. Lên trước 16:30 để có chỗ đứng đẹp lúc hoàng hôn.',q:'Hang Múa Ninh Bình'},
- {name:'Thung Ui',kick:'Đàn Kính Thiên · thung lũng cổ',ph:['tu1','tu2'],desc:'Thung lũng ẩn trong vùng lõi Tràng An, cách Bái Đính khoảng 3km, được ví như Phượng Hoàng cổ trấn — nơi tái hiện đàn tế trời thời Đinh – Lê – Lý.',kv:[['Vé','Xem tại quầy'],['Thời gian','2–3h'],['Từ khách sạn','~25 phút']],tip:'Hợp chụp áo dài; đi thuyền để có góc nhìn đẹp nhất.',q:'Thung Ui Đàn Kính Thiên'},
- {name:'Phố cổ Hoa Lư',kick:'Hồ Kỳ Lân · đèn lồng về đêm',ph:['hl1','hl2'],desc:'Không gian kinh đô Đại Cồ Việt thế kỷ X tái hiện bên hồ Kỳ Lân. Tối lên đèn lồng, có thuyền và hoa đăng.',kv:[['Vé','Miễn phí'],['Đẹp nhất','18:00–21:00'],['Từ khách sạn','~20 phút']],tip:'Tối tháng 11 khá se lạnh — mang áo khoác.',q:'Phố cổ Hoa Lư hồ Kỳ Lân'},
- {name:'Hà Nội',kick:'Hồ Gươm · Hồ Tây · phố cổ',ph:['hn1','hn2','hn3'],desc:'Ở ngay cạnh Hồ Tây. Tối thứ Bảy có phố đi bộ Hồ Gươm; sáng Chủ nhật là phở, cà phê trứng và cầu Thê Húc.',kv:[['Ở','Maison Nhã'],['Tối','21.11'],['Sáng','22.11']],tip:'Tây Hồ nằm trên đường ra Nội Bài — tiện cho chiều về.',q:'Hồ Hoàn Kiếm'}
-];
-
-const FOOD=[
- {c:'nb',name:'Dê núi Ninh Bình',w:'Đặc sản · Tam Cốc / Bái Đính',d:'Dê tái chanh cuốn bánh đa, dê nướng, dê hấp. Nhà hàng Thăng Long gần Bái Đính, hoặc các quán quanh Văn Lâm.',q:'Nhà hàng Thăng Long dê núi Ninh Bình'},
- {c:'nb',name:'Cơm cháy chà bông',w:'Đặc sản · làm quà',d:'Cơm cháy giòn chan sốt; mua gói mang về Sài Gòn.',q:'cơm cháy Ninh Bình'},
- {c:'nb',name:'Chef Hien Restaurant',w:'1 phút đi bộ từ khách sạn',d:'Tiện cho bữa trưa ngày đầu trước khi đi thuyền.',q:'Chef Hien Restaurant Tam Coc'},
- {c:'nb',name:'Hoàng Cuisine · The Long',w:'3–4 phút đi bộ',d:'Món Việt dễ ăn ở khu Văn Lâm, Tam Cốc.',q:'Hoang Cuisine Tam Coc'},
- {c:'nb',name:'Khu ẩm thực Phố cổ Hoa Lư',w:'Tối 20.11',d:'Đồ ăn đường phố và đặc sản dọc phố cổ khi lên đèn.',q:'Phố cổ Hoa Lư'},
- {c:'cafe',name:'Dam Khe Specialty Coffee',w:'Tam Cốc · 3 phút đi bộ',d:'Cà phê specialty ngay cạnh khách sạn.',q:'Dam Khe specialty coffee Tam Coc'},
- {c:'cafe',name:'Cống Rồng Coffee · An Cafe',w:'Tam Cốc · view núi',d:'Không gian tự nhiên trên tuyến Tam Cốc – đền Thái Vi, hợp buổi sáng 21.11.',q:'Tam Cốc Cống Rồng Coffee'},
- {c:'hn',name:'Phở Bát Đàn',w:'Phố cổ · sáng 22.11',d:'Phở bò gia truyền, xếp hàng, tự bưng.',q:'Phở Bát Đàn 49 Bát Đàn'},
- {c:'hn',name:'Ốc Bà Già',w:'173 Trích Sài · mở khuya',d:'Bữa khuya sau tiệc cưới, gần chỗ ở Tây Hồ.',q:'173 Trích Sài Tây Hồ'},
- {c:'hn',name:'Quán Cá 68',w:'4 phút đi bộ từ Maison Nhã',d:'Bữa tối gần nhà tối 21.11.',q:'Quán Cá 68 Quảng Khánh'},
- {c:'hn',name:'Phở cuốn Ngũ Xã',w:'Trúc Bạch – Thanh Niên',d:'Bữa trưa 22.11 trước khi ra sân bay; gần đó có bánh tôm Hồ Tây.',q:'phở cuốn Ngũ Xã Trúc Bạch'},
- {c:'cafe',name:'Cà phê Giảng',w:'39 Nguyễn Hữu Huân',d:'Ly cà phê trứng kinh điển của Hà Nội.',q:'Cà phê Giảng 39 Nguyễn Hữu Huân'},
- {c:'cafe',name:'Laika Cafe',w:'Tầng 5–6 Hàm Cá Mập',d:'Nhìn toàn cảnh Hồ Gươm từ trên cao.',q:'Laika Cafe Hàm Cá Mập'},
- {c:'hn',name:'Tào phớ Võng Thị',w:'Ngõ 6 Võng Thị, Tây Hồ',d:'Món ăn vặt mát lạnh gần Hồ Tây.',q:'Tào phớ ngõ 6 Võng Thị'}
-];
-
-const PASSES=[
- {t:'Vietnam Airlines · VN254',s:'Chiều đi',a:['SGN','Tân Sơn Nhất · T3'],b:['HAN','Nội Bài · T1'],k:[['Ngày','T4 18.11'],['Cất cánh','17:00'],['Hạ cánh','19:10'],['Quầy đóng','16:00']],f:'MR BUI HOANG KHOI · Mã đặt chỗ <b>DXXLAW</b> · Economy Lite · Ký gửi 23kg · Xách tay 10kg'},
- {t:'Chuyến của Thư',s:'Chiều đi',a:['SGN','Tân Sơn Nhất'],b:['HAN','Nội Bài'],k:[['Ngày','T4 18.11'],['Cất cánh','23:00'],['Hạ cánh','~01:10*'],['Nhà ga','Xem vé']],f:'* Ước tính theo thời gian bay ~2h10. Cập nhật số hiệu & nhà ga để đón đúng cửa.'},
- {t:'Vietnam Airlines · VN231',s:'Chiều về',a:['HAN','Nội Bài · T1'],b:['SGN','Tân Sơn Nhất · T3'],k:[['Ngày','CN 22.11'],['Cất cánh','18:30'],['Hạ cánh','20:45'],['Quầy đóng','17:30']],f:'Bay cùng Thư · Ký gửi 23kg · Xách tay 10kg'}];
-const PLANE='<svg viewBox="-14 -14 28 28" fill="currentColor"><path d="M11 0c0-1.2-1.6-1.7-3-1.7H3.2L-3 -9.5h-2.6l2.8 7.8h-5L-10 -4.6h-1.8l1.2 4.6-1.2 4.6H-10l2.2-2.9h5l-2.8 7.8H-3l6.2-7.8H8c1.4 0 3-.5 3-1.7z"/></svg>';
-document.getElementById('passes').innerHTML=PASSES.map(p=>`<div class="pass glass rv"><div class="top">${p.t}<span>${p.s}</span></div><div class="mid"><div><div class="code">${p.a[0]}</div><small>${p.a[1]}</small></div><div class="line">${PLANE}</div><div style="text-align:right"><div class="code">${p.b[0]}</div><small>${p.b[1]}</small></div></div><div class="bot">${p.k.map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div><div class="foot">${p.f}</div></div>`).join('');
-
-const STEPS=[
- ['Chuẩn bị giấy tờ & hành lý','Tối 17.11',['<strong>CCCD gắn chip bản gốc</strong> (hoặc VNeID mức 2) — bắt buộc. Dùng VNeID vẫn nên mang CCCD.','Vali ký gửi ≤ <strong>23kg</strong>; xách tay ≤ <strong>10kg</strong>, tối đa 56×36×23cm (vali 20 inch thường vừa).','<strong>Sạc dự phòng: tối đa 2 cục, chỉ để trong hành lý xách tay</strong>, ≤100Wh, không dùng/không sạc trên máy bay (quy định từ 01.7.2026).','Dao, kéo, bật lửa… để ở vali ký gửi hoặc bỏ lại. Bay nội địa VNA không giới hạn dung tích chất lỏng xách tay (trừ đồ có cồn).','Cài app <strong>Vietnam Airlines</strong>, <strong>Grab</strong>, <strong>Xanh SM</strong>; liên kết thẻ trước.']],
- ['Check-in online','Sáng 18.11',['App Vietnam Airlines → Làm thủ tục → mã <strong>DXXLAW</strong> + họ tên → chọn ghế.','Lưu <strong>thẻ lên máy bay</strong> trong điện thoại. Có vali ký gửi vẫn ra quầy/máy gửi hành lý.']],
- ['Đặt xe ra sân bay','13:45 đặt · 14:00 rời nhà',['Điểm đến: <strong>“Nhà ga T3 – Sân bay Tân Sơn Nhất”</strong>. T3 nằm cạnh T1, lối vào phía Trần Quốc Hoàn – Cộng Hòa.','Từ Bình Tây ~12km, khoảng 35–50 phút. Trời mưa: đặt sớm hơn 15 phút.','Xuống ở <strong>sảnh Đi (Departures)</strong>.']],
- ['Làm thủ tục & ký gửi','~14:45 · quầy đóng 16:00',['Xem bảng điện tử tìm <strong>VN254 · Hà Nội</strong>. Vietnam Airlines làm thủ tục tại <strong>quầy 56–109</strong>, có kiosk tự check-in và máy tự gửi hành lý.','Đưa CCCD + thẻ lên máy bay, đặt vali lên cân. Giữ <strong>cuống thẻ hành lý</strong>.','Cần hỏi: “Em bay VN254 đi Hà Nội, gửi hành lý ở đâu ạ?” — nhân viên VNA luôn có mặt quanh khu quầy.']],
- ['Soi chiếu an ninh','~15:20',['Trình thẻ lên máy bay + CCCD (hoặc quét khuôn mặt nếu dùng VNeID).','Bỏ ra khay: <strong>laptop, sạc dự phòng, điện thoại, ví, chìa khoá, thắt lưng, áo khoác</strong>.','Qua cổng từ, nhận lại đồ, kiểm tra CCCD + điện thoại rồi mới rời đi.']],
- ['Ra cửa & lên máy bay','Có mặt ở cửa trước 16:15',['Số cửa in trên thẻ lên máy bay / bảng điện tử — có thể đổi, thỉnh thoảng nhìn lại bảng.','Thường lên máy bay 30–40 phút trước giờ cất cánh; cửa đóng sớm, đừng đi xa.','Tìm ghế (VD 32A: hàng 32, ghế A cạnh cửa sổ), cất balo lên khoang trên, thắt dây an toàn, bật chế độ máy bay.']],
- ['Hạ cánh Nội Bài T1','19:10',['Theo biển <strong>Nhận hành lý / Baggage claim</strong>, xem số băng chuyền của VN254.','Điểm đón GrabCar tại T1: <strong>Làn 3, phía trước Sảnh E</strong> (luôn theo hướng dẫn trong app). Không đi xe của người chào mời.','Về nhà Long: 79/40/22 Dương Quảng Hàm, Nghĩa Đô (~45–60 phút).']],
- ['Chiều về · HAN → SGN','22.11 · quầy đóng 17:30',['16:00 Grab từ Tây Hồ → <strong>Nhà ga T1 Nội Bài</strong> (~35–45 phút).','Lặp lại bước 04 → 06. Hạ cánh 20:45 tại T3, nhận hành lý, Grab về nhà.']]];
-document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<details class="step glass rv" ${i?'':'open'}><summary><span class="n">${P2(i+1)}</span><b>${s[0]}<small>${s[1]}</small></b><span class="chev">＋</span></summary><div class="c"><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
-
-const CHECK=['CCCD gắn chip (bản gốc)','App Vietnam Airlines & VNeID','App Grab & Xanh SM','Sạc dự phòng (≤ 2, để xách tay)','Áo khoác nhẹ','Giày đi bộ êm','Mũ, kính, kem chống nắng','Trang phục dự tiệc cưới','Phong bì mừng cưới','Một bộ đồ chụp ảnh đẹp','Thuốc cá nhân, khăn ướt','Tiền mặt nhỏ (vé, gửi xe)','Tai nghe, cáp sạc','Túi chống nước cho điện thoại'];
-const BOOK=[
- ['Nhà','267B Phan Văn Khoẻ','Phường Bình Tây, TP.HCM','267B Phan Văn Khoẻ, Bình Tây, Hồ Chí Minh'],
- ['Đêm 18.11','Nhà Long','Số 40 hẻm 79/40/22 Dương Quảng Hàm, Nghĩa Đô','79/40/22 Dương Quảng Hàm, Nghĩa Đô, Hà Nội'],
- ['Xe 19.11 · 09:00','Văn phòng Hà Nội','Ki ốt 12, Tòa N9 KĐT Đồng Tàu · đón miễn phí','Tòa N9 Khu đô thị Đồng Tàu, Hoàng Mai, Hà Nội'],
- ['Trả 10:30 · về 13:00','Văn phòng Ninh Bình','Số 5, đường Bích Đào','Số 5 Bích Đào, Ninh Bình'],
- ['19 → 21.11','Tam Coc Catalina Hotel','Văn Lâm, Ninh Hải, Hoa Lư · nhận 14:00 · trả 12:00','Tam Coc Catalina Hotel, Ninh Bình'],
- ['21 → 22.11','Maison Nhã','51A Quảng Khánh, Tây Hồ · trả phòng 12:00','51A Quảng Khánh, Tây Hồ, Hà Nội'],
- ['Tối 21.11','Tiệc cưới Ruby','VinPalace Cổ Loa, Đông Anh','VinPalace Cổ Loa'],
- ['Sân bay','T3 Tân Sơn Nhất · T1 Nội Bài','VNA làm thủ tục quầy 56–109 tại T3','Nhà ga T3 Sân bay Tân Sơn Nhất']];
-
-const karst=(c,y,s)=>{let d=`M0 300V${y}`,x=0;const h=[40,90,60,110,70,95,50,120,65,85];for(let i=0;i<10;i++){const t=y-h[(i+s)%10];d+=` C${x+6} ${t}, ${x+38} ${t}, ${x+44} ${y}`;x+=44}return `<path d="${d}V300z" fill="${c}"/>`};
-const FB=(id,a,b,c,night)=>`<svg class="fb" viewBox="0 0 440 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="440" height="300" fill="url(#${id})"/>${karst(c,190,2)}${karst(night?'#2E2050':'#6E58B0',220,5)}<rect y="240" width="440" height="60" fill="${night?'#241848':'#CFC3EE'}"/></svg>`;
-const FBS=[FB('f0','#B7A3EA','#F2DCEA','#9A84D8'),FB('f1','#C8B6F0','#F6E3EE','#A28CDC'),FB('f2','#A58CE0','#F4C6DC','#8A70CC'),FB('f3','#C2B4EC','#E8F0E6','#9C8AD6'),FB('f4','#241848','#5B3A9A','#3B2A6E',1),FB('f5','#BCA8EE','#F7DCE8','#9C86DA')];
-
-/* glance + days */
-const gl=document.getElementById('glanceList');
-gl.innerHTML=DAYS.map((d,i)=>`<button class="gday glass rv" data-i="${i}"><div class="dt"><b>${d.date}</b><span>${d.dow}</span></div><h4>${d.title}</h4><ul>${d.glance.map(g=>`<li>${g}</li>`).join('')}</ul><div class="sleep">${d.sum[3][0]}: ${d.sum[3][1]}</div></button>`).join('');
-const seg=document.getElementById('seg'),days=document.getElementById('days');
-DAYS.forEach((d,i)=>{
-  seg.insertAdjacentHTML('beforeend',`<button role="tab" data-i="${i}"><b>${d.date}.11</b>${d.dow}</button>`);
-  days.insertAdjacentHTML('beforeend',`<div class="day" id="${d.id}"><aside class="summary glass"><div class="k">Ngày ${i+1}/5 · Tóm tắt</div><h3>${d.title}</h3><p class="dsub">${d.sub}</p><dl>${d.sum.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><div class="hl">${d.hl.map(h=>`<span class="chip">${h}</span>`).join('')}</div></aside>
-   <div class="tl">${d.stops.map(s=>`<div class="stop ${s[4]?'key':''}"><div class="t num">${s[0]}</div><div><h4>${s[1]}</h4>${s[2]?`<p>${s[2]}</p>`:''}${s[3]?`<div class="links">${s[3].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>`:''}</div></div>`).join('')}</div></div>`);
-});
-function showDay(i,scroll){[...seg.children].forEach((b,j)=>{b.classList.toggle('on',i==j);b.setAttribute('aria-selected',i==j)});[...days.children].forEach((d,j)=>d.classList.toggle('on',i==j));
-  if(window.gsap)gsap.fromTo('#'+DAYS[i].id+' .summary, #'+DAYS[i].id+' .stop',{y:18,opacity:0},{y:0,opacity:1,stagger:.03,duration:.5,ease:'power3.out'});
-  if(scroll){const t=document.getElementById('plan');window.__lenis?window.__lenis.scrollTo(t,{offset:-20}):t.scrollIntoView({behavior:'smooth'})}
-  try{localStorage.setItem('kt-day',i)}catch(e){}}
-seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDay(+b.dataset.i)});
-gl.addEventListener('click',e=>{const b=e.target.closest('.gday');if(b)showDay(+b.dataset.i,true)});
-(()=>{const s=new Date('2026-11-18T00:00:00+07:00');let i=Math.floor((new Date()-s)/864e5);if(i<0||i>4){try{i=+(localStorage.getItem('kt-day')||0)}catch(e){i=0}}showDay(Math.max(0,Math.min(4,i||0)))})();
-
-/* ---------- Lookbook data ---------- */
-const U=(id,w)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
-const PX=(id,w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
-const src=(g,w)=>g.s=='u'?U(g.id,w):g.s=='p'?PX(g.id,w):C(g.f,w);
-const page=g=>g.s=='u'?'https://unsplash.com/photos/'+g.pg:g.s=='p'?'https://www.pexels.com/photo/'+g.id+'/':CP(g.f);
-const site=g=>g.s=='u'?'Unsplash':g.s=='p'?'Pexels':'Wikimedia Commons';
-const cm=(k,c)=>({s:'c',f:PHOTOS[k].f,a:PHOTOS[k].a,c});
-const GAL={
- ta:[{s:'u',id:'photo-1740232187966-a42e7e4d1e76',pg:'03RALk-vGHw',a:'Jamison Cameron',c:'Chùa nổi giữa hồ, Tràng An'},
-     {s:'u',id:'photo-1557750255-c76072a7aad1',pg:'PgSxHidgJHQ',a:'Rowan Heuvel',c:'Đền bên mặt nước'},
-     {s:'u',id:'photo-1768245075071-41e815f0355c',pg:'UxmVOGbY0yA',a:'Bernd Dittrich',c:'Hoàng hôn trên núi đá vôi'},
-     cm('ta1','Tràng An buổi chiều'),
-     {s:'p',id:18208587,a:'Pexels',c:'Chùa nổi đền Suối Tiên'},
-     cm('ta2','Những chuyến đò'),
-     {s:'u',id:'photo-1534419068021-43d13b939ead',pg:'I73-kiWh7UI',a:'Hiep Tong',c:'Vách đá nhìn từ trên đò'},
-     cm('ta3','Cửa hang xuyên thuỷ'),
-     {s:'u',id:'photo-1607314657132-c9056e2a1c20',pg:'cNXO5OueLMI',a:'Ricky Nguyen',c:'Bến gỗ ven hồ'}],
- tc:[{s:'p',id:19757775,a:'Yan Ho',c:'Đò trên mặt nước phẳng lặng'},
-     {s:'p',id:2131928,a:'Pexels',c:'Sông uốn giữa đồng lúa và núi đá'},
-     {s:'p',id:2161554,a:'Quang Nguyen Vinh',c:'Đồng lúa nhìn từ trên cao'},
-     cm('tc1','Tam Cốc – Bích Động'),
-     cm('tc2','Thung lũng lúa'),
-     {s:'u',id:'photo-1560079561-3086e6dbde25',pg:'NjFfzHb6VGk',a:'William Jones',c:'Dòng sông từ trên cao'},
-     cm('tc3','Đường vào Tam Cốc'),
-     {s:'p',id:28949259,a:'Viett Anh',c:'Đò và núi đá'}],
- hm:[{s:'u',id:'photo-1770410152736-e4bef2f56a55',pg:'AipTshdpqA8',a:'Bernd Dittrich',c:'Bậc đá lên chùa trên đỉnh'},
-     {s:'u',id:'photo-1489258205848-4b9651de165b',pg:'Vc476sSsj4Y',a:'Eila Lifflander',c:'Hoàng hôn trên đỉnh Ngọa Long'},
-     cm('hm1','Hang Múa buổi sáng'),
-     cm('hm2','Toàn cảnh từ đỉnh núi'),
-     {s:'u',id:'photo-1676835492807-794516506bc3',pg:'fX7pH35Fq3w',a:'Filipe Freitas',c:'Hoàng hôn dưới chân Hang Múa'},
-     {s:'c',f:'Sunset in Ninh Hải, Ninh Binh province, Vietnam, 20240202 1722 5403.jpg',a:'Jakub Hałun',c:'Hoàng hôn Ninh Hải'},
-     {s:'c',f:'Ninh Bình - rural road near Mua Cave Feb 2024.jpg',a:'Wikimedia Commons',c:'Đường làng gần Hang Múa'}],
- tu:[cm('tu1','Thung Ui'),
-     {s:'c',f:'Temple of Emperor Le Dai Hanh, Hoa Lư, Ninh Bình, Vietnam, 20240203 1525 5704.jpg',a:'Jakub Hałun',c:'Kiến trúc cố đô · cùng phong cách'},
-     cm('tu2','Bái Đính · cách Thung Ui ~3km'),
-     {s:'c',f:'VT Ninh Binh - 02 2023 - MIC04236 - Bai Dinh (1) - Insta.jpg',a:'Travelphotographery',c:'Bái Đính lúc chiều'},
-     {s:'p',id:31779225,a:'Pexels',c:'Mái chùa phủ rêu'},
-     {s:'c',f:'Codoj6.JPG',a:'Kien1980v',c:'Cảnh cố đô Hoa Lư'}],
- hl:[cm('hl1','Phố cổ Hoa Lư'),
-     cm('hl2','Toàn cảnh từ núi Kỳ Lân'),
-     {s:'c',f:'Temple of Emperor Le Dai Hanh, Hoa Lư, Ninh Bình, Vietnam, 20240203 1527 5706.jpg',a:'Jakub Hałun',c:'Đền vua Lê Đại Hành'},
-     {s:'p',id:28677296,a:'HIEU NGUYEN',c:'Ninh Bình giữa núi đá'},
-     {s:'c',f:'Hoa Lu landscape.jpg',a:'Deborah Hong',c:'Cảnh Hoa Lư'}],
- hn:[cm('hn1','Hồ Gươm & cầu Thê Húc'),
-     {s:'p',id:19504816,a:'Pexels',c:'Tháp Rùa lúc hoàng hôn'},
-     {s:'p',id:29270595,a:'Pexels',c:'Áo dài đỏ bên Hồ Gươm'},
-     {s:'p',id:13881208,a:'Pexels',c:'Cầu Thê Húc'},
-     {s:'p',id:14689770,a:'Hội Nguyễn',c:'Chùa Trấn Quốc lúc hoàng hôn'},
-     cm('hn3','Chùa Trấn Quốc'),
-     {s:'p',id:32105577,a:'one second before sunset',c:'Phố đường tàu về đêm'},
-     {s:'p',id:30592063,a:'Q. Hưng Phạm',c:'Phố Hà Nội đêm đông'},
-     {s:'p',id:32914156,a:'Pexels',c:'Ẩm thực đường phố'},
-     cm('hn2','Cầu Thê Húc về đêm'),
-     {s:'p',id:35583096,a:'Lucas Dang',c:'Hồ Gươm về đêm'}]
-};
-const LOOK=[
- {k:'ta',name:'Tràng An',mood:'Nước xanh ngọc, núi đá xám rêu, đò gỗ nâu. Cảnh rất “xanh” nên đồ sáng màu sẽ nổi bật.',sw:[['#2F5D50','ngọc'],['#8FB3A0','sage'],['#D9D2C3','đá'],['#6B4E37','gỗ đò'],['#F4EFE6','kem']],
-  thu:[['#F4EFE6','#C9B8F2'],'Đầm/áo trơn màu kem, trắng hoặc lavender nhạt; nón lá hoặc mũ bucket. Mang khăn mỏng vì trong hang mát.'],
-  khoi:[['#EDE6D8','#6B4E37'],'Sơ mi linen trắng/be + quần kaki nâu nhạt — đồng tone kem với Thư.'],
-  yes:['Màu sáng, trơn: kem, trắng, vàng bơ, lavender','Sandal quai hoặc giày êm, dễ bước lên đò','Áo khoác mỏng cho đoạn qua hang'],
-  no:['Xanh lá đậm (chìm vào cảnh)','Màu neon — đá với áo phao cam khi ngồi đò'],time:'08:00–10:00 ánh sáng dịu, mặt nước phẳng'},
- {k:'tc',name:'Tam Cốc',mood:'Sông Ngô Đồng giữa đồng lúa và núi đá; tháng 11 đồng sau mùa gặt có màu xanh – vàng rơm.',sw:[['#5E7F6E','sông'],['#A7B86A','lúa non'],['#D9B65C','rơm'],['#B8AFA3','núi đá'],['#F4E9D8','be']],
-  thu:[['#FFFFFF','#E9CFE0'],'Áo dài trắng/kem hoặc đầm hoa nhí tone pastel — rất hợp khung đò và đồng lúa.'],
-  khoi:[['#1F2A44','#F4E9D8'],'Sơ mi/polo navy hoặc kem + quần be. Navy làm nền cho đồ sáng của Thư.'],
-  yes:['Tone đất & pastel: be, kem, hồng phấn, xanh navy','Nón lá cho ảnh trên đò','Kính râm'],
-  no:['Váy quá dài/bồng khi lên xuống đò','Giày cao gót'],time:'Chiều 14:00–16:00 nắng xiên, nước phản chiếu đẹp'},
- {k:'hm',name:'Hang Múa',mood:'~500 bậc đá, rồng đá trên đỉnh; hoàng hôn cam hồng phủ lên thung lũng Tam Cốc.',sw:[['#E46F5A','hoàng hôn'],['#F2A65A','cam'],['#F7D9C4','đào'],['#7A8F6A','núi'],['#4A5A4F','rêu']],
-  thu:[['#FFFFFF','#C9B8F2'],'Áo croptop/áo thun lavender hoặc trắng + quần ống rộng/chân váy chữ A có quần trong; sneaker. Màu trắng & tím sáng rất nổi trong ánh hoàng hôn.'],
-  khoi:[['#F4F1EA','#2F3B33'],'Áo thun trắng/kem + quần short kaki hoặc jogger tối màu, sneaker. Gọn để leo.'],
-  yes:['Giày thể thao đế bám — bắt buộc','Đồ thoáng, co giãn; mang thêm áo khoác mỏng cho lúc xuống tối','Đỏ hoặc trắng nổi bật trên nền núi xanh'],
-  no:['Sandal đế trơn, giày búp bê','Váy ngắn bay (gió trên đỉnh khá mạnh)'],time:'Lên đỉnh trước 16:30, hoàng hôn khoảng 17:15'},
- {k:'tu',name:'Thung Ui',mood:'Thung lũng cổ, đàn tế đá, mái ngói và gỗ son — rất hợp phong cách cổ phục.',sw:[['#8E2C2C','đỏ son'],['#C9A66B','vàng đồng'],['#6F7F5E','rêu'],['#D8CFC0','đá'],['#3E3A36','gỗ tối']],
-  thu:[['#8E2C2C','#F4EFE6'],'Áo dài hoặc Việt phục tone đỏ đô / kem; tóc búi thấp, trâm cài. Nếu không mặc cổ phục: đầm suông màu kem.'],
-  khoi:[['#F4EFE6','#2B2A33'],'Áo dài nam / sơ mi cổ trụ màu kem hoặc xanh đen + quần tây.'],
-  yes:['Tone đỏ son, kem, nâu gỗ — ăn với kiến trúc','Phụ kiện: quạt giấy, túi cói'],
-  no:['Đồ thể thao, màu neon','Đồ hở vai tại khu vực đền, đàn tế'],time:'13:30–16:00, nắng chiều lên màu gỗ và đá'},
- {k:'hl',name:'Phố cổ Hoa Lư',mood:'Buổi tối: đèn lồng vàng cam, mái ngói cổ, mặt hồ Kỳ Lân phản chiếu ánh đèn.',sw:[['#F5A623','đèn lồng'],['#C0392B','đỏ'],['#1C2541','đêm'],['#3A506B','hồ'],['#F8E9C8','ngà']],
-  thu:[['#F8E9C8','#C9B8F2'],'Đầm/áo dài màu ngà, trắng hoặc lavender + áo len cardigan mỏng. Màu sáng bắt ánh đèn vàng rất đẹp.'],
-  khoi:[['#C9B8A0','#1C2541'],'Áo len/khoác be + quần tối màu; tông ấm đứng cạnh Thư.'],
-  yes:['Màu sáng hoặc pastel để nổi dưới đèn','Áo khoác: tối tháng 11 se lạnh'],
-  no:['Đen toàn thân (chìm vào nền đêm)','Vải bóng phản sáng đèn flash'],time:'18:00–20:30 khi đèn lồng vừa lên'},
- {k:'hn',name:'Hà Nội',mood:'Thu Hà Nội: cầu Thê Húc đỏ, tường vàng phố cũ, hàng cây và hồ nước. Tiệc cưới tối 21.11.',sw:[['#C8102E','cầu Thê Húc'],['#E8B04A','tường vàng'],['#4F6D5B','hàng cây'],['#8C7B6B','nâu'],['#F3EDE2','kem']],
-  thu:[['#E8D9C4','#7E57C2'],'Trench coat/blazer be hoặc áo len + chân váy midi; sáng CN có thể mặc áo dài trắng ra Hồ Gươm.'],
-  khoi:[['#8C7B6B','#F3EDE2'],'Cardigan/len mỏng + sơ mi + quần tây. Tối 21.11: sơ mi/vest chỉn chu cho tiệc cưới Ruby.'],
-  yes:['Layer: áo len, khoác mỏng, khăn quàng','Tone be – nâu – kem, điểm một màu đỏ hoặc tím','Giày đi bộ nhiều trong phố cổ'],
-  no:['Đồ mùa hè quá mỏng cho buổi tối','Giày cao gót trên vỉa hè phố cổ'],time:'Sáng sớm 7:00–9:00 ở Hồ Gươm; hoàng hôn ở Hồ Tây'}
-];
-
-/* ---------- Lookbook render ---------- */
-const lookTabs=document.getElementById('lookTabs'),mason=document.getElementById('mason'),styleBox=document.getElementById('style');
-lookTabs.innerHTML=LOOK.map((l,i)=>`<button data-i="${i}" role="tab">${l.name}<b>${GAL[l.k].length}</b></button>`).join('');
-let curLook=0,failCount=0,okCount=0;
-function showLook(i){curLook=i;const l=LOOK[i],g=GAL[l.k];
-  [...lookTabs.children].forEach((b,j)=>b.classList.toggle('on',i==j));
-  mason.innerHTML=g.map((x,j)=>`<figure class="tile" data-j="${j}"><img class="loading" alt="${x.c}" loading="lazy" src="${src(x,800)}"><figcaption>${x.c} · ${x.a}</figcaption></figure>`).join('');
-  mason.querySelectorAll('img').forEach(im=>{im.onload=()=>{im.classList.remove('loading');okCount++};im.onerror=()=>{const t=im.closest('.tile');t.classList.add('err');im.remove();failCount++;checkNote()}});
-  const sw=a=>a.map(c=>`<span style="background:${c[0]}"><i>${c[1]}</i></span>`).join('');
-  const dots=a=>a.map(c=>`<i style="background:${c}"></i>`).join('');
-  styleBox.innerHTML=`<div class="eyebrow">Style guide</div><h3 style="margin-top:10px">${l.name}</h3><p class="mood">${l.mood}</p>
-   <h5>Bảng màu khung cảnh</h5><div class="sw">${sw(l.sw)}</div>
-   <h5>Phối đồ đôi</h5><div class="duo"><div class="who"><div class="dots">${dots(l.thu[0])}</div><div><b>Thư</b><p>${l.thu[1]}</p></div></div><div class="who"><div class="dots">${dots(l.khoi[0])}</div><div><b>Khôi</b><p>${l.khoi[1]}</p></div></div></div>
-   <h5>Nên</h5><ul>${l.yes.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <h5>Tránh</h5><ul class="no">${l.no.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <h5>Giờ chụp đẹp</h5><p style="font-size:.86rem;color:var(--ink2)">${l.time}</p>`;
-  if(window.gsap)gsap.fromTo('#mason .tile',{y:24,opacity:0},{y:0,opacity:1,stagger:.04,duration:.6,ease:'power3.out'});
-}
-function checkNote(){if(failCount>3&&okCount===0)document.getElementById('lookNote').textContent='Không tải được ảnh trong chế độ xem này — mở bản GitHub Pages (khoimr11.github.io/Ninh-Binh-Trip) để xem đầy đủ ảnh thực tế.'}
-lookTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showLook(+b.dataset.i)});
-showLook(0);
-window.openLook=k=>{const i=LOOK.findIndex(l=>l.k==k);if(i<0)return;showLook(i);const t=document.getElementById('look');window.__lenis?window.__lenis.scrollTo(t,{offset:-20}):t.scrollIntoView({behavior:'smooth'})};
-
-/* ---------- Lightbox ---------- */
-const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbStrip=document.getElementById('lbStrip');
-let lbIdx=0;
-function lbShow(j){const g=GAL[LOOK[curLook].k];lbIdx=(j+g.length)%g.length;const x=g[lbIdx];
-  lbImg.style.opacity=0;lbImg.onload=()=>lbImg.style.opacity=1;lbImg.onerror=()=>lbImg.style.opacity=.2;lbImg.src=src(x,1800);lbImg.alt=x.c;
-  document.getElementById('lbCap').textContent=x.c+' — '+x.a+' / '+site(x);
-  const a=document.getElementById('lbSrc');a.href=page(x);
-  document.getElementById('lbCount').textContent=P2(lbIdx+1)+' / '+P2(g.length)+' · '+LOOK[curLook].name;
-  lbStrip.querySelectorAll('img').forEach((im,i)=>im.classList.toggle('on',i==lbIdx));
-  const on=lbStrip.children[lbIdx];if(on)on.scrollIntoView({inline:'center',block:'nearest'});}
-function lbOpen(j){const g=GAL[LOOK[curLook].k];lbStrip.innerHTML=g.map((x,i)=>`<img src="${src(x,160)}" data-i="${i}" alt="">`).join('');lb.classList.add('on');document.body.style.overflow='hidden';if(window.__lenis)window.__lenis.stop();lbShow(j)}
-function lbClose(){lb.classList.remove('on');document.body.style.overflow='';if(window.__lenis)window.__lenis.start()}
-mason.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t&&!t.classList.contains('err'))lbOpen(+t.dataset.j)});
-document.getElementById('lbClose').onclick=lbClose;
-document.getElementById('lbPrev').onclick=()=>lbShow(lbIdx-1);
-document.getElementById('lbNext').onclick=()=>lbShow(lbIdx+1);
-lbStrip.addEventListener('click',e=>{const im=e.target.closest('img');if(im)lbShow(+im.dataset.i)});
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbShow(lbIdx+1);if(e.key==='ArrowLeft')lbShow(lbIdx-1)});
-let tx=null;const stage=document.getElementById('lbStage');
-stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)lbShow(lbIdx+(dx<0?1:-1));tx=null});
-stage.addEventListener('click',e=>{if(e.target===stage)lbClose()});
-
-
-/* places carousel */
-const rail=document.getElementById('rail');
-rail.innerHTML=PLACES.map((p,i)=>`<article class="card"><div class="ph">${FBS[i]}<img data-photo="${p.ph[0]}" alt="${p.name}" class="loading" draggable="false"><div class="thumbs">${p.ph.map((k,j)=>`<button class="${j?'':'on'}" data-k="${k}" aria-label="Ảnh ${j+1}"><img data-thumb="${k}" alt="" draggable="false"></button>`).join('')}</div><div class="over"><div class="idx">${P2(i+1)} — ${P2(PLACES.length)}</div><h3>${p.name}</h3><div class="kick">${p.kick}</div></div><span class="credit" data-credit></span></div>
- <div class="body"><p>${p.desc}</p><div class="kv">${p.kv.map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div><div class="tip">${p.tip}</div><a href="${M(p.q)}" target="_blank" rel="noopener">Mở bản đồ ↗</a><button class="more" onclick="openLook('${['ta','tc','hm','tu','hl','hn'][i]}')">Xem ${GAL[['ta','tc','hm','tu','hl','hn'][i]].length} ảnh & gợi ý phối đồ →</button></div></article>`).join('');
-rail.querySelectorAll('img[data-photo]').forEach(i=>loadPhoto(i,i.dataset.photo,1400));
-rail.querySelectorAll('img[data-thumb]').forEach(i=>{const p=PHOTOS[i.dataset.thumb];i.onerror=()=>{const t=i.closest('.thumbs');if(t)t.remove()};i.src=C(p.f,120)});
-rail.addEventListener('click',e=>{const b=e.target.closest('.thumbs button');if(!b)return;const ph=b.closest('.ph');ph.querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x==b));const img=ph.querySelector('img[data-photo]');if(img){img.dataset.photo=b.dataset.k;loadPhoto(img,b.dataset.k,1400)}});
-const range=document.getElementById('range'),count=document.getElementById('count');
-const cards=()=>[...rail.children];
-const nearest=()=>{const c=rail.scrollLeft+rail.clientWidth/2;let best=0,d=1e9;cards().forEach((el,i)=>{const m=el.offsetLeft+el.offsetWidth/2;if(Math.abs(m-c)<d){d=Math.abs(m-c);best=i}});return best};
-const snapTo=i=>{i=Math.max(0,Math.min(cards().length-1,i));const el=cards()[i];rail.scrollTo({left:el.offsetLeft-(rail.clientWidth-el.offsetWidth)/2,behavior:'smooth'})};
-let down=false,sx=0,sl=0;
-rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button,a'))return;down=true;sx=e.clientX;sl=rail.scrollLeft});
-addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)rail.classList.add('drag');rail.scrollLeft=sl-dx});
-addEventListener('pointerup',()=>{if(!down)return;down=false;if(rail.classList.contains('drag')){rail.classList.remove('drag');snapTo(nearest())}});
-document.getElementById('prev').onclick=()=>snapTo(nearest()-1);
-document.getElementById('next').onclick=()=>snapTo(nearest()+1);
-function syncRange(){const max=rail.scrollWidth-rail.clientWidth,p=max>0?rail.scrollLeft/max:0;if(document.activeElement!==range){range.value=Math.round(p*1000)}range.style.setProperty('--p',(p*100)+'%');count.innerHTML=`<b>${P2(nearest()+1)}</b> / ${P2(PLACES.length)}`}
-rail.addEventListener('scroll',syncRange,{passive:true});
-range.addEventListener('input',()=>{rail.style.scrollSnapType='none';rail.scrollLeft=(rail.scrollWidth-rail.clientWidth)*range.value/1000});
-range.addEventListener('change',()=>{rail.style.scrollSnapType='';snapTo(nearest());range.blur()});
-rail.tabIndex=0;rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')snapTo(nearest()+1);if(e.key==='ArrowLeft')snapTo(nearest()-1)});
-addEventListener('resize',syncRange);setTimeout(syncRange,50);
-
-/* food */
-const menu=document.getElementById('menu');
-function renderFood(f){menu.innerHTML=FOOD.filter(x=>f=='all'||x.c==f).map((x,i)=>`<div class="dish"><span class="n num">${P2(i+1)}</span><div><h4>${x.name}</h4><div class="w">${x.w}</div><p>${x.d}</p></div><a href="${M(x.q)}" target="_blank" rel="noopener">Bản đồ ↗</a></div>`).join('');
-  if(window.gsap)gsap.fromTo('.dish',{y:16,opacity:0},{y:0,opacity:1,stagger:.03,duration:.5,ease:'power2.out'})}
-document.getElementById('foodFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x==b));renderFood(b.dataset.f)});renderFood('all');
-
-/* checklist */
-const chk=document.getElementById('check');let saved={};try{saved=JSON.parse(localStorage.getItem('kt-check')||'{}')}catch(e){}
-chk.innerHTML=CHECK.map((c,i)=>`<label class="glass"><input type="checkbox" data-i="${i}" ${saved[i]?'checked':''}><span>${c}</span></label>`).join('');
-function upd(){const a=chk.querySelectorAll('input'),n=[...a].filter(x=>x.checked).length;document.getElementById('pbar').style.width=(n/a.length*100)+'%';document.getElementById('pcount').textContent=n+'/'+a.length}
-chk.addEventListener('change',e=>{saved[e.target.dataset.i]=e.target.checked;try{localStorage.setItem('kt-check',JSON.stringify(saved))}catch(_){}upd()});upd();
-
-/* calculator */
-const fF=document.getElementById('fFlight'),fB=document.getElementById('fBuf'),fR=document.getElementById('fRide');
-const hm=m=>{m=(m+1440)%1440;return P2(Math.floor(m/60))+':'+P2(m%60)};
-function calc(){const v=fF.value.split('|'),[h,mi]=v[0].split(':').map(Number),dep=h*60+mi,buf=+fB.value||120,r=+fR.value||45;
-  document.getElementById('calcOut').innerHTML=[['Mở app đặt xe',dep-buf-r-15],['Rời nhà',dep-buf-r,1],['Tới sân bay',dep-buf],['Quầy thủ tục đóng',dep-60],['Có mặt ở cửa ra máy bay',dep-45],['Cất cánh',dep]].map(x=>`<div class="${x[2]?'hl':''}"><span>${x[0]}</span><b class="num">${hm(x[1])}</b></div>`).join('');
-  document.getElementById('calcRoute').textContent=v[2]+'. Giờ cao điểm hoặc mưa: cộng thêm 15–20 phút.'}
-fF.addEventListener('change',()=>{const v=fF.value.split('|');fR.value=v[1];fB.value=v[3];calc()});fB.addEventListener('input',calc);fR.addEventListener('input',calc);calc();
-
-/* album */
-const SLOTS=['Tràng An buổi sáng','Trên đò Tam Cốc','Hoàng hôn Hang Múa','Thung Ui','Đèn lồng Hoa Lư','Hồ Tây','Tiệc cưới Ruby','Cà phê trứng'];
-const ag=document.getElementById('albumGrid');
-ag.innerHTML=`<figure class="tall"><img src="assets/illus.jpg" alt="Minh hoạ Khôi & Thư" loading="lazy"><figcaption>Khôi & Thư</figcaption></figure><figure class="wide"><img src="assets/moto.jpg" alt="" loading="lazy"><figcaption>Sài Gòn, trước chuyến đi</figcaption></figure><figure class="tall"><img src="assets/beach.jpg" alt="" loading="lazy"><figcaption>Chuyến biển gần nhất</figcaption></figure>`+SLOTS.map((s,i)=>`<figure class="slot ${i==2?'wide':''}"><small>${P2(i+1)}</small><b>${s}</b></figure>`).join('');
-document.getElementById('up').addEventListener('change',e=>{const empty=[...ag.querySelectorAll('.slot:not(.filled)')];[...e.target.files].forEach((f,i)=>{const s=empty[i];if(!s)return;const t=s.querySelector('b').textContent;s.classList.add('filled');s.innerHTML=`<img src="${URL.createObjectURL(f)}" alt=""><figcaption>${t}</figcaption>`})});
-
-document.getElementById('bookList').innerHTML=BOOK.map(b=>`<div class="addr rv"><small>${b[0]}</small><b>${b[1]}</b><p>${b[2]}</p><a href="${M(b[3])}" target="_blank" rel="noopener">Google Maps ↗</a></div>`).join('');
-document.getElementById('photoCredits').innerHTML=[...new Map(Object.values(PHOTOS).map(p=>[p.f,p])).values()].map(p=>`<a href="${CP(p.f)}" target="_blank" rel="noopener">${p.f.replace(/\.(jpe?g)$/i,'')}</a> — ${p.a}, ${p.l}`).join(' · ')+'. Nguồn: Wikimedia Commons.';
-
-
-/* countdown */
-const target=new Date('2026-11-18T17:00:00+07:00');
-function tick(){const s=Math.max(0,(target-new Date())/1000);
-  document.getElementById('cd-d').textContent=P2(Math.floor(s/86400));document.getElementById('cd-h').textContent=P2(Math.floor(s%86400/3600));document.getElementById('cd-m').textContent=P2(Math.floor(s%3600/60));document.getElementById('cd-s').textContent=P2(Math.floor(s%60));
-  if(s<=0)document.getElementById('cd-label').textContent='Đang trên hành trình'}
-tick();setInterval(tick,1000);
-
-/* nav */
-const navL=[...document.querySelectorAll('.topnav a.l')],tabL=[...document.querySelectorAll('.tabbar a')];
-const ids=['home','journey','glance','plan','places','look','food','depart','album','book'];
-function nav(){let cur='home';for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id}
-  const map={glance:'plan',book:'album'};navL.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+(map[cur]||cur)));
-  tabL.forEach(a=>a.classList.toggle('on',a.dataset.s.split(',').includes(cur)));
-  const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'}
-addEventListener('scroll',nav,{passive:true});nav();
-
-/* plane: static placement along the path (start), nose aligned with the path tangent */
-const fp=document.getElementById('flightPath'),plane=document.getElementById('plane');
-function placePlane(t){const L=fp.getTotalLength(),a=fp.getPointAtLength(L*t),b=fp.getPointAtLength(Math.min(L,L*t+1)),c=fp.getPointAtLength(Math.max(0,L*t-1));const ang=Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI;plane.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${ang})`)}
-placePlane(0);
-
-/* motion */
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(window.gsap&&window.ScrollTrigger&&!reduce){
-  gsap.registerPlugin(ScrollTrigger);
-  let lenis=null;
-  if(window.Lenis){lenis=new Lenis({lerp:.1,smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
-  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-10}):t.scrollIntoView({behavior:'smooth'})}));
-  document.querySelectorAll('.split').forEach(el=>{const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;w.appendChild(s);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType==1&&c.tagName!=='BR')wrap(c)})};wrap(el)});
-  gsap.from('#heroTitle .w > span',{yPercent:110,stagger:.08,duration:1.3,ease:'expo.out',delay:.15});
-  gsap.from('.hero .kick,.hero .by,.hero .cd,#cd-label',{y:24,opacity:0,stagger:.1,duration:1,ease:'power3.out',delay:.5});
-  gsap.to('#heroPh',{scale:1.12,yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.hero-in',{yPercent:-30,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'40% top',end:'bottom top',scrub:true}});
-  gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
-  document.querySelectorAll('[data-count]').forEach(el=>{const v=+el.dataset.count,pre=el.dataset.prefix||'',o={n:0};el.textContent=pre+'0';gsap.to(o,{n:v,duration:1.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%'},onUpdate:()=>el.textContent=pre+Math.round(o.n).toLocaleString('vi-VN')})});
-  gsap.fromTo('.frame .art',{clipPath:'inset(14% 8% 14% 8% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 28px)',ease:'none',scrollTrigger:{trigger:'.frame',start:'top 90%',end:'center 55%',scrub:true}});
-  gsap.fromTo('.frame .clip',{y:60},{y:-30,ease:'none',scrollTrigger:{trigger:'.frame',scrub:true}});
-  // route: draw the line and move the plane along it, always nose-first
-  const L=fp.getTotalLength(),bp=document.getElementById('busPath');
-  gsap.set(fp,{strokeDasharray:L,strokeDashoffset:L});gsap.set(bp,{opacity:0});
-  const st={t:0};
-  gsap.timeline({scrollTrigger:{trigger:'#routeSvg',start:'top 75%',end:'bottom 50%',scrub:1}})
-    .to(fp,{strokeDashoffset:0,ease:'none'},0)
-    .to(st,{t:1,ease:'none',onUpdate:()=>placePlane(st.t)},0)
-    .to(bp,{opacity:1,duration:.12});
-  gsap.fromTo('#interPh',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'#interlude',start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.from('#nbTitle .w > span',{yPercent:110,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'#interlude',start:'top 55%'}});
-  gsap.from('.card',{x:80,opacity:0,stagger:.08,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#rail',start:'top 85%'}});
-  addEventListener('load',()=>ScrollTrigger.refresh());
-} else { placePlane(1); }
-</script>
-</body>
-</html>
+const PH={"trangan": [["c2", 1280, 960], ["c4", 1280, 960], ["c37", 960, 1280], ["c12", 960, 1280], ["c61", 960, 1280], ["c184", 960, 1280], ["c70", 1280, 720], ["c117", 960, 1280], ["c129", 1280, 960], ["c139", 1280, 960], ["c146", 1280, 960], ["c87", 960, 1280], ["c96", 960, 1280], ["c107", 960, 1280], ["c161", 1280, 960], ["c167", 960, 1280], ["c188", 960, 1280], ["c204", 1280, 960]], "tamcoc": [["tamcoc_c86", 960, 1280], ["tamcoc_c90", 960, 1280], ["tamcoc_c95", 960, 1280], ["tamcoc_c51", 960, 1280], ["tamcoc_c13", 960, 1280], ["tamcoc_c21", 960, 1280], ["tamcoc_c66", 960, 1280], ["tamcoc_c58", 960, 1280], ["tamcoc_c104", 960, 1280], ["tamcoc_c100", 720, 1280], ["tamcoc_c26", 960, 1280], ["tamcoc_c44", 960, 1280]], "hoalu": [["hoalu_c4", 960, 1280], ["hoalu_c42", 720, 1280], ["hoalu_c48", 960, 1280], ["hoalu_c52", 960, 1280], ["hoalu_c36", 960, 1280], ["hoalu_c20", 960, 1280], ["hoalu_c34", 960, 1280], ["hoalu_c9", 960, 1280], ["hoalu_c23", 960, 1280]], "hanoi": [["hanoi_c45", 960, 1280], ["hanoi_c53", 960, 1280], ["hanoi_c80", 960, 1280], ["hanoi_c84", 960, 1280], ["hanoi_c37", 960, 1280], ["hanoi_c25", 960, 1280], ["hanoi_c74", 960, 1280]], "hanoi22": [["hanoi22_c15", 960, 1280], ["hanoi22_c55", 960, 1280], ["hanoi22_c56", 960, 1280], ["hanoi22_c11", 960, 1280], ["hanoi22_c0", 960, 1280], ["hanoi22_c3", 960, 1280], ["hanoi22_c53", 960, 1280]]};
+const CH=[
+ ['hoalu','19.11','Phố cổ Ninh Bình','Tối đầu tiên ở Ninh Bình. Đèn lồng soi xuống mặt hồ, ăn tối thật chậm, đi bộ thật lâu.'],
+ ['trangan','20.11','Tràng An','Một ngày trên nước. Ngồi đò qua hang, qua đền, rồi leo Hang Múa ngắm cả thung lũng từ trên cao.'],
+ ['tamcoc','21.11','Tam Cốc','Buổi sáng cuối ở Ninh Bình. Cà phê bên sông, nem rán, mấy chiếc thuyền nằm im chờ khách.'],
+ ['hanoi','21.11','Hà Nội về đêm','Về lại Hà Nội lúc trời vừa tắt nắng. Hoàng hôn trên hồ, Nhà thờ Lớn lên đèn, phố cổ chưa chịu ngủ.'],
+ ['hanoi22','22.11','Hà Nội, chậm','Chiều cuối. Ăn thêm một bữa, uống thêm một ly, đi thêm vài con phố rồi mới chịu về.']];
+const m=document.getElementById('chapters');
+CH.forEach((c,i)=>{const s=document.createElement('section');s.className='ch rv';s.id=c[0];
+ s.innerHTML=`<div class="head"><div class="no serif">0${i+1}</div><div class="cap">${c[1]}.2026</div><h3 class="serif">${c[2]}</h3></div><p class="lede">${c[3]}</p>
+ <div class="row"><div class="reel" data-play="${c[0]}"><img src="assets/film/${c[0]}.jpg" alt="" loading="lazy"><div class="play"><b>▶</b>Xem clip</div></div>
+ <div><div class="gal">${(PH[c[0]]||[]).map(p=>`<img src="assets/photos/${p[0]}.jpg" width="${p[1]}" height="${p[2]}" loading="lazy" alt="">`).join('')}</div><div class="cap hint">Vuốt ngang để xem ảnh</div></div></div>`;
+ m.appendChild(s)});
+const bgm=document.getElementById('bgm'),mu=document.getElementById('mu');let want=true;
+function fade(to,ms=900){const st=bgm.volume,t0=performance.now();return new Promise(r=>{(function f(t){const k=Math.min(1,(t-t0)/ms);bgm.volume=st+(to-st)*k;k<1?requestAnimationFrame(f):r()})(t0)})}
+async function bgOn(){if(!want)return;bgm.volume=0;try{await bgm.play();mu.classList.add('on');fade(.8)}catch(e){}}
+async function bgOff(){await fade(0,500);bgm.pause();mu.classList.remove('on')}
+mu.onclick=()=>{if(bgm.paused){want=true;bgOn()}else{want=false;bgOff()}};
+document.getElementById('gate').onclick=e=>{e.currentTarget.classList.add('off');bgOn()};
+const md=document.getElementById('modal'),mb=document.getElementById('mb');
+function close(){md.classList.remove('on');mb.innerHTML='';document.body.style.overflow='';bgOn()}
+document.getElementById('x').onclick=close;md.onclick=e=>{if(e.target===md)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){bgOff();mb.innerHTML=`<video src="assets/film/${p.dataset.play}.mp4" controls autoplay playsinline></video>`;md.classList.add('on');document.body.style.overflow='hidden';const v=mb.querySelector('video');v.onended=close;return}
+ const g=e.target.closest('.gal img');if(g){mb.innerHTML=`<img src="${g.src}">`;md.classList.add('on')}});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!bgm.paused){bgm.pause();mu.classList.remove('on')}});
+</script></body></html>
