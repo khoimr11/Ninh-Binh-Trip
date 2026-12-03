@@ -39,27 +39,27 @@ background:radial-gradient(140px 70px at var(--mx,30%) var(--my,0%),rgba(255,255
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:500 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border:0;transition:transform .5s var(--ease)}
 .btn svg{width:14px;height:14px;flex:none}
 /* ---------- gate ---------- */
-#gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;cursor:pointer;color:var(--walnut)}
-#gate .strip{position:absolute;top:0;bottom:0;width:20.2%;transition:transform 1.3s var(--ease)}
-#gate .strip:nth-child(1){left:0;background:var(--ivory)}#gate .strip:nth-child(2){left:20%;background:var(--taupe);transition-delay:.06s}
-#gate .strip:nth-child(3){left:40%;background:var(--terra);transition-delay:.12s}#gate .strip:nth-child(4){left:60%;background:var(--olive);transition-delay:.18s}
-#gate .strip:nth-child(5){left:80%;background:var(--walnut);transition-delay:.24s}
-#gate .card{position:relative;z-index:2;text-align:center;padding:48px 40px;border-radius:32px;color:var(--walnut);transition:opacity .6s,transform 1s var(--ease)}
-#gate h1{font:300 clamp(46px,9vw,124px)/.92 var(--serif);font-style:italic}
+#gate{position:fixed;inset:0;z-index:200;cursor:pointer;color:var(--ivory);background:#120d0a;overflow:hidden;transition:opacity 1.2s var(--ease) .5s,visibility 0s 1.8s}
+#gate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%;transform:scale(1.04);transition:transform 1.8s var(--ease),filter 1.4s}
+#gate .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,8,.35),transparent 30%,transparent 45%,rgba(18,12,8,.82))}
+#gate .card{position:absolute;left:50%;bottom:max(7vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,88vw);text-align:center;padding:34px 28px 30px;border-radius:30px;color:var(--ivory);
+background:linear-gradient(180deg,rgba(50,34,24,.42),rgba(50,34,24,.3));transition:opacity .7s,transform 1s var(--ease)}
+@media(min-width:900px){#gate .card{left:6vw;transform:none;width:min(620px,44vw);text-align:left;bottom:9vh}#gate.off .card{transform:translateY(30px)}#gate .tap{justify-content:flex-start}}
+#gate h1{font:300 clamp(44px,8vw,104px)/.92 var(--serif);font-style:italic}
 #gate h1 span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(10px);animation:rise 1.1s var(--ease) forwards}
-#gate .eyebrow{margin-top:24px;opacity:0;animation:rise 1s var(--ease) 1s forwards}
-#gate .tap{margin-top:34px;display:inline-flex;gap:12px;align-items:center;opacity:0;animation:rise 1s var(--ease) 1.5s forwards}
+#gate .eyebrow{margin-top:20px;opacity:0;animation:rise 1s var(--ease) 1s forwards}
+#gate .tap{margin-top:26px;display:inline-flex;gap:12px;align-items:center;opacity:0;animation:rise 1s var(--ease) 1.5s forwards}
 #gate .tap i{width:9px;height:9px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 0 rgba(194,97,63,.6);animation:ping 1.8s infinite}
+#gate .loc{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;opacity:0;animation:rise 1s var(--ease) .6s forwards}
 @keyframes ping{70%{box-shadow:0 0 0 16px rgba(194,97,63,0)}100%{box-shadow:0 0 0 0 rgba(194,97,63,0)}}
 @keyframes rise{to{opacity:1;transform:none;filter:none}}
-#gate.off{pointer-events:none}#gate.off .card{opacity:0;transform:scale(.94)}
-#gate.off .strip:nth-child(odd){transform:translateY(-101%)}#gate.off .strip:nth-child(even){transform:translateY(101%)}
+#gate.off{opacity:0;visibility:hidden;pointer-events:none}#gate.off .card{opacity:0;transform:translate(-50%,30px)}#gate.off video{transform:scale(1.25);filter:blur(6px)}
 /* ---------- top bar ---------- */
 #top{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;z-index:60;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 #top>*{pointer-events:auto}
 #top .glass{background:linear-gradient(180deg,rgba(50,34,24,.5),rgba(50,34,24,.36))}
 #brand{padding:11px 18px;display:flex;gap:10px;align-items:center}
-#brand b{font:400 17px/1 var(--serif);font-style:italic;letter-spacing:0;text-transform:none}
+#brand{white-space:nowrap}#brand b{font:400 17px/1 var(--serif);font-style:italic;letter-spacing:0;text-transform:none}
 #top .r{display:flex;gap:8px;align-items:center}
 #lang{display:flex;padding:4px}
 #lang button{all:unset;cursor:pointer;padding:9px 12px;border-radius:99px;font:600 11px/1 var(--sans);letter-spacing:.14em;opacity:.65;transition:all .4s var(--ease)}
@@ -151,14 +151,14 @@ font:400 clamp(90px,23vw,380px)/.8 var(--serif);letter-spacing:-.04em;transform:
 box-shadow:0 0 0 10px #1b1410,0 0 0 11px rgba(255,255,255,.12),0 50px 100px rgba(30,18,10,.35)}
 .phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 1.6s var(--ease)}
 .phone video.on{opacity:1;transform:none}
-.phone .ctl{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;padding:8px 8px 8px 18px;align-items:center;z-index:2}
+.phone .ctl{position:absolute;left:14px;right:14px;bottom:14px;gap:8px;display:flex;justify-content:space-between;padding:8px 8px 8px 18px;align-items:center;z-index:2}
 .phone .prog{position:absolute;left:0;top:0;height:3px;background:var(--terra);width:calc(var(--dp,0) * 100%);z-index:2;transition:width .6s var(--ease)}
 .day{min-height:92vh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:6vh 0}
 .day .no{font:300 clamp(90px,14vw,200px)/.8 var(--serif);color:var(--taupe);opacity:.5}
 .day h3{font:300 clamp(40px,5.4vw,84px)/1 var(--serif);font-style:italic}
 .day p{font:300 19px/1.7 var(--serif);max-width:44ch}
 .day .mobvid{display:none;position:relative}
-.day .mobvid .snd{position:absolute;right:12px;bottom:12px;padding:10px 14px}
+.day .mobvid .snd{position:absolute;right:62px;bottom:12px;padding:10px 14px}
 @media(max-width:860px){.days{grid-template-columns:1fr}.days>div:first-child{display:none}.day{min-height:auto}.day .mobvid{display:block;border-radius:28px;overflow:hidden;aspect-ratio:9/16;max-height:78vh;background:#000}.day .mobvid video{width:100%;height:100%;object-fit:cover}}
 /* ---------- journal ---------- */
 #journal{padding:16vh 0 12vh;background:var(--walnut);color:var(--ivory);overflow:hidden}
@@ -179,7 +179,7 @@ transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .
 #viewer .track::-webkit-scrollbar{display:none}
 #viewer .sl{flex:0 0 100%;scroll-snap-align:center;height:100%;position:relative;background:#111}
 #viewer .sl img,#viewer .sl video{width:100%;height:100%;object-fit:contain}
-#viewer .sl .mute{position:absolute;right:14px;bottom:14px;z-index:3;padding:10px 14px}
+#viewer .sl .mute{position:absolute;right:66px;bottom:14px;z-index:3;padding:10px 14px}#viewer .sl .fsb{right:14px;bottom:14px}
 #viewer .x{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;width:48px;height:48px;justify-content:center;padding:0}
 #viewer .nav2{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:10px 14px}
 #viewer .nav2 i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.4);transition:all .4s}#viewer .nav2 i.on{width:22px;background:#fff}
@@ -202,17 +202,27 @@ transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .
 .ghead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:4vh}
 .ghead h2{font:300 clamp(56px,8vw,140px)/.9 var(--serif)}
 .ghead .now{display:flex;gap:10px;align-items:center;padding:10px 16px}
-.book{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:1600px;--pw:min(74vw,calc(66svh * .75));
-padding:6vh calc(50vw - var(--pw) / 2) 8vh;gap:0}
-.book::-webkit-scrollbar{display:none}
-.pg{flex:0 0 var(--pw);aspect-ratio:3/4;scroll-snap-align:center;position:relative;transform-style:preserve-3d;will-change:transform;cursor:pointer}
-.pg .sheet{position:absolute;inset:0;background:#0d0a08;overflow:hidden;border-radius:2px 6px 6px 2px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.pg img,.pg video{width:100%;height:100%;object-fit:cover}
-.pg .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--sd,90deg),rgba(0,0,0,.55),rgba(0,0,0,0) 55%);opacity:var(--so,0)}
-.pg .gloss{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 3%,rgba(255,255,255,.12) 5%,transparent 16%)}
+.flip{position:relative;width:var(--pw);aspect-ratio:3/4;margin:5vh auto 6vh;perspective:2400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;--pw:min(78vw,calc(64svh * .75))}
+.flip::before,.flip::after{content:"";position:absolute;inset:0;border-radius:2px 8px 8px 2px;background:#e9dfd0;transform:translate(6px,5px);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.flip::after{transform:translate(3px,2.5px);background:#f3ebdf}
+.pg{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;z-index:1}
+.pg.cur{z-index:3}.pg.top{z-index:4}
+.pg .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#0d0a08;border-radius:2px 8px 8px 2px}
+.pg .back{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(90deg,#efe6d8,#e3d8c7);border-radius:8px 2px 2px 8px}
+.pg img,.pg video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pg .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.45));opacity:var(--so,0)}
+.pg .gloss{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 3%,rgba(255,255,255,.12) 5%,transparent 16%)}
 .pg .live{position:absolute;top:12px;left:12px;padding:7px 11px;font:600 9px/1 var(--sans);letter-spacing:.2em;display:flex;gap:6px;align-items:center}
 .pg .live i{width:6px;height:6px;border-radius:50%;background:#ff5a3c;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.25}}
+.fsb{position:absolute;right:12px;bottom:12px;width:42px;height:42px;padding:0;justify-content:center;z-index:5}
+.fsb svg{width:16px;height:16px}
+.flip.spread{width:calc(var(--pw) * 2);--pw:min(40vw,calc(68svh * .75))}
+.flip.spread .pg{left:50%;width:50%;right:auto}.flip.spread .pg.left{left:0;transform:none!important}
+.flip.spread::before,.flip.spread::after{border-radius:8px}
+.flip.spread .spine{position:absolute;left:50%;top:0;bottom:0;width:40px;margin-left:-20px;z-index:6;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.28) 45%,rgba(255,255,255,.08) 52%,transparent)}
+.flip.spread .pg.left .face{border-radius:8px 2px 2px 8px}
+.flip .hint{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;opacity:.55}
 .gbar{display:flex;justify-content:center;align-items:center;gap:14px}
 .gbar .btn{width:52px;height:52px;padding:0;justify-content:center}
 .gbar .pn{font:400 22px/1 var(--serif);font-style:italic;min-width:110px;text-align:center}
@@ -232,9 +242,9 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 </head>
 <body class="lock">
 <div id="cur"></div>
-<div id="gate"><div class="strip"></div><div class="strip"></div><div class="strip"></div><div class="strip"></div><div class="strip"></div>
- <div class="card glass ink"><h1><span style="animation-delay:.1s">Five</span> <span style="animation-delay:.25s">Days,</span><br><span style="animation-delay:.45s">One</span> <span style="animation-delay:.6s">Autumn</span></h1>
- <div class="eyebrow">Field Notes · Hà Nội — Ninh Bình · 18—22.11.2026</div><div class="tap eyebrow"><i></i><span data-i="tap"></span></div></div></div>
+<div id="gate"><video src="assets/film/hug.mp4" poster="assets/film/hug.jpg" autoplay muted loop playsinline></video><div class="veil"></div><div class="loc eyebrow">Tràng An · 20.11.2026 · 12:51</div>
+ <div class="card glass"><h1><span style="animation-delay:.1s">Five</span> <span style="animation-delay:.25s">Days,</span><br><span style="animation-delay:.45s">One</span> <span style="animation-delay:.6s">Autumn</span></h1>
+ <div class="eyebrow">Field Notes · Hà Nội — Ninh Bình · 18—22.11.2026</div><div class="tap eyebrow"><i></i><span data-tr="tap"></span></div></div></div>
 
 <header id="top">
  <a href="#hero" id="brand" class="glass"><b>Field Notes</b><span class="eyebrow" style="font-size:9px;opacity:.75">N° 01—09</span></a>
@@ -247,16 +257,16 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
    <span class="t" id="mt">Một Thời</span><span class="bars"><i></i><i></i><i></i></span></button>
  </div>
 </header>
-<div id="pl" class="glass"><div class="h eyebrow"><span data-i="playlist"></span><span id="plc"></span></div><div id="trs"></div>
- <div class="ctl"><button class="glass btn" id="pp"></button><button class="glass btn" id="nx" data-i="next"></button></div></div>
+<div id="pl" class="glass"><div class="h eyebrow"><span data-tr="playlist"></span><span id="plc"></span></div><div id="trs"></div>
+ <div class="ctl"><button class="glass btn" id="pp"></button><button class="glass btn" id="nx" data-tr="next"></button></div></div>
 
 <nav id="tabs" class="glass"><div class="blob"></div>
- <a href="#hero"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span data-i="t_home"></span></a>
- <a href="#days"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span data-i="t_days"></span></a>
- <a href="#journal"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M12 4h6.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H12"/></svg><span data-i="t_journal"></span></a>
- <a href="#gallery"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 5V3.5h11.5c.8 0 1.5.7 1.5 1.5v13H16"/><path d="m3 16 4-4 4 4 2-2 3 3"/></svg><span data-i="t_gallery"></span></a>
- <a href="#film"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg><span data-i="t_film"></span></a>
- <a href="plan.html" data-ext><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span data-i="t_plan"></span></a>
+ <a href="#hero"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Home</span></a>
+ <a href="#days"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Days</span></a>
+ <a href="#journal"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M12 4h6.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H12"/></svg><span>Journal</span></a>
+ <a href="#gallery"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 5V3.5h11.5c.8 0 1.5.7 1.5 1.5v13H16"/><path d="m3 16 4-4 4 4 2-2 3 3"/></svg><span>Gallery</span></a>
+ <a href="#film"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg><span>Film</span></a>
+ <a href="plan.html" data-ext><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Plan</span></a>
 </nav>
 <audio id="bgm" preload="none"></audio>
 
@@ -264,74 +274,74 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
   <video src="assets/film/trailer.mp4" poster="assets/film/trailer.jpg" autoplay muted loop playsinline></video>
   <div class="veil"></div>
   <div class="in">
-    <div class="eyebrow" data-i="hero_eb"></div>
+    <div class="eyebrow" data-tr="hero_eb"></div>
     <h1><span class="ln" data-split>Five Days,</span><span class="ln" data-split><em>One Autumn</em></span></h1>
     <div class="meta"><span class="eyebrow">Hà Nội</span><span class="eyebrow">Ninh Bình</span><span class="eyebrow">18 — 22.11.2026</span></div>
     <div class="row">
-      <button class="glass btn" data-play="trailer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-i="b_trailer"></span></button>
-      <button class="glass btn" data-play="film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-i="b_film"></span></button>
+      <button class="glass btn" data-play="trailer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-tr="b_trailer"></span></button>
+      <button class="glass btn" data-play="film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-tr="b_film"></span></button>
     </div>
   </div>
 </section>
 
 <section class="lede wrap">
-  <div class="eyebrow reveal" data-i="prologue"></div>
+  <div class="eyebrow reveal" data-tr="prologue"></div>
   <p id="words"></p>
 </section>
 
 <section id="through"><div class="pin">
   <video src="assets/film/hoalu.mp4" poster="assets/film/hoalu.jpg" muted loop playsinline autoplay preload="metadata"></video>
-  <div class="knock"><span>Hà Nội</span><i>&amp; Ninh Bình</i><small data-i="north"></small></div>
-  <div class="after"><div class="eyebrow" data-i="th_eb"></div><h2 data-i="th_h"></h2></div>
+  <div class="knock"><span>Hà Nội</span><i>&amp; Ninh Bình</i><small data-tr="north"></small></div>
+  <div class="after"><div class="eyebrow" data-tr="th_eb"></div><h2 data-tr="th_h"></h2></div>
 </div></section>
 
 <section class="wrap reveal"><div class="nums">
-  <div><b data-count="5">0</b><span class="eyebrow" data-i="n_days"></span></div>
-  <div><b data-count="9">0</b><span class="eyebrow" data-i="n_issues"></span></div>
-  <div><b data-count="1334">0</b><span class="eyebrow" data-i="n_moments"></span></div>
-  <div><b data-count="2">0</b><span class="eyebrow" data-i="n_us"></span></div>
+  <div><b data-count="5">0</b><span class="eyebrow" data-tr="n_days"></span></div>
+  <div><b data-count="9">0</b><span class="eyebrow" data-tr="n_issues"></span></div>
+  <div><b data-count="1334">0</b><span class="eyebrow" data-tr="n_moments"></span></div>
+  <div><b data-count="2">0</b><span class="eyebrow" data-tr="n_us"></span></div>
 </div></section>
 
 <div class="mq"><div class="tr" id="mq"></div></div>
 
 <section id="palette" class="wrap"><div class="pal">
-  <div><div class="eyebrow reveal" style="margin-bottom:18px" data-i="pal"></div><div class="sw" id="sw"></div></div>
+  <div><div class="eyebrow reveal" style="margin-bottom:18px" data-tr="pal"></div><div class="sw" id="sw"></div></div>
   <div class="palimg reveal" id="palimg"><div class="glass tag eyebrow" id="paltag">Warm Ivory</div></div>
 </div></section>
 
 <section id="days" class="wrap"><div class="days">
-  <div><div class="phone" id="phone"><div class="prog"></div><div class="glass ctl"><span class="eyebrow" id="phlbl">N° 01</span><button class="glass btn" style="padding:10px 14px" id="phsnd"></button></div></div></div>
+  <div><div class="phone" id="phone"><div class="prog"></div><div class="glass ctl"><span class="eyebrow" id="phlbl">N° 01</span><span style="display:flex;gap:6px"><button class="glass btn" style="padding:10px 14px" id="phsnd"></button><button class="glass btn" style="width:40px;height:40px;padding:0;justify-content:center" id="phfs"></button></span></div></div></div>
   <div id="daylist"></div>
 </div></section>
 
 <section id="journal">
-  <div class="wrap jhead"><h2 class="serif reveal" data-i="j_h"></h2><div class="eyebrow reveal" style="opacity:.8" data-i="j_eb"></div></div>
+  <div class="wrap jhead"><h2 class="serif reveal" data-tr="j_h"></h2><div class="eyebrow reveal" style="opacity:.8" data-tr="j_eb"></div></div>
   <div class="shelf" id="shelf"></div>
+</section>
+
+<section id="gallery">
+  <div class="wrap ghead"><h2 class="serif reveal">Gallery</h2>
+   <div><div class="eyebrow reveal" style="opacity:.8;margin-bottom:14px" data-tr="g_eb"></div><div class="glass now eyebrow reveal" style="font-size:10px"><span class="bars" style="display:flex;gap:2px;align-items:flex-end;height:10px"></span>♪ <span data-tr="g_now"></span></div></div></div>
+  <div class="flip" id="book"><div class="eyebrow hint" data-tr="g_hint"></div></div>
+  <div class="gbar"><button class="glass btn" id="gl">‹</button><div class="pn"><span id="gpn">01</span><small id="gis"></small></div><button class="glass btn" id="gr">›</button></div>
 </section>
 
 <section id="film"><div class="pin">
   <div class="clip"><video src="assets/film/tamcoc.mp4" poster="assets/film/tamcoc.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
   <div class="in"><div>
-    <div class="eyebrow" data-i="f_eb"></div>
+    <div class="eyebrow" data-tr="f_eb"></div>
     <h2 style="margin:22px 0 34px">Five Days,<br><em>One Autumn</em></h2>
-    <div class="btns"><button class="glass btn" data-play="film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-i="b_film"></span></button>
-    <button class="glass btn" data-play="trailer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-i="b_trailer"></span></button></div>
+    <div class="btns"><button class="glass btn" data-play="film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-tr="b_film"></span></button>
+    <button class="glass btn" data-play="trailer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-tr="b_trailer"></span></button></div>
   </div></div>
 </div></section>
-
-<section id="gallery">
-  <div class="wrap ghead"><h2 class="serif reveal">Gallery</h2>
-   <div><div class="eyebrow reveal" style="opacity:.8;margin-bottom:14px" data-i="g_eb"></div><div class="glass now eyebrow reveal" style="font-size:10px"><span class="bars" style="display:flex;gap:2px;align-items:flex-end;height:10px"></span>♪ <span data-i="g_now"></span></div></div></div>
-  <div class="book" id="book"></div>
-  <div class="gbar"><button class="glass btn" id="gl">‹</button><div class="pn"><span id="gpn">01</span><small id="gis"></small></div><button class="glass btn" id="gr">›</button></div>
-</section>
 
 <footer id="end">
   <div class="eyebrow" style="margin-bottom:28px;opacity:.6">Field Notes — End of trip</div>
   <h2 id="endh"></h2>
-  <span class="eyebrow" data-i="credits"></span>
-  <div class="btns"><a class="glass btn" href="plan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg><span data-i="b_plan"></span></a>
-  <button class="glass btn" data-play="film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-i="b_film"></span></button></div>
+  <span class="eyebrow" data-tr="credits"></span>
+  <div class="btns"><a class="glass btn" href="plan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg><span data-tr="b_plan"></span></a>
+  <button class="glass btn" data-play="film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-tr="b_film"></span></button></div>
 </footer>
 
 <div id="viewer"><button class="glass btn x" aria-label="Close">✕</button><button class="glass btn arr l">‹</button><div class="track"></div><button class="glass btn arr r">›</button><div class="glass nav2"></div></div>
@@ -354,16 +364,21 @@ const I={
  g_eb:['Lật từng trang · ảnh và video chạy trong cùng khung','Turn the pages · photos and video in the same frame'],g_now:['Đang phát: Martini With Olives','Now playing: Martini With Olives'],
  end:['Rồi sẽ có chuyến sau.','There will be a next trip.'],
  credits:['Hà Nội · Ninh Bình · Tràng An · Tam Cốc · Hang Múa<br>18 — 22.11.2026 · chín số tạp chí, một bộ phim','Hà Nội · Ninh Bình · Tràng An · Tam Cốc · Hang Múa<br>18 — 22.11.2026 · nine issues, one film'],
- b_plan:['Kế hoạch ban đầu','The original plan'],live:['VIDEO','LIVE']};
+ b_plan:['Kế hoạch ban đầu','The original plan'],live:['VIDEO','LIVE'],g_hint:['Vuốt hoặc kéo để lật trang · chạm để mở bài','Swipe or drag to turn · tap to open the issue'],fs:['Toàn màn hình','Fullscreen']};
+const FSI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+function fs(v){if(!v)return;const on=()=>{v.muted=false;v.controls=true;v.play().catch(()=>{});if(want&&!bgm.paused){window._fsResume=true;fade(0,300).then(()=>bgm.pause())}};
+ const off=()=>{v.controls=false;v.muted=true;if(window._fsResume&&want){window._fsResume=false;load(target()).then(state)}};
+ if(v.webkitEnterFullscreen&&/iPhone|iPod/.test(navigator.userAgent)){on();v.addEventListener('webkitendfullscreen',off,{once:true});v.webkitEnterFullscreen();return}
+ const r=v.requestFullscreen||v.webkitRequestFullscreen;if(r){on();const h=()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement){off();document.removeEventListener('fullscreenchange',h);document.removeEventListener('webkitfullscreenchange',h)}};document.addEventListener('fullscreenchange',h);document.addEventListener('webkitfullscreenchange',h);r.call(v)}}
 const T=k=>(I[k]||[k,k])[LANG=='vi'?0:1];
 const DAYS=[
- {no:'01',v:'hanoi',d:'18 — 19.11',p:'Hà Nội · 21°02′N 105°51′E',t:['Đêm đầu tiên','The First Night'],x:['Hạ cánh khi trời đã tối. Một vòng xe máy cùng Long, đồ ăn vỉa hè trên ghế nhựa, và sáng hôm sau chúng mình xách vali lên đường về Ninh Bình.','We landed after dark. A scooter ride with Long, street food on plastic stools, and the next morning we packed up and headed south to Ninh Bình.']},
- {no:'02',v:'hoalu',d:'19.11',p:'Ninh Bình · 20°15′N 105°58′E',t:['Phố cổ Ninh Bình','The Old Quarter'],x:['Ngôi chùa sáng như một chiếc đèn lồng, tiệm kẹo, pizza bên sông, và chiếc máy ảnh dùng một lần được giữ khư khư cả tối.','A pagoda lit like a lantern, a candy shop, pizza by the river, and a disposable camera guarded all night.']},
- {no:'03',v:'trangan',d:'20.11',p:'Tràng An · 20°15′N 105°54′E',t:['Tràng An','Trang An'],x:['Ba tiếng trên thuyền giữa những vách đá, qua hang, qua đền trên nước — rồi một cái ôm thật lâu ở bến.','Three hours on a bamboo boat between cliffs, through caves, past temples on water — and one long hug at the pier.']},
- {no:'04',v:'tamcoc',d:'21.11',p:'Tam Cốc · 20°13′N 105°56′E',t:['Tam Cốc','Tam Coc'],x:['Cà phê dưới gốc cây, nắm tay nhau qua cây cầu đá cũ, bữa sáng kéo dài thành cả một buổi sáng.','Coffee under a tree, hands held on an old stone bridge, a breakfast that turned into a whole morning.']},
- {no:'05',v:'hanoi',d:'21.11',p:'Hồ Tây · Phố cổ',t:['Hà Nội về đêm','Hanoi After Dark'],x:['Về lại thành phố: điệu nhảy bên Hồ Tây, đám cưới của Ruby, cà phê trứng trên ban công và tiệm đồ chơi lúc nửa đêm.','Back in the city: a dance by West Lake, Ruby’s wedding, egg coffee on a balcony and toy shops at midnight.']},
- {no:'06',v:'hanoi22',d:'22.11',p:'Hà Nội · ngày cuối',t:['Hà Nội, chậm','Hanoi, Slowly'],x:['Squishy, Nhà thờ Lớn, bánh sừng bò ở Hàng Đào, tấm selfie cuối cùng — rồi chúng mình bay về.','Squishy toys, the cathedral, a croissant on Hàng Đào, one last selfie — and then the flight home.']}];
-const ITITLE={1:['Mục lục','Index'],2:['Phố cổ Ninh Bình','Old Quarter, Ninh Binh'],3:['Tràng An, buổi sáng','Trang An, morning'],4:['Nước & Đá','Water & Stone'],5:['Đèn lồng & Hang Múa','Lanterns & Hang Mua'],
+ {no:'01',v:'trailer',d:'18 — 19.11',p:'Hà Nội · 21°02′N 105°51′E',t:['Đêm đầu tiên','The First Night'],x:['Khôi bay ra trước. Tối đó ăn lề đường, dạo Hồ Tây, bún chả và nhân trần cùng Long. Hai giờ sáng Thư tới, sáng ra chúng mình bắt xe khách về Ninh Bình.','Khôi flew in first: street food, a night ride around West Lake, bún chả and herbal tea with Long. Thư landed at 2 a.m., and in the morning we caught the coach to Ninh Bình.']},
+ {no:'02',v:'hoalu',d:'19.11',p:'Ninh Bình · 20°15′N 105°58′E',t:['Phố cổ Hoa Lư','The Old Quarter'],x:['Bún chả quạt số 5, rồi phố cổ Hoa Lư lên đèn: tiệm kẹo, điệu nhảy bên tháp, pizza bên sông ở Pizza Sen và chiếc máy ảnh dùng một lần được giữ khư khư cả tối.','Bún chả quạt No. 5, then Hoa Lư old quarter at dusk: a candy shop, a dance by the tower, pizza by the river at Pizza Sen, and a disposable camera guarded all night.']},
+ {no:'03',v:'trangan',d:'20.11',p:'Tràng An · Hang Múa',t:['Tràng An','Trang An'],x:['Starbucks và chiếc nón lá mới mua, một cái ôm ở bến, rồi ba tiếng trên thuyền qua hang, qua đền. Chiều qua giàn đèn lồng, leo Hang Múa — Thư đi chân trần — tối ăn dê ở Chính Thư.','Starbucks and a new straw hat, a hug at the pier, then three hours on a boat through caves and past temples. Lanterns in the afternoon, the climb up Hang Múa — Thư barefoot — and goat for dinner at Chính Thư.']},
+ {no:'04',v:'tamcoc',d:'21.11 · sáng',p:'Tam Cốc · 20°13′N 105°56′E',t:['Tam Cốc','Tam Coc'],x:['Trả phòng, gửi đồ, rồi cả buổi sáng ở Tam Cốc: bến thuyền, nắm tay nhau qua cây cầu đá, bữa sáng và cà phê bên sông. 13h lên xe về Hà Nội.','Checked out, bags stored, a whole morning in Tam Cốc: the boat pier, hand in hand across the stone bridge, breakfast and coffee by the river. Coach back to Hà Nội at 1 p.m.']},
+ {no:'05',v:'hanoi',d:'21.11 · tối',p:'Hồ Tây · Vinpalace · Giảng',t:['Một tối, hai Hà Nội','One Evening, Two Hanois'],x:['Khôi ở đám cưới Ruby, Thư một mình ngắm hoàng hôn Hồ Tây và uống cà phê trứng ở Giảng. 21h chúng mình gặp lại, dạo phố, ghé tiệm đồ chơi, rồi về khách sạn unbox squishy.','Khôi at Ruby’s wedding, Thư alone with a West Lake sunset and egg coffee at Giảng. At 9 p.m. we met again: night streets, toy shops, then back to the hotel to unbox squishy toys.']},
+ {no:'06',v:'hanoi22',d:'22.11',p:'Hà Nội · ngày cuối',t:['Hà Nội, chậm','Hanoi, Slowly'],x:['Trả phòng lúc trưa. Miến lươn Chân Cầm, trầm và nến gần Nhà thờ Lớn, một điệu nhảy bên hồ, cà phê Giảng lần cuối — rồi ra Nội Bài bay về.','Checked out at noon. Eel noodles on Chân Cầm, incense and candles near the cathedral, a dance by the lake, one last egg coffee at Giảng — then Nội Bài and the flight home.']}];
+const ITITLE={1:['Mục lục','Index'],2:['Phố cổ Ninh Bình','Old Quarter, Ninh Binh'],3:['Tràng An, buổi trưa','Trang An, noon'],4:['Nước & Đá','Water & Stone'],5:['Đèn lồng & Hang Múa','Lanterns & Hang Mua'],
  6:['Tam Cốc','Tam Coc'],7:['Hồ Tây & đám cưới','West Lake & a wedding'],8:['Hà Nội về đêm','Hanoi after dark'],9:['Hà Nội, chậm','Hanoi, slowly']};
 const PAL=[['Warm Ivory','#F3E9DC','#4A3223'],['Warm Taupe','#A48F7A','#fff'],['Terracotta','#C2613F','#fff'],['Olive Green','#6B6F4E','#fff'],['Walnut Brown','#4A3223','#F3E9DC']];
 const TRACKS=[['motthoi','Một Thời','Phim · Five Days'],['martini','Martini With Olives','Gallery'],['herewithme','Here With Me','Trailer'],['stayforawhile','Stay For A While','Tràng An'],
@@ -371,11 +386,11 @@ const TRACKS=[['motthoi','Một Thời','Phim · Five Days'],['martini','Martini
  ['losecontrol','Lose Control',''],['hatlungtung','Hát Lung Tung','']];
 
 /* ---------- i18n ---------- */
-function i18n(){document.documentElement.lang=LANG;$$('[data-i]').forEach(e=>e.innerHTML=T(e.dataset.i));
+function i18n(){document.documentElement.lang=LANG;$$('[data-tr]').forEach(e=>e.innerHTML=T(e.dataset.tr));
  $$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==LANG));
  const wp=$('#words');wp.innerHTML=T('words').split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
  let ci=0;$('#endh').innerHTML=T('end').split(' ').map(w=>`<span style="display:inline-block;white-space:nowrap">${[...w].map(c=>`<span class="ch" style="transition-delay:${(ci++)*.035}s">${c}</span>`).join('')}</span>`).join(' ');
- renderDays();renderShelf();renderPL();$('#phsnd').textContent=T(phv&&!phv.muted?'mute':'sound');onScroll()}
+ renderDays();renderShelf();renderPL();if(PAGES.length&&!busy)setPages();$('#phsnd').textContent=T(phv&&!phv.muted?'mute':'sound');onScroll()}
 $$('#lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem('fn_lang',LANG)}catch(e){}i18n()});
 
 /* ---------- music ---------- */
@@ -400,7 +415,7 @@ addEventListener('click',e=>{if(!e.target.closest('#pl,#mus'))$('#pl').classList
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!bgm.paused){bgm.pause()}else if(!document.hidden&&want&&cur>=0&&!$('#player').classList.contains('open'))bgm.play().catch(()=>{})});
 
 /* ---------- gate ---------- */
-$('#gate').onclick=()=>{$('#gate').classList.add('off');document.body.classList.remove('lock');document.body.classList.add('go');load(0).then(state);setTimeout(()=>$('#gate').remove(),1700)};
+$('#gate').onclick=()=>{$('#gate').classList.add('off');document.body.classList.remove('lock');document.body.classList.add('go');load(0).then(state);setTimeout(()=>$('#gate').remove(),2100)};
 
 /* ---------- glass specular, cursor, magnetic ---------- */
 const cursor=$('#cur');
@@ -433,39 +448,44 @@ function renderShelf(){const sh=$('#shelf');if(!MAN.length)return;sh.innerHTML='
   const cv=d.querySelector('.cv');d.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;cv.style.setProperty('--ry',((x-.5)*16)+'deg');cv.style.setProperty('--rx',((.5-y)*12)+'deg');cv.style.setProperty('--gx',x*100+'%');cv.style.setProperty('--gy',y*100+'%')});
   d.addEventListener('pointerleave',()=>{cv.style.setProperty('--ry','0deg');cv.style.setProperty('--rx','0deg')});sh.appendChild(d)})}
 const poster=s=>s.replace(/\.mp4$/,'.poster.jpg');
-let PAGES=[];
-function buildBook(){const bk=$('#book');
- MAN.filter(m=>m.no!=1).forEach(m=>m.slides.slice(0,-1).forEach(s=>PAGES.push({s,no:m.no})));
- bk.innerHTML=PAGES.map((p,i)=>`<div class="pg" data-i="${i}"><div class="sheet">${p.s.endsWith('.mp4')?`<video data-src="${p.s}" poster="${poster(p.s)}" muted loop playsinline preload="none"></video><div class="glass live"><i></i><span data-i="live">${T('live')}</span></div>`:`<img loading="lazy" src="${p.s}" alt="">`}<div class="gloss"></div><div class="shade"></div></div></div>`).join('');
- $$('#book .pg').forEach(pg=>pg.onclick=()=>{const p=PAGES[+pg.dataset.i],m=MAN.find(x=>x.no==p.no);openViewer(m,m.slides.indexOf(p.s))});bookFx()}
+let PAGES=[],gi=0,busy=false,SPREAD=false;const book=$('#book');const mqSp=matchMedia('(min-width:900px) and (min-aspect-ratio:4/3)');
+function setMode(){SPREAD=mqSp.matches;book.classList.toggle('spread',SPREAD);if(!book.querySelector('.spine')){const sp=document.createElement('div');sp.className='spine';book.appendChild(sp)}if(PAGES.length&&!busy)setPages()}
+mqSp.addEventListener?mqSp.addEventListener('change',setMode):mqSp.addListener(setMode);
+function pageEl(i){const p=PAGES[i];if(!p)return null;const d=document.createElement('div');d.className='pg';d.dataset.i=i;
+ d.innerHTML=`<div class="face">${p.s.endsWith('.mp4')?`<video src="${p.s}" poster="${poster(p.s)}" muted loop playsinline preload="metadata"></video><div class="glass live"><i></i><span>${T('live')}</span></div><button class="glass btn fsb" aria-label="${T('fs')}">${FSI}</button>`:`<img src="${p.s}" alt="" draggable="false">`}<div class="gloss"></div><div class="shade"></div></div><div class="back">${SPREAD?`<img src="${p.s.endsWith('.mp4')?poster(p.s):p.s}" alt="" draggable="false">`:''}</div>`;
+ const b=d.querySelector('.fsb');if(b){b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();fs(d.querySelector('video'))}}return d}
+function setPages(){$$('#book .pg').forEach(x=>x.remove());const c=pageEl(gi),n=pageEl(gi+1);if(n){n.style.transform='none';book.prepend(n)}if(c){c.classList.add('cur');book.appendChild(c)}
+ if(SPREAD){const l=pageEl(gi-1);if(l){l.classList.add('left');l.querySelector('video')?.removeAttribute('src');book.prepend(l)}}
+ const v=c&&c.querySelector('video');if(v)v.play().catch(()=>{});
+ if(PAGES[gi]){$('#gpn').textContent=String(gi+1).padStart(2,'0')+' / '+PAGES.length;$('#gis').textContent='N° '+String(PAGES[gi].no).padStart(2,'0')+' · '+(ITITLE[PAGES[gi].no]||['',''])[LANG=='vi'?0:1]}
+ [gi+2,gi-1].forEach(k=>{const p=PAGES[k];if(p&&!p.s.endsWith('.mp4')){const im=new Image();im.src=p.s}})}
+function buildBook(){MAN.filter(m=>m.no!=1).forEach(m=>m.slides.slice(0,-1).forEach(s=>PAGES.push({s,no:m.no})));setMode();setPages()}
+function swapLeft(){if(!SPREAD)return;$('#book .pg.left')?.remove();const l=pageEl(gi-2);if(l){l.classList.add('left');book.prepend(l)}}
+function setRot(el,deg){el.style.transform=`rotateY(${deg}deg)`;const sh=el.querySelector('.shade');sh&&sh.style.setProperty('--so',Math.min(1,Math.abs(deg)/110))}
+function animTo(el,from,to,ms,done){const t0=performance.now();busy=true;(function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);setRot(el,from+(to-from)*e);if(k<1)requestAnimationFrame(f);else{busy=false;done&&done()}})(t0)}
+function turn(dir,from){if(busy)return;if(dir>0){if(gi>=PAGES.length-1)return;const c=$('#book .pg.cur');c.querySelector('video')?.pause();animTo(c,from??0,-180,from!=null?380:780,()=>{gi++;setPages()})}
+ else{if(gi<=0)return;swapLeft();const p=pageEl(gi-1);p.classList.add('top');setRot(p,from??-180);book.appendChild(p);$('#book .pg.cur')?.querySelector('video')?.pause();animTo(p,from??-180,0,from!=null?380:780,()=>{gi--;setPages()})}}
+$('#gl').onclick=()=>turn(-1);$('#gr').onclick=()=>turn(1);
+addEventListener('keydown',e=>{const r=book.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0||$('#viewer').classList.contains('open'))return;if(e.key=='ArrowRight')turn(1);if(e.key=='ArrowLeft')turn(-1)});
+let dg=null;
+book.addEventListener('pointerdown',e=>{if(busy||e.button>0)return;dg={x:e.clientX,y:e.clientY,t:performance.now(),dir:0,el:null,moved:false,id:e.pointerId}});
+book.addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;
+ if(!dg.dir){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){dg=null;return}dg.dir=dx<0?1:-1;dg.moved=true;try{book.setPointerCapture(dg.id)}catch(_){}
+  if(dg.dir>0&&gi<PAGES.length-1)dg.el=$('#book .pg.cur');else if(dg.dir<0&&gi>0){swapLeft();dg.el=pageEl(gi-1);dg.el.classList.add('top');book.appendChild(dg.el)}}
+ if(!dg.el)return;const pw=book.offsetWidth/(SPREAD?2:1),k=Math.max(0,Math.min(1,Math.abs(dx)/pw));setRot(dg.el,dg.dir>0?-k*180:-180+k*180)});
+function endDrag(e){if(!dg)return;const d=dg;dg=null;if(!d.moved){const r=book.getBoundingClientRect(),onLeft=SPREAD&&e.clientX<r.left+r.width/2&&gi>0;const p=PAGES[onLeft?gi-1:gi],m=MAN.find(x=>x.no==p.no);if(p&&m)openViewer(m,m.slides.indexOf(p.s));return}
+ if(!d.el)return;const dx=e.clientX-d.x,pw=book.offsetWidth/(SPREAD?2:1),k=Math.abs(dx)/pw,fast=Math.abs(dx)/(performance.now()-d.t)>.45,cur=d.dir>0?-k*180:-180+k*180;
+ if(k>.33||fast){if(d.dir>0){d.el.querySelector('video')?.pause();animTo(d.el,cur,-180,380,()=>{gi++;setPages()})}else animTo(d.el,cur,0,380,()=>{gi--;setPages()})}
+ else{if(d.dir>0)animTo(d.el,cur,0,300);else animTo(d.el,cur,-180,300,()=>{d.el.remove();setPages()})}}
+book.addEventListener('pointerup',endDrag);book.addEventListener('pointercancel',e=>{if(dg&&dg.el){const el=dg.el,dir=dg.dir;dg=null;dir>0?setRot(el,0):(el.remove(),setPages())}else dg=null});
 fetch('assets/posts/manifest.json').then(r=>r.json()).then(M=>{MAN=M;
  const covers=M.map(m=>m.cover);
  PAL.forEach(([n,c,ink],i)=>{const b=document.createElement('button');b.style.background=c;b.style.color=ink;b.innerHTML=`<span class="eyebrow">${n}</span><small>${c}</small>`;
   b.onclick=()=>pick(i);$('#sw').appendChild(b);const im=new Image();im.src=covers[(i*2+1)%covers.length];im.alt=n;$('#palimg').prepend(im)});
  renderShelf();buildBook();pick(0);watch();
-}).catch(()=>watch());
+}).catch(e=>{console.error(e);watch()});
 function pick(i){$$('#sw button').forEach((b,k)=>b.classList.toggle('on',k==i));const ims=$$('#palimg img').reverse();ims.forEach((m,k)=>m.classList.toggle('on',k==i));
  $('#paltag').textContent=PAL[i][0];document.body.style.setProperty('--bg',PAL[i][1]);document.body.style.setProperty('--fg',i==0?'#241E1A':(i==4?'#F3E9DC':'#fff'))}
-
-/* ---------- book (page-turn) ---------- */
-const book=$('#book');let gi=0;
-function bookFx(){const r=book.getBoundingClientRect(),cx=r.left+r.width/2,pw=$('#book .pg')?.offsetWidth||1;let best=1e9;
- $$('#book .pg').forEach(pg=>{const b=pg.getBoundingClientRect(),d=(b.left+b.width/2-cx)/pw,a=Math.max(-1.6,Math.min(1.6,d));
-  if(Math.abs(d)>3.2){pg.style.visibility='hidden';return}pg.style.visibility='';
-  const ang=-a*58,z=-Math.abs(a)*180;pg.style.transformOrigin=a>0?'0% 50%':'100% 50%';
-  pg.style.transform=`translateX(${-a*pw*.28}px) translateZ(${z}px) rotateY(${ang}deg)`;pg.style.zIndex=100-Math.round(Math.abs(d)*10);
-  const sh=pg.querySelector('.shade');sh.style.setProperty('--so',Math.min(1,Math.abs(a)*.9));sh.style.setProperty('--sd',a>0?'90deg':'270deg');
-  const v=pg.querySelector('video');if(v){if(Math.abs(d)<1.6&&!v.src)v.src=v.dataset.src;Math.abs(d)<.5?v.play().catch(()=>{}):v.pause()}
-  if(Math.abs(d)<best){best=Math.abs(d);gi=+pg.dataset.i}});
- if(PAGES[gi]){$('#gpn').textContent=String(gi+1).padStart(2,'0')+' / '+PAGES.length;$('#gis').textContent='N° '+String(PAGES[gi].no).padStart(2,'0')+' · '+(ITITLE[PAGES[gi].no]||['',''])[LANG=='vi'?0:1]}}
-book.addEventListener('scroll',()=>requestAnimationFrame(bookFx),{passive:true});addEventListener('resize',bookFx);
-const go=k=>{const pg=$$('#book .pg')[Math.max(0,Math.min(PAGES.length-1,gi+k))];pg&&book.scrollTo({left:pg.offsetLeft-(book.clientWidth-pg.offsetWidth)/2,behavior:'smooth'})};
-$('#gl').onclick=()=>go(-1);$('#gr').onclick=()=>go(1);
-// mouse drag to flip on desktop
-let dragX=null,dragS=0;book.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')return;dragX=e.clientX;dragS=book.scrollLeft;book.style.scrollSnapType='none'});
-addEventListener('pointermove',e=>{if(dragX!==null)book.scrollLeft=dragS-(e.clientX-dragX)*1.4},{passive:true});
-addEventListener('pointerup',e=>{if(dragX===null)return;const moved=Math.abs(e.clientX-dragX);dragX=null;book.style.scrollSnapType='';if(moved>6){go(0);book.dataset.drag=1;setTimeout(()=>delete book.dataset.drag,50)}});
-book.addEventListener('click',e=>{if(book.dataset.drag){e.stopPropagation();e.preventDefault()}},true);
 // gallery soundtrack
 new IntersectionObserver(es=>es.forEach(e=>{const was=inGal;inGal=e.isIntersecting;if(was!==inGal&&want&&cur>=0&&!$('#player').classList.contains('open'))load(target()).then(state)}),{threshold:.35}).observe($('#gallery'));
 
@@ -474,8 +494,8 @@ const ph=$('#phone');let phv=null,dcur=-1;
 function renderDays(){const dl=$('#daylist');const L=LANG=='vi'?0:1;
  if(!$$('#phone video').length)DAYS.forEach((d,i)=>{const v=document.createElement('video');v.src=`assets/film/${d.v}.mp4`;v.poster=`assets/film/${d.v}.jpg`;v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.dataset.i=i;ph.prepend(v)});
  dl.innerHTML='';DAYS.forEach((d,i)=>{const el=document.createElement('article');el.className='day';el.dataset.i=i;
- el.innerHTML=`<div class="no reveal">${d.no}</div><div class="eyebrow reveal">${d.d} · ${d.p}</div><h3 class="reveal">${d.t[L]}</h3><p class="reveal">${d.x[L]}</p><div class="mobvid"><video src="assets/film/${d.v}.mp4" poster="assets/film/${d.v}.jpg" muted loop playsinline preload="none"></video><button class="glass btn snd">${T('sound')}</button></div>`;dl.appendChild(el);dio.observe(el)});
- $$('.mobvid .snd').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;v.muted=!v.muted;b.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff();v.play()});
+ el.innerHTML=`<div class="no reveal">${d.no}</div><div class="eyebrow reveal">${d.d} · ${d.p}</div><h3 class="reveal">${d.t[L]}</h3><p class="reveal">${d.x[L]}</p><div class="mobvid"><video src="assets/film/${d.v}.mp4" poster="assets/film/${d.v}.jpg" muted loop playsinline preload="none"></video><button class="glass btn snd">${T('sound')}</button><button class="glass btn fsb">${FSI}</button></div>`;dl.appendChild(el);dio.observe(el)});
+ $$('.mobvid .fsb').forEach(b=>b.onclick=()=>fs(b.parentElement.querySelector('video')));$$('.mobvid .snd').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;v.muted=!v.muted;b.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff();v.play()});
  if(dcur>=0)$('#phlbl').textContent='N° '+DAYS[dcur].no+' · '+DAYS[dcur].t[L];watch()}
 const dio=new IntersectionObserver(es=>es.forEach(e=>{const mv=e.target.querySelector('.mobvid video');
  if(!e.isIntersecting){mv&&mv.pause();return}const i=+e.target.dataset.i;
@@ -483,14 +503,14 @@ const dio=new IntersectionObserver(es=>es.forEach(e=>{const mv=e.target.querySel
  if(i===dcur)return;dcur=i;const vids=$$('#phone video').reverse();
  vids.forEach((v,k)=>{if(k===i){v.classList.add('on');v.currentTime=0;v.muted=phv?phv.muted:true;v.play().catch(()=>{});phv=v}else{v.classList.remove('on');v.pause();v.muted=true}});
  ph.style.setProperty('--dp',(i+1)/DAYS.length);$('#phlbl').textContent='N° '+DAYS[i].no+' · '+DAYS[i].t[LANG=='vi'?0:1]}),{rootMargin:'-45% 0px -45% 0px'});
-$('#phsnd').onclick=()=>{if(!phv)return;phv.muted=!phv.muted;$('#phsnd').textContent=T(phv.muted?'sound':'mute');if(!phv.muted)musOff()};
+$('#phfs').innerHTML=FSI;$('#phfs').onclick=()=>fs(phv);$('#phsnd').onclick=()=>{if(!phv)return;phv.muted=!phv.muted;$('#phsnd').textContent=T(phv.muted?'sound':'mute');if(!phv.muted)musOff()};
 
 /* ---------- viewer ---------- */
 function openViewer(m,start=0){const tr=$('#viewer .track'),nv=$('#viewer .nav2');tr.innerHTML='';nv.innerHTML='';
  m.slides.forEach(s=>{const d=document.createElement('div');d.className='sl';
-  d.innerHTML=s.endsWith('.mp4')?`<video src="${s}" poster="${poster(s)}" muted loop playsinline preload="metadata"></video><button class="glass btn mute">${T('sound')}</button>`:`<img src="${s}" alt="">`;
+  d.innerHTML=s.endsWith('.mp4')?`<video src="${s}" poster="${poster(s)}" muted loop playsinline preload="metadata"></video><button class="glass btn mute">${T('sound')}</button><button class="glass btn fsb" aria-label="fullscreen">${FSI}</button>`:`<img src="${s}" alt="">`;
   tr.appendChild(d);nv.appendChild(document.createElement('i'));
-  const mb=d.querySelector('.mute');if(mb)mb.onclick=()=>{const v=d.querySelector('video');v.muted=!v.muted;mb.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff()}});
+  const fb=d.querySelector('.fsb');if(fb)fb.onclick=()=>fs(d.querySelector('video'));const mb=d.querySelector('.mute');if(mb)mb.onclick=()=>{const v=d.querySelector('video');v.muted=!v.muted;mb.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff()}});
  $('#viewer').classList.add('open');document.body.classList.add('lock');requestAnimationFrame(()=>{tr.scrollLeft=start*tr.clientWidth;upd()})}
 function upd(){const tr=$('#viewer .track'),i=Math.round(tr.scrollLeft/tr.clientWidth);$$('#viewer .nav2 i').forEach((d,k)=>d.classList.toggle('on',k==i));
  $$('#viewer .sl').forEach((s,k)=>{const v=s.querySelector('video');if(v){k==i?v.play().catch(()=>{}):v.pause()}})}

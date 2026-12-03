@@ -32,7 +32,7 @@
  },
  {
   "no": 3,
-  "title": "Trang An, morning",
+  "title": "Trang An, noon",
   "cover": "assets/posts/03/cover.jpg",
   "slides": [
    "assets/posts/03/slide_01.jpg",
@@ -59,10 +59,10 @@
    "assets/posts/04/slide_04.jpg",
    "assets/posts/04/slide_05.mp4",
    "assets/posts/04/slide_06.mp4",
-   "assets/posts/04/slide_07.jpg",
+   "assets/posts/04/slide_07.mp4",
    "assets/posts/04/slide_08.mp4",
    "assets/posts/04/slide_09.mp4",
-   "assets/posts/04/slide_10.mp4",
+   "assets/posts/04/slide_10.jpg",
    "assets/posts/04/slide_11.mp4",
    "assets/posts/04/slide_12.jpg",
    "assets/posts/04/slide_13.jpg"
@@ -75,12 +75,13 @@
   "slides": [
    "assets/posts/05/slide_01.jpg",
    "assets/posts/05/slide_02.jpg",
-   "assets/posts/05/slide_03.mp4",
+   "assets/posts/05/slide_03.jpg",
    "assets/posts/05/slide_04.jpg",
    "assets/posts/05/slide_05.jpg",
    "assets/posts/05/slide_06.mp4",
    "assets/posts/05/slide_07.jpg",
-   "assets/posts/05/slide_08.jpg"
+   "assets/posts/05/slide_08.mp4",
+   "assets/posts/05/slide_09.jpg"
   ]
  },
  {
@@ -109,12 +110,11 @@
   "slides": [
    "assets/posts/07/slide_01.jpg",
    "assets/posts/07/slide_02.mp4",
-   "assets/posts/07/slide_03.mp4",
+   "assets/posts/07/slide_03.jpg",
    "assets/posts/07/slide_04.jpg",
-   "assets/posts/07/slide_05.jpg",
+   "assets/posts/07/slide_05.mp4",
    "assets/posts/07/slide_06.mp4",
-   "assets/posts/07/slide_07.mp4",
-   "assets/posts/07/slide_08.jpg"
+   "assets/posts/07/slide_07.jpg"
   ]
  },
  {
@@ -143,9 +143,10 @@
    "assets/posts/09/slide_04.jpg",
    "assets/posts/09/slide_05.jpg",
    "assets/posts/09/slide_06.mp4",
-   "assets/posts/09/slide_07.jpg",
+   "assets/posts/09/slide_07.mp4",
    "assets/posts/09/slide_08.jpg",
-   "assets/posts/09/slide_09.jpg"
+   "assets/posts/09/slide_09.jpg",
+   "assets/posts/09/slide_10.jpg"
   ]
  }
 ]
