@@ -1,0 +1,151 @@
+[
+ {
+  "no": 1,
+  "title": "Field Notes — Index",
+  "cover": "assets/posts/01/cover.jpg",
+  "slides": [
+   "assets/posts/01/slide_01.jpg",
+   "assets/posts/01/slide_02.jpg",
+   "assets/posts/01/slide_03.jpg",
+   "assets/posts/01/slide_04.jpg",
+   "assets/posts/01/slide_05.mp4",
+   "assets/posts/01/slide_06.jpg"
+  ]
+ },
+ {
+  "no": 2,
+  "title": "Old Quarter, Ninh Binh",
+  "cover": "assets/posts/02/cover.jpg",
+  "slides": [
+   "assets/posts/02/slide_01.jpg",
+   "assets/posts/02/slide_02.mp4",
+   "assets/posts/02/slide_03.mp4",
+   "assets/posts/02/slide_04.jpg",
+   "assets/posts/02/slide_05.mp4",
+   "assets/posts/02/slide_06.mp4",
+   "assets/posts/02/slide_07.mp4",
+   "assets/posts/02/slide_08.mp4",
+   "assets/posts/02/slide_09.mp4",
+   "assets/posts/02/slide_10.mp4",
+   "assets/posts/02/slide_11.jpg"
+  ]
+ },
+ {
+  "no": 3,
+  "title": "Trang An, morning",
+  "cover": "assets/posts/03/cover.jpg",
+  "slides": [
+   "assets/posts/03/slide_01.jpg",
+   "assets/posts/03/slide_02.jpg",
+   "assets/posts/03/slide_03.mp4",
+   "assets/posts/03/slide_04.jpg",
+   "assets/posts/03/slide_05.jpg",
+   "assets/posts/03/slide_06.mp4",
+   "assets/posts/03/slide_07.jpg",
+   "assets/posts/03/slide_08.mp4",
+   "assets/posts/03/slide_09.mp4",
+   "assets/posts/03/slide_10.jpg",
+   "assets/posts/03/slide_11.jpg"
+  ]
+ },
+ {
+  "no": 4,
+  "title": "Water & Stone",
+  "cover": "assets/posts/04/cover.jpg",
+  "slides": [
+   "assets/posts/04/slide_01.jpg",
+   "assets/posts/04/slide_02.jpg",
+   "assets/posts/04/slide_03.mp4",
+   "assets/posts/04/slide_04.jpg",
+   "assets/posts/04/slide_05.mp4",
+   "assets/posts/04/slide_06.mp4",
+   "assets/posts/04/slide_07.jpg",
+   "assets/posts/04/slide_08.mp4",
+   "assets/posts/04/slide_09.mp4",
+   "assets/posts/04/slide_10.mp4",
+   "assets/posts/04/slide_11.mp4",
+   "assets/posts/04/slide_12.jpg",
+   "assets/posts/04/slide_13.jpg"
+  ]
+ },
+ {
+  "no": 5,
+  "title": "Lanterns & Hang Mua",
+  "cover": "assets/posts/05/cover.jpg",
+  "slides": [
+   "assets/posts/05/slide_01.jpg",
+   "assets/posts/05/slide_02.jpg",
+   "assets/posts/05/slide_03.mp4",
+   "assets/posts/05/slide_04.jpg",
+   "assets/posts/05/slide_05.jpg",
+   "assets/posts/05/slide_06.mp4",
+   "assets/posts/05/slide_07.jpg",
+   "assets/posts/05/slide_08.jpg"
+  ]
+ },
+ {
+  "no": 6,
+  "title": "Tam Coc",
+  "cover": "assets/posts/06/cover.jpg",
+  "slides": [
+   "assets/posts/06/slide_01.jpg",
+   "assets/posts/06/slide_02.mp4",
+   "assets/posts/06/slide_03.mp4",
+   "assets/posts/06/slide_04.jpg",
+   "assets/posts/06/slide_05.mp4",
+   "assets/posts/06/slide_06.jpg",
+   "assets/posts/06/slide_07.mp4",
+   "assets/posts/06/slide_08.mp4",
+   "assets/posts/06/slide_09.mp4",
+   "assets/posts/06/slide_10.mp4",
+   "assets/posts/06/slide_11.jpg",
+   "assets/posts/06/slide_12.jpg"
+  ]
+ },
+ {
+  "no": 7,
+  "title": "West Lake & a wedding",
+  "cover": "assets/posts/07/cover.jpg",
+  "slides": [
+   "assets/posts/07/slide_01.jpg",
+   "assets/posts/07/slide_02.mp4",
+   "assets/posts/07/slide_03.mp4",
+   "assets/posts/07/slide_04.jpg",
+   "assets/posts/07/slide_05.jpg",
+   "assets/posts/07/slide_06.mp4",
+   "assets/posts/07/slide_07.mp4",
+   "assets/posts/07/slide_08.jpg"
+  ]
+ },
+ {
+  "no": 8,
+  "title": "Hanoi after dark",
+  "cover": "assets/posts/08/cover.jpg",
+  "slides": [
+   "assets/posts/08/slide_01.jpg",
+   "assets/posts/08/slide_02.jpg",
+   "assets/posts/08/slide_03.mp4",
+   "assets/posts/08/slide_04.jpg",
+   "assets/posts/08/slide_05.jpg",
+   "assets/posts/08/slide_06.mp4",
+   "assets/posts/08/slide_07.jpg",
+   "assets/posts/08/slide_08.jpg"
+  ]
+ },
+ {
+  "no": 9,
+  "title": "Hanoi, slowly",
+  "cover": "assets/posts/09/cover.jpg",
+  "slides": [
+   "assets/posts/09/slide_01.jpg",
+   "assets/posts/09/slide_02.mp4",
+   "assets/posts/09/slide_03.mp4",
+   "assets/posts/09/slide_04.jpg",
+   "assets/posts/09/slide_05.jpg",
+   "assets/posts/09/slide_06.mp4",
+   "assets/posts/09/slide_07.jpg",
+   "assets/posts/09/slide_08.jpg",
+   "assets/posts/09/slide_09.jpg"
+  ]
+ }
+]
