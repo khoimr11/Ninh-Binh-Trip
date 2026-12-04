@@ -438,7 +438,7 @@ body.still .route .rider>use,body.still #thread .tav>use{animation:none!importan
 #gallery.reading .flip{--pw:min(90vw,calc((100vh - 270px) * .75))}#gallery.reading .flip.spread{--pw:min(44vw,calc((100vh - 2 * max(86px,13vh)) * .75))}
 #gallery.reading .gbar{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0}
 /* no horizontal overflow on mobile */
-html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
+html{overflow-x:hidden}@supports(overflow:clip){html{overflow-x:clip}body{overflow-x:clip!important}}
 .route,#days,#journal,#gallery,footer{overflow-x:clip}
 @media(max-width:520px){#top .r{gap:6px}#mot{width:34px;height:34px;margin-right:0}#mus .t{max-width:50px;overflow:hidden;text-overflow:ellipsis}#brand{padding-left:14px;padding-right:14px}#lang button{padding-left:10px;padding-right:10px}}
 /* watercolour wall backgrounds */
@@ -452,6 +452,11 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 #gallery{color:var(--ink)}#gallery .pmk{color:rgba(36,30,26,.5)}#gallery .gauto{background:rgba(36,30,26,.15)}
 #journal .jhead{color:var(--ink)}#journal .hand{color:#F0A57C}
 #gallery.reading .wcbg{filter:brightness(.88)}
+/* film: long-exposure sand haze */
+#film{background:#CDB9A2 url(assets/bg/sand.jpg?v=1) center/cover}
+#film .clip{background:transparent}
+#film .amb{display:block;inset:0;filter:brightness(.8) saturate(1.05)}
+#film .in{text-shadow:0 2px 34px rgba(70,45,28,.55)}
 /* global thread */
 #thread{position:fixed;left:0;top:0;width:28px;height:100vh;z-index:40;pointer-events:none;opacity:0;transition:opacity 1s;overflow:visible}
 body.go #thread{opacity:1}#thread .t0{fill:none;stroke:var(--terra);stroke-width:1;stroke-dasharray:2 6;opacity:.45}
@@ -630,7 +635,7 @@ footer.on h2#endh{clip-path:inset(-25% -6% -25% -6%)}footer h2#endh .ch{opacity:
 </section>
 
 <section id="film"><div class="pin">
-  <div class="clip"><div class="amb" style="background-image:url(assets/film/tamcoc.jpg?v=20261204)"></div><video class="bgv" src="assets/film/tamcoc.mp4?v=20261204" poster="assets/film/tamcoc.jpg?v=20261204" muted loop playsinline preload="none"></video></div>
+  <div class="clip"><div class="amb" style="background-image:url(assets/bg/sand.jpg?v=1)"></div><video class="bgv" src="assets/film/tamcoc.mp4?v=20261204" poster="assets/film/tamcoc.jpg?v=20261204" muted loop playsinline preload="none"></video></div>
   <div class="in"><div>
     <div class="eyebrow" data-tr="f_eb"></div>
     <h2 style="margin:22px 0 34px">Five Days,<br><em>One Autumn</em></h2>
