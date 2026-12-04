@@ -430,6 +430,13 @@ body.still .route .rider>use,body.still #thread .tav>use{animation:none!importan
 #gate .tap.wait{opacity:.85!important}#gate .tap .bar{display:inline-block;width:70px;height:2px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden;vertical-align:middle;margin-left:4px}#gate .tap .bar b{display:block;height:100%;width:var(--lp,0%);background:#fff;transition:width .3s}
 @media(max-width:860px){.route svg{height:60vh}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* IG-like wide tab bar */
+#tabs{width:min(620px,calc(100vw - 24px));justify-content:space-between}#tabs a{flex:1;min-width:0}
+@media(max-width:520px){#tabs{width:calc(100vw - 20px)}#tabs a{padding:9px 4px 8px}}
+/* reading mode: book dead-centre, controls pinned low */
+#gallery.reading{justify-content:center;gap:0}
+#gallery.reading .flip{--pw:min(90vw,calc((100vh - 270px) * .75))}#gallery.reading .flip.spread{--pw:min(44vw,calc((100vh - 250px) * .75))}
+#gallery.reading .gbar{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0}
 /* global thread */
 #thread{position:fixed;left:0;top:0;width:28px;height:100vh;z-index:40;pointer-events:none;opacity:0;transition:opacity 1s;overflow:visible}
 body.go #thread{opacity:1}#thread .t0{fill:none;stroke:var(--terra);stroke-width:1;stroke-dasharray:2 6;opacity:.45}
