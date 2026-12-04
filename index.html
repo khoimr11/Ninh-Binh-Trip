@@ -144,6 +144,21 @@ font:400 clamp(90px,23vw,380px)/.8 var(--serif);letter-spacing:-.04em;transform:
 .palimg img.on{opacity:1;clip-path:circle(80% at 50% 50%);z-index:1}
 .palimg .tag{position:absolute;left:18px;bottom:18px;padding:12px 18px;z-index:3}
 @media(max-width:860px){.pal{grid-template-columns:1fr}}
+/* ---------- scrubber ---------- */
+.scrub{position:absolute;left:12px;right:12px;z-index:4;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;color:#fff;
+background:linear-gradient(180deg,rgba(30,20,14,.55),rgba(30,20,14,.4));backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.22)}
+.scrub .sb{all:unset;cursor:pointer;font:600 10px/1 var(--sans);letter-spacing:.04em;padding:7px 6px;border-radius:99px;opacity:.85;white-space:nowrap}
+.scrub .sb:hover{opacity:1;background:rgba(255,255,255,.14)}
+.scrub .pp{all:unset;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;flex:none}
+.scrub .pp svg{width:13px;height:13px;fill:#fff}
+.scrub .rail{position:relative;flex:1;height:26px;cursor:pointer;touch-action:none}
+.scrub .rail::before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;border-radius:4px;background:rgba(255,255,255,.28)}
+.scrub .fill{position:absolute;left:0;top:11px;height:4px;border-radius:4px;background:var(--ivory);width:0}
+.scrub .knob{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);left:0;transition:transform .2s}
+.scrub.drag .knob,.scrub .rail:hover .knob{transform:scale(1.35)}
+.scrub .tm{font:500 10px/1 var(--sans);font-variant-numeric:tabular-nums;opacity:.85;white-space:nowrap;min-width:64px;text-align:right}
+.phone .scrub{bottom:84px}.pg .scrub{left:10px;right:10px}.day .mobvid .scrub{bottom:66px}#viewer .sl .scrub{bottom:68px}
+@media(max-width:520px){.scrub .tm{min-width:0;font-size:9px}.scrub .sb{padding:7px 4px}}
 /* ---------- days ---------- */
 #days{padding:10vh 0}
 .days{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:7vw}
@@ -480,7 +495,7 @@ function setMode(){SPREAD=mqSp.matches;book.classList.toggle('spread',SPREAD);if
 mqSp.addEventListener?mqSp.addEventListener('change',setMode):mqSp.addListener(setMode);
 function pageEl(i){const p=PAGES[i];if(!p)return null;const d=document.createElement('div');d.className='pg';d.dataset.i=i;
  d.innerHTML=`<div class="face">${p.s.endsWith('.mp4')?`<video src="${p.s}" poster="${poster(p.s)}" muted loop playsinline preload="metadata"></video><div class="glass live"><i></i><span>${T('live')}</span></div><button class="glass btn fsb" aria-label="${T('fs')}">${FSI}</button>`:`<img src="${p.s}" alt="" draggable="false">`}<div class="gloss"></div><div class="shade"></div></div><div class="back">${SPREAD?`<img src="${p.s.endsWith('.mp4')?poster(p.s):p.s}" alt="" draggable="false">`:''}</div>`;
- const b=d.querySelector('.fsb');if(b){b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();fs(d.querySelector('video'))}}return d}
+ const b=d.querySelector('.fsb');if(b){b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();fs(d.querySelector('video'))};const gv=d.querySelector('video');const sc=scrubber(()=>gv);sc.style.bottom='64px';d.querySelector('.face').appendChild(sc)}return d}
 function setPages(){$$('#book .pg').forEach(x=>x.remove());const c=pageEl(gi),n=pageEl(gi+1);if(n){n.style.transform='none';book.prepend(n)}if(c){c.classList.add('cur');book.appendChild(c)}
  if(SPREAD){const l=pageEl(gi-1);if(l){l.classList.add('left');l.querySelector('video')?.removeAttribute('src');book.prepend(l)}}
  const v=c&&c.querySelector('video');if(v)v.play().catch(()=>{});
@@ -516,13 +531,35 @@ function pick(i){$$('#sw button').forEach((b,k)=>b.classList.toggle('on',k==i));
 // gallery soundtrack
 new IntersectionObserver(es=>es.forEach(e=>{const was=inGal;inGal=e.isIntersecting;if(was!==inGal&&want&&cur>=0&&!$('#player').classList.contains('open'))load(target()).then(state)}),{threshold:.35}).observe($('#gallery'));
 
+/* ---------- scrubber ---------- */
+const SCR=new Set();const fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+function scrubber(getV){const w=document.createElement('div');w.className='scrub';
+ w.innerHTML=`<button class="pp" aria-label="Play/Pause"></button><button class="sb" data-d="-5">−5s</button><div class="rail"><i class="fill"></i><b class="knob"></b></div><button class="sb" data-d="5">+5s</button><span class="tm">0:00</span>`;
+ const rail=w.querySelector('.rail'),fill=w.querySelector('.fill'),knob=w.querySelector('.knob'),tm=w.querySelector('.tm'),pp=w.querySelector('.pp');let drag=false,last=-1,lastP=null;
+ w.upd=()=>{const v=getV();if(!v)return;const d=v.duration||0,c=v.currentTime||0,p=d?c/d:0;
+  if(Math.abs(p-last)>.0005){fill.style.width=p*100+'%';knob.style.left=p*100+'%';last=p}tm.textContent=fmt(c)+' / '+fmt(d);
+  const pl=!v.paused;if(pl!==lastP){pp.innerHTML=pl?PAUSE:PLAY;lastP=pl}};
+ const seek=x=>{const v=getV();if(!v)return;const r=rail.getBoundingClientRect(),p=Math.min(1,Math.max(0,(x-r.left)/r.width));
+  if(!v.duration){v.preload='auto';v.addEventListener('loadedmetadata',()=>{v.currentTime=p*v.duration;w.upd()},{once:true});if(v.readyState<1)v.load();return}const t=p*v.duration;
+  if(v.fastSeek&&drag)v.fastSeek(t);else v.currentTime=t;fill.style.width=p*100+'%';knob.style.left=p*100+'%';last=p};
+ ['pointerdown','touchstart','click','mousedown'].forEach(ev=>w.addEventListener(ev,e=>e.stopPropagation()));
+ rail.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;try{rail.setPointerCapture(e.pointerId)}catch(_){}w.classList.add('drag');seek(e.clientX)});
+ rail.addEventListener('pointermove',e=>{if(drag)seek(e.clientX)});
+ const end=()=>{if(!drag)return;drag=false;w.classList.remove('drag');const v=getV();if(v&&v.paused&&w.dataset.autoplay)v.play().catch(()=>{})};
+ rail.addEventListener('pointerup',end);rail.addEventListener('pointercancel',end);
+ w.querySelectorAll('.sb').forEach(b=>b.onclick=()=>{const v=getV();if(v&&v.duration){v.currentTime=Math.max(0,Math.min(v.duration-.1,v.currentTime+ +b.dataset.d));w.upd()}});
+ pp.onclick=()=>{const v=getV();if(!v)return;v.paused?v.play().catch(()=>{}):v.pause();w.upd()};
+ SCR.add(w);return w}
+(function sl(){SCR.forEach(w=>{if(!w.isConnected){SCR.delete(w);return}const r=w.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.width)w.upd()});requestAnimationFrame(sl)})();
+
 /* ---------- days ---------- */
 const ph=$('#phone');let phv=null,dcur=-1;
 function renderDays(){const dl=$('#daylist');const L=LANG=='vi'?0:1;
  if(!$$('#phone video').length)DAYS.forEach((d,i)=>{const v=document.createElement('video');v.src=`assets/film/${d.v}.mp4`;v.poster=`assets/film/${d.v}.jpg`;v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.dataset.i=i;ph.prepend(v)});
  dl.innerHTML='';DAYS.forEach((d,i)=>{const el=document.createElement('article');el.className='day';el.dataset.i=i;
  el.innerHTML=`<div class="no reveal">${d.no}</div><div class="eyebrow reveal">${d.d} · ${d.p}</div><h3 class="reveal">${d.t[L]}</h3><p class="reveal">${d.x[L]}</p><div class="mobvid"><video src="assets/film/${d.v}.mp4" poster="assets/film/${d.v}.jpg" muted loop playsinline preload="none"></video><button class="glass btn snd">${T('sound')}</button><button class="glass btn fsb">${FSI}</button></div>`;dl.appendChild(el);dio.observe(el)});
- $$('.mobvid .fsb').forEach(b=>b.onclick=()=>fs(b.parentElement.querySelector('video')));$$('.mobvid .snd').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;v.muted=!v.muted;b.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff();v.play()});
+ $$('.mobvid').forEach(m=>{const v=m.querySelector('video');m.appendChild(scrubber(()=>v))});$$('.mobvid .fsb').forEach(b=>b.onclick=()=>fs(b.parentElement.querySelector('video')));$$('.mobvid .snd').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;v.muted=!v.muted;b.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff();v.play()});
  if(dcur>=0)$('#phlbl').textContent='N° '+DAYS[dcur].no+' · '+DAYS[dcur].t[L];watch()}
 const dio=new IntersectionObserver(es=>es.forEach(e=>{const mv=e.target.querySelector('.mobvid video');
  if(!e.isIntersecting){mv&&mv.pause();return}const i=+e.target.dataset.i;
@@ -530,14 +567,14 @@ const dio=new IntersectionObserver(es=>es.forEach(e=>{const mv=e.target.querySel
  if(i===dcur)return;dcur=i;const vids=$$('#phone video').reverse();
  vids.forEach((v,k)=>{if(k===i){v.classList.add('on');v.currentTime=0;v.muted=phv?phv.muted:true;v.play().catch(()=>{});phv=v}else{v.classList.remove('on');v.pause();v.muted=true}});
  ph.style.setProperty('--dp',(i+1)/DAYS.length);$('#phlbl').textContent='N° '+DAYS[i].no+' · '+DAYS[i].t[LANG=='vi'?0:1]}),{rootMargin:'-45% 0px -45% 0px'});
-$('#phfs').innerHTML=FSI;$('#phfs').onclick=()=>fs(phv);$('#phsnd').onclick=()=>{if(!phv)return;phv.muted=!phv.muted;$('#phsnd').textContent=T(phv.muted?'sound':'mute');if(!phv.muted)musOff()};
+ph.appendChild(scrubber(()=>phv));$('#phfs').innerHTML=FSI;$('#phfs').onclick=()=>fs(phv);$('#phsnd').onclick=()=>{if(!phv)return;phv.muted=!phv.muted;$('#phsnd').textContent=T(phv.muted?'sound':'mute');if(!phv.muted)musOff()};
 
 /* ---------- viewer ---------- */
 function openViewer(m,start=0){const tr=$('#viewer .track'),nv=$('#viewer .nav2');tr.innerHTML='';nv.innerHTML='';
  m.slides.forEach(s=>{const d=document.createElement('div');d.className='sl';
   d.innerHTML=s.endsWith('.mp4')?`<video src="${s}" poster="${poster(s)}" muted loop playsinline preload="metadata"></video><button class="glass btn mute">${T('sound')}</button><button class="glass btn fsb" aria-label="fullscreen">${FSI}</button>`:`<img src="${s}" alt="">`;
   tr.appendChild(d);nv.appendChild(document.createElement('i'));
-  const fb=d.querySelector('.fsb');if(fb)fb.onclick=()=>fs(d.querySelector('video'));const mb=d.querySelector('.mute');if(mb)mb.onclick=()=>{const v=d.querySelector('video');v.muted=!v.muted;mb.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff()}});
+  const fb=d.querySelector('.fsb');if(fb){fb.onclick=()=>fs(d.querySelector('video'));const vv=d.querySelector('video');d.appendChild(scrubber(()=>vv))}const mb=d.querySelector('.mute');if(mb)mb.onclick=()=>{const v=d.querySelector('video');v.muted=!v.muted;mb.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff()}});
  $('#viewer').classList.add('open');document.body.classList.add('lock');requestAnimationFrame(()=>{tr.scrollLeft=start*tr.clientWidth;upd()})}
 function upd(){const tr=$('#viewer .track'),i=Math.round(tr.scrollLeft/tr.clientWidth);$$('#viewer .nav2 i').forEach((d,k)=>d.classList.toggle('on',k==i));
  $$('#viewer .sl').forEach((s,k)=>{const v=s.querySelector('video');if(v){k==i?v.play().catch(()=>{}):v.pause()}})}
