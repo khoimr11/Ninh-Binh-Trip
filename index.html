@@ -382,7 +382,7 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 .issue.in .stk>*{opacity:1}.issue.in .stk>*:nth-child(2){transition-delay:.25s}.issue.in .stk>*:nth-child(3){transition-delay:.45s}
 .tape{top:-12px;left:50%;width:100px;height:26px;margin-left:-50px;background:rgba(236,224,200,.82);transform:rotate(-4deg) scale(1.3);clip-path:polygon(2% 6%,97% 0,100% 30%,98% 70%,100% 100%,3% 94%,0 62%,2% 30%);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .issue.in .tape{transform:rotate(-4deg)}
-.bp{right:-14px;bottom:12%;width:150px;padding:9px 12px 10px;background:#F4ECDF;color:#3B1D1E;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.35);transform:rotate(9deg) scale(1.35);
+.bp{right:-14px;bottom:12%;width:172px;padding:9px 12px 10px;background:#F4ECDF;color:#3B1D1E;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.35);transform:rotate(9deg) scale(1.35);
  -webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 6px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
 .issue.in .bp{transform:rotate(7deg)}
 .bp small{display:block;font:700 7px var(--sans);letter-spacing:.26em;opacity:.6}.bp b{display:flex;align-items:center;gap:7px;font:400 22px/1.2 var(--serif)}.bp b svg{width:14px;height:14px;color:var(--terra)}
@@ -557,7 +557,7 @@ footer.on h2#endh{clip-path:inset(-25% -6% -25% -6%)}footer h2#endh .ch{opacity:
  <g class="veh" id="vBoat"><path d="M0-12Q7 0 0 12Q-7 0 0-12Z" fill="currentColor"/><path d="M-9 4L9-4" stroke="currentColor" stroke-width="1.4"/></g>
 <g class="veh" id="vPlane2"><path d="M0-9 L3 -2 L11 2 L11 4 L3 2 L2 8 L5 10 L5 11 L0 10 L-5 11 L-5 10 L-2 8 L-3 2 L-11 4 L-11 2 L-3 -2 Z" fill="currentColor"/></g>
  <g class="rider" id="rK"><use href="#avK" x="-18" y="-18" width="36" height="36"/><text class="rn" y="32" text-anchor="middle">KHÔI</text></g>
- <g class="rider" id="rT"><use href="#avT" x="-18" y="-18" width="36" height="36"/><text class="rn" y="32" text-anchor="middle">THƯ · 2:00</text></g>
+ <g class="rider" id="rT"><use href="#avT" x="-18" y="-18" width="36" height="36"/><text class="rn" y="32" text-anchor="middle">THƯ · 23:30</text></g>
  <g class="rider" id="rP"><use href="#pair" x="-30" y="-40" width="60" height="60"/><path class="hat" transform="translate(11 -21)" d="M-10-4.5L0-15 10-4.5Q0-2.5-10-4.5Z M-3-9.5L3-9.5" fill="#D8C2AE" stroke="#241E1A" stroke-width="1"/></g>
 </svg>
 </div></section>
@@ -842,16 +842,16 @@ const TABS=$$('#tabs a:not([data-ext])'),blob=$('#tabs .blob');
 function tabOn(a){if(!a)return;TABS.forEach(t=>t.classList.toggle('on',t===a));const r=a.getBoundingClientRect(),p=$('#tabs').getBoundingClientRect();blob.style.width=r.width+'px';blob.style.transform=`translateX(${r.left-p.left}px)`}
 
 /* ---------- route map ---------- */
-const LEGS=[['18.11',['TP.HCM → Hà Nội','Saigon → Hanoi'],['Bay ~1.150 km · Khôi tới trước, Thư tới lúc 2 giờ sáng','~1,150 km flight · Khôi first, Thư at 2 a.m.']],
+const LEGS=[['18.11',['TP.HCM → Hà Nội','Saigon → Hanoi'],['Khôi bay 17:00 · Thư bay 23:30, tới nơi lúc 2 giờ sáng','Khôi flies at 5 p.m. · Thư at 11:30 p.m., landing around 2 a.m.']],
  ['19.11',['Hà Nội → Ninh Bình','Hanoi → Ninh Binh'],['Xe khách · khoảng 95 km','Coach · about 95 km']],
  ['19.11',['Phố cổ Hoa Lư','Hoa Lu Old Quarter'],['Pizza bên sông, đèn lồng','Riverside pizza, lanterns']],
  ['20.11',['Tràng An → Hang Múa','Trang An → Hang Mua'],['Ba tiếng trên thuyền, 500 bậc đá','Three hours on a boat, 500 steps']],
  ['21.11',['Tam Cốc → Hà Nội','Tam Coc → Hanoi'],['Sáng ở Tam Cốc, 13h lên xe','Morning in Tam Coc, coach at 1 p.m.']],
- ['22.11',['Hà Nội → TP.HCM','Hanoi → Saigon'],['Ngày cuối, rồi bay về nhà','Last day, then the flight home']]];
+ ['22.11',['Hà Nội → TP.HCM','Hanoi → Saigon'],['Ngày cuối · 18:30 cùng bay về, ghế K14 · T24','Last day · flying home together at 6:30 p.m., seats K14 · T24']]];
 const AV=i=>`<i class="av">${(i==0?['avK','avT']:['avK','avT']).map(x=>`<svg viewBox="-18 -18 36 36"><use href="#${x}" x="-18" y="-18" width="36" height="36"/></svg>`).join(i==0?'<em style="font:400 11px var(--sans);opacity:.6;align-self:center">→</em>':'')}</i>`;
 function renderSince(){const d=Math.floor((Date.now()-new Date(2026,10,22).getTime())/864e5);const el=$('#since');if(!el)return;
  el.innerHTML=d<=0?(LANG=='vi'?'Chuyến đi vẫn đang diễn ra.':'The trip is still going.'):(LANG=='vi'?`Đã <b>${d}</b> ngày kể từ chuyến đi.`:`<b>${d}</b> days since the trip.`)}
-function renderLegs(){const L=LANG=='vi'?0:1;$('#legs').innerHTML=LEGS.map((l,i)=>`<li><b>${l[0]}</b><span>${l[1][L]}${AV(i)}<small>${l[2][L]}</small></span></li>`).join('');const V=LANG=='vi';$('#kmA').textContent=V?'~95 KM · XE KHÁCH':'~95 KM · BY COACH';$('#kmF').textContent=V?'18.11 · ~1.150 KM · BAY ĐI':'18.11 · ~1,150 KM · OUTBOUND';$('#kmR').textContent=V?'22.11 · BAY VỀ':'22.11 · FLIGHT HOME';$('#sHN').textContent=V?'21°02′N · THỦ ĐÔ · 18 · 21 · 22.11':'21°02′N · CAPITAL · 18 · 21 · 22.11';$('#sSG').textContent=V?'10°46′N · NHÀ · ĐI & VỀ':'10°46′N · HOME · OUT & BACK'}
+function renderLegs(){const L=LANG=='vi'?0:1;$('#legs').innerHTML=LEGS.map((l,i)=>`<li><b>${l[0]}</b><span>${l[1][L]}${AV(i)}<small>${l[2][L]}</small></span></li>`).join('');const V=LANG=='vi';$('#kmA').textContent=V?'~95 KM · XE KHÁCH':'~95 KM · BY COACH';$('#kmF').textContent=V?'18.11 · 17:00 & 23:30 · BAY ĐI':'18.11 · 5 & 11:30 P.M. · OUTBOUND';$('#kmR').textContent=V?'22.11 · 18:30 · BAY VỀ':'22.11 · 6:30 P.M. · FLIGHT HOME';$('#sHN').textContent=V?'21°02′N · THỦ ĐÔ · 18 · 21 · 22.11':'21°02′N · CAPITAL · 18 · 21 · 22.11';$('#sSG').textContent=V?'10°46′N · NHÀ · ĐI & VỀ':'10°46′N · HOME · OUT & BACK'}
 const RSEG=[['rA',0,.14],['rB',.17,.32],['rC',.35,.62],['rD',.66,.75],['rE',.83,.96]],RVEH={rA:'vPlane',rB:'vBus',rC:'vBoat',rD:'vBus',rE:'vPlane'},
  RDOT=[['dHN','lHN',.14],['dNB',null,.32],['dHL','lHL',.37],['dTA','lTA',.45],['dHM','lHM',.53],['dTC','lTC',.61]],RLEG=[0,.17,.35,.43,.64,.83],
  RICO=[['iSG',0],['iHN',.13],['stHN',.15],['iHL',.37],['iTA',.45],['iHM',.53],['iTC',.61],['stSG',.96]];
@@ -878,7 +878,7 @@ function routeFx(p){
  if(p>=.755&&p<.825){const [h]=ptOn('rE',0);$i('rP')._show=p>=.805;
   if(p<.805){put($i('rK'),{x:h.x-150,y:h.y+30},null,1.9,true);put($i('rT'),{x:h.x-150,y:h.y+150},null,1.9,true);$i('rK').querySelector('.rn').textContent=LANG=='vi'?'KHÔI · ĐÁM CƯỚI':'KHÔI · WEDDING';$i('rT').querySelector('.rn').textContent=LANG=='vi'?'THƯ · HỒ TÂY':'THƯ · WEST LAKE'}
   else put($i('rP'),{x:h.x-70,y:h.y-62},null,2.1,true)}
- else{$i('rK').querySelector('.rn').textContent='KHÔI';$i('rT').querySelector('.rn').textContent=LANG=='vi'?'THƯ · 2:00':'THƯ · 2 A.M.'}
+ else{$i('rK').querySelector('.rn').textContent='KHÔI · 17:00';$i('rT').querySelector('.rn').textContent='THƯ · 23:30'}
  $i('rP').classList.toggle('nohat',!(p>=.45&&p<.66));VEH.forEach(v=>{const e=$i(v),o=e._show?'1':'0';if(e.style.opacity!==o)e.style.opacity=o})}
 /* route: autoplay, infinite */
 {const T=20,HOLD=3.5;let t0=null,vis=false;const sv=$('.route svg');
@@ -918,13 +918,13 @@ function stampSvg(txt,code,ic,rect){const t=txt+'  '+txt;return rect?
  :`<svg class="pm" viewBox="-80 -80 160 160"><g filter="url(#ink)"><circle r="74" class="o"/><circle r="56" class="o d"/><text style="font-size:9.6px"><textPath href="#pmc">${t}</textPath></text><g class="pic" transform="translate(0 -8) scale(.48)">${ICO[ic]}</g><text class="pc" y="38">${code}</text></g></svg>`}
 /* ---- days ---- */
 const DX=[
- {bg:'iHN',ic:'iHN',code:'HAN',st:'HÀ NỘI · 18.11.2026 ·',r:-9,rect:0,k:['BAY','FLIGHT'],w:['SGN → HAN','SGN → HAN'],t:['18.11 · TỐI','18.11 · EVENING'],who:'K>T'},
+ {bg:'iHN',ic:'iHN',code:'HAN',st:'HÀ NỘI · 18.11.2026 ·',r:-9,rect:0,k:['BAY','FLIGHT'],w:['SGN → HAN','SGN → HAN'],t:['18.11 · 17:00 & 23:30 · GHẾ K14 · T24','18.11 · 5 P.M. & 11:30 P.M. · SEATS K14 · T24'],who:'K>T'},
  {bg:'iHL',ic:'iHL',code:'HLU',st:'HOA LƯ · 19.11',r:7,rect:1,k:['XE KHÁCH','COACH'],w:['Hà Nội → Ninh Bình','Hanoi → Ninh Binh'],t:['19.11 · ~95 KM','19.11 · ~95 KM'],who:'KT'},
  {bg:'iTA',ic:'iTA',code:'TAN',st:'TRÀNG AN · 20.11.2026 ·',r:-6,rect:0,k:['THUYỀN','BOAT'],w:['Bến Tràng An','Trang An pier'],t:['20.11 · 12:51','20.11 · 12:51'],who:'KT'},
  {bg:'iTC',ic:'iTC',code:'TCO',st:'TAM CỐC · 21.11',r:9,rect:1,k:['XE KHÁCH','COACH'],w:['Tam Cốc → Hà Nội','Tam Coc → Hanoi'],t:['21.11 · 13:00','21.11 · 1 P.M.'],who:'KT'},
  {bg:'iTR',ic:'iTR',code:'HAN',st:'HỒ TÂY · HÀ NỘI · 21.11 ·',r:-8,rect:0,k:['HẸN','MEET'],w:['Phố cổ · gặp lại','Old Quarter · again'],t:['21.11 · 21:00','21.11 · 9 P.M.'],who:'K+T'},
- {bg:'iNT',ic:'iSG',code:'SGN',st:'HAN → SGN · 22.11',r:6,rect:1,k:['BAY','FLIGHT'],w:['HAN → SGN','HAN → SGN'],t:['22.11 · VỀ NHÀ','22.11 · HOME'],who:'KT'}];
-const PAXT={'K>T':['Khôi trước · Thư 2:00','Khôi first · Thư at 2:00'],'KT':['Khôi & Thư','Khôi & Thư'],'K+T':['Hai ngả, rồi gặp lại','Apart, then together']};
+ {bg:'iNT',ic:'iSG',code:'SGN',st:'HAN → SGN · 22.11',r:6,rect:1,k:['BAY','FLIGHT'],w:['HAN → SGN','HAN → SGN'],t:['22.11 · 18:30 · GHẾ K14 · T24','22.11 · 6:30 P.M. · SEATS K14 · T24'],who:'KT'}];
+const PAXT={'K>T':['Khôi 17:00 · Thư 23:30','Khôi 5 p.m. · Thư 11:30 p.m.'],'KT':['Khôi & Thư','Khôi & Thư'],'K+T':['Hai ngả, rồi gặp lại','Apart, then together']};
 const pax=w=>w=='K>T'?mav('avK')+'<svg class="hr" viewBox="-12 -12 24 24" style="color:currentColor;opacity:.6"><path d="M-8 0H7M3-4L7 0 3 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>'+mav('avT'):w=='K+T'?mav('avK')+HEART+mav('avT'):mav('avK')+mav('avT','ov');
 const bars=i=>{let x=0,r='';for(let k=0;k<17;k++){const w=((k*7+i*3)%3)+1;if((k+i)%4)r+=`<rect x="${x}" y="0" width="${w}" height="16"/>`;x+=w+1.2}return `<svg viewBox="0 0 ${x} 16" preserveAspectRatio="none" fill="currentColor">${r}</svg>`};
 function decorDays(){const L=LANG=='vi'?0:1;$$('#daylist .day').forEach((el,i)=>{const x=DX[i];if(!x)return;
@@ -939,13 +939,13 @@ function setDmap(i){window.dIdx=i;requestAnimationFrame(()=>typeof threadFx=='fu
 setDmap(0);
 {const _rD=renderDays;renderDays=function(){_rD();decorDays()}}
 /* ---- journal ---- */
-const bp=(a,b,d,s)=>`<div class="bp"><small>BOARDING PASS · FIELD NOTES</small><b>${a}<svg viewBox="-12 -12 24 24"><path d="${PLANE_D}" fill="currentColor" transform="rotate(90)"/></svg>${b}</b><span>${d} · SEAT ${s} · KHÔI & THƯ</span></div>`;
+const bp=(a,b,d,s)=>`<div class="bp"><small>BOARDING PASS</small><b>${a}<svg viewBox="-12 -12 24 24"><path d="${PLANE_D}" fill="currentColor" transform="rotate(90)"/></svg>${b}</b><span>${d} · ${s}</span></div>`;
 let psN=0;function ps(ic,label,val){const id='psm'+(psN++),w=74,h=90,st=9,r=3.2;let c='';for(let x=st/2;x<w;x+=st)c+=`<circle cx="${x}" cy="0" r="${r}"/><circle cx="${x}" cy="${h}" r="${r}"/>`;for(let y=st/2;y<h;y+=st)c+=`<circle cx="0" cy="${y}" r="${r}"/><circle cx="${w}" cy="${y}" r="${r}"/>`;
  return `<svg class="ps" viewBox="-2 -2 ${w+4} ${h+4}"><defs><mask id="${id}"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${c}</g></mask></defs><g mask="url(#${id})"><rect width="${w}" height="${h}" fill="#F4ECDF"/></g><rect x="7" y="7" width="${w-14}" height="${h-14}" fill="#EADFCB" stroke="#C2613F" stroke-width=".7"/><g transform="translate(${w/2} ${h/2-6}) scale(.36)" fill="none" stroke="#3B1D1E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${ICO[ic]}</g><text x="${w/2}" y="${h-14}" text-anchor="middle" class="l">${label}</text><text x="${w-10}" y="17" text-anchor="end" class="v">${val}</text></svg>`}
 const LEAF='<svg class="leaf" viewBox="-28 -32 56 62"><path d="M0-30L5-18 14-22 11-10 24-12 17-2 26 4 12 6 14 16 3 10 1 26-1 26-3 10-14 16-12 6-26 4-17-2-24-12-11-10-14-22-5-18Z" fill="#B5562F"/><path d="M0 26L0-20M0 4L17-7M0 4L-17-7M0 12L11 14M0 12L-11 14" stroke="#7a3219" stroke-width="1" fill="none"/></svg>';
-const TAPE='<i class="tape"></i>',BTK='<div class="btk"><small>VÉ THUYỀN · BOAT</small><b>Tràng An</b><span>N° 0412 · 20.11 · 2 KHÁCH</span></div>';
-const JX={1:()=>TAPE+bp('SGN','HAN','18.11','2A'),2:()=>TAPE+ps('iHL','HOA LƯ','19·11'),3:()=>TAPE+BTK,4:()=>TAPE+ps('iTA','TRÀNG AN','20·11'),5:()=>TAPE+ps('iHM','HANG MÚA','20·11')+LEAF,
- 6:()=>TAPE+ps('iTC','TAM CỐC','21·11'),7:()=>TAPE+ps('iTR','HỒ TÂY','21·11')+LEAF,8:()=>TAPE+ps('iHN','HÀ NỘI','21·11'),9:()=>TAPE+bp('HAN','SGN','22.11','2B')};
+const TAPE='<i class="tape"></i>',BTK='<div class="btk"><small>VÉ THUYỀN · BOAT</small><b>Tràng An</b><span>20.11 · 12:51 · KHÔI & THƯ</span></div>';
+const JX={1:()=>TAPE+bp('SGN','HAN','18.11','K14 17:00 · T24 23:30'),2:()=>TAPE+ps('iHL','HOA LƯ','19·11'),3:()=>TAPE+BTK,4:()=>TAPE+ps('iTA','TRÀNG AN','20·11'),5:()=>TAPE+ps('iHM','HANG MÚA','20·11')+LEAF,
+ 6:()=>TAPE+ps('iTC','TAM CỐC','21·11'),7:()=>TAPE+ps('iTR','HỒ TÂY','21·11')+LEAF,8:()=>TAPE+ps('iHN','HÀ NỘI','21·11'),9:()=>TAPE+bp('HAN','SGN','22.11 · 18:30','K14 · T24')};
 const JD={1:'18 — 22.11',2:'19.11',3:'20.11',4:'20.11',5:'20.11',6:'21.11',7:'21.11',8:'21.11',9:'22.11'};
 const jIn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.35});
 {const _rS=renderShelf;renderShelf=function(){_rS();$$('#shelf .issue').forEach((d,i)=>{const m=MAN[i];if(!m)return;
