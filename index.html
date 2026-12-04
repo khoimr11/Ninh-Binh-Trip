@@ -127,7 +127,7 @@ body.go #hero h1 .ch{transform:none;opacity:1}
 /* ---------- through (video inside text) ---------- */
 #through{height:320vh;background:var(--ivory)}
 #through .pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
-#through video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#through video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media (min-aspect-ratio:1/1){#through video{object-fit:contain}}
 #through .knock{position:absolute;inset:0;background:var(--ivory);mix-blend-mode:screen;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#000;
 font:400 clamp(90px,23vw,380px)/.8 var(--serif);letter-spacing:-.04em;transform:scale(var(--ks,1));transform-origin:50% 46%;opacity:var(--ko,1);will-change:transform}
 #through .knock i{font-style:italic;font-size:.62em;letter-spacing:-.02em}
@@ -499,6 +499,7 @@ footer.on h2#endh{clip-path:inset(-25% -6% -25% -6%)}footer h2#endh .ch{opacity:
 </section>
 
 <section id="through"><div class="pin">
+  <div class="amb" style="background-image:url(assets/film/hoalu.jpg?v=20261204)"></div>
   <video class="bgv" src="assets/film/hoalu.mp4?v=20261204" poster="assets/film/hoalu.jpg?v=20261204" muted loop playsinline preload="none"></video>
   <div class="knock"><span>Hà Nội</span><i>&amp; Ninh Bình</i><small data-tr="north"></small></div>
   <div class="after"><div class="eyebrow" data-tr="th_eb"></div><h2 data-tr="th_h"></h2></div>
@@ -616,6 +617,7 @@ footer.on h2#endh{clip-path:inset(-25% -6% -25% -6%)}footer h2#endh .ch{opacity:
 <div id="viewer"><button class="glass btn x" aria-label="Close">✕</button><button class="glass btn arr l">‹</button><div class="track"></div><button class="glass btn arr r">›</button><div class="glass nav2"></div></div>
 <div id="player"><button class="glass btn x" aria-label="Close">✕</button><video controls playsinline preload="none"></video></div>
 
+<script src="assets/js/lenis.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let LANG=(()=>{try{return localStorage.getItem('fn_lang')||'vi'}catch(e){return 'vi'}})();
@@ -867,8 +869,9 @@ const RSEG=[['rA',0,.14],['rB',.17,.32],['rC',.35,.62],['rD',.66,.75],['rE',.83,
  RDOT=[['dHN','lHN',.14],['dNB',null,.32],['dHL','lHL',.37],['dTA','lTA',.45],['dHM','lHM',.53],['dTC','lTC',.61]],RLEG=[0,.17,.35,.43,.64,.83],
  RICO=[['iSG',0],['iHN',.13],['stHN',.15],['iHL',.37],['iTA',.45],['iHM',.53],['iTC',.61],['stSG',.96]];
 $$('.route .ico path').forEach(e=>e.setAttribute('pathLength',1));
+const EZ=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 function routeFx(p){
-  RSEG.forEach(([id,a,b])=>{const el=document.getElementById(id),k=clamp((p-a)/(b-a));if(el.classList.contains('fly'))document.getElementById('mk'+id[1]).style.strokeDashoffset=1-k;else el.style.strokeDashoffset=1-k});
+  RSEG.forEach(([id,a,b])=>{const el=document.getElementById(id),k=EZ(clamp((p-a)/(b-a)));if(el.classList.contains('fly'))document.getElementById('mk'+id[1]).style.strokeDashoffset=1-k;else el.style.strokeDashoffset=1-k});
  RDOT.forEach(([d,l,t])=>{document.getElementById(d).classList.toggle('on',p>=t);if(l)document.getElementById(l).classList.toggle('on',p>=t)});
  RICO.forEach(([id,t])=>document.getElementById(id).classList.toggle('on',p>=t));
  $$('#legs li').forEach((li,i)=>li.classList.toggle('on',p>=RLEG[i]));
@@ -879,12 +882,12 @@ function routeFx(p){
  const VEH=['vPlane','vPlane2','vBus','vBoat','rK','rT','rP'];VEH.forEach(v=>document.getElementById(v)._show=false);
  const $i=x=>document.getElementById(x);
  if(p<.17){// Khôi flies first, Thư follows; Khôi waits in Hà Nội
-  const kK=clamp(p/.1),kT=clamp((p-.045)/.095);const [a1,g1]=ptOn('rA',kK),[a2,g2]=ptOn('rA',kT);
+  const kK=EZ(clamp(p/.1)),kT=EZ(clamp((p-.045)/.095));const [a1,g1]=ptOn('rA',kK),[a2,g2]=ptOn('rA',kT);
   put($i('vPlane'),a1,g1,2.2,kK<1);put($i('rK'),{x:a1.x+(kK<1?-62:-48),y:a1.y+(kK<1?-14:-52)},null,1.9,p<.14);
   if(p>.045)put($i('vPlane2'),a2,g2,2,kT<1);if(p>.045)put($i('rT'),{x:a2.x-62,y:a2.y-14},null,1.9,kT<1);
   if(p>=.14){const [h]=ptOn('rB',0);put($i('rP'),{x:h.x-70,y:h.y-62},null,2.1,true)}}
  const act=RSEG.slice(1).find(([id,a,b])=>p>=a&&p<=b);
- if(act){const [id,a,b]=act,k=clamp((p-a)/(b-a)),[pt,ang]=ptOn(id,k),V=id=='rE'?$i('vPlane'):$i(RVEH[id]);put(V,pt,ang,id=='rE'?2.2:1.5,k>0&&k<1);put($i('rP'),{x:pt.x+(id=='rE'?-72:-56),y:pt.y-66},null,2.1,k<1)}
+ if(act){const [id,a,b]=act,k=EZ(clamp((p-a)/(b-a))),[pt,ang]=ptOn(id,k),V=id=='rE'?$i('vPlane'):$i(RVEH[id]);put(V,pt,ang,id=='rE'?2.2:1.5,k>0&&k<1);put($i('rP'),{x:pt.x+(id=='rE'?-72:-56),y:pt.y-66},null,2.1,k<1)}
  else if(p>=.17){const stops=[[.32,'rC',0],[.62,'rC',1],[.75,'rD',1],[.96,'rE',1]];let s=null;stops.forEach(x=>{if(p>=x[0])s=x});if(s){const [pt]=ptOn(s[1],s[2]);put($i('rP'),{x:pt.x-56,y:pt.y-66},null,2.1,true)}}
  if(p>=.755&&p<.825){const [h]=ptOn('rE',0);$i('rP')._show=p>=.805;
   if(p<.805){put($i('rK'),{x:h.x-150,y:h.y+30},null,1.9,true);put($i('rT'),{x:h.x-150,y:h.y+150},null,1.9,true);$i('rK').querySelector('.rn').textContent=LANG=='vi'?'KHÔI · ĐÁM CƯỚI':'KHÔI · WEDDING';$i('rT').querySelector('.rn').textContent=LANG=='vi'?'THƯ · HỒ TÂY':'THƯ · WEST LAKE'}
@@ -1008,6 +1011,12 @@ function STILL(){return document.body.classList.contains('still')}
  const fin=()=>{if(done)return;done=true;tp.classList.remove('wait');sp.innerHTML=T('tap')};
  const pr=()=>{try{const d=hv.duration||0,b=hv.buffered.length?hv.buffered.end(hv.buffered.length-1):0;tp.style.setProperty('--lp',(d?Math.min(100,b/d*100):10)+'%')}catch(_){}};
  hv.addEventListener('progress',pr);hv.addEventListener('canplaythrough',fin);if(hv.readyState>=4)fin();setTimeout(fin,6000)}}
+/* ---- smooth scroll (desktop) ---- */
+if(window.Lenis&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){try{
+ document.documentElement.style.scrollBehavior='auto';['#shelf','#viewer','#pl','#player'].forEach(q=>{const e=$(q);e&&e.setAttribute('data-lenis-prevent','')});
+ const ln=new Lenis({lerp:.085,smoothWheel:true});window._ln=ln;let stp=false;
+ (function r(t){const lock=document.body.classList.contains('lock')||document.body.classList.contains('rg');if(lock!==stp){stp=lock;lock?ln.stop():ln.start()}ln.raf(t);requestAnimationFrame(r)})(performance.now());
+ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();ln.scrollTo(t,{duration:1.5})}}))}catch(e){console.warn(e)}}
 /* ---- global thread ---- */
 document.body.insertAdjacentHTML('beforeend','<svg id="thread" aria-hidden="true"><path class="t0"/><path class="t1" pathLength="1" stroke-dasharray="1 1"/><g id="ttk"></g><circle class="tip" r="3.6"/><g class="tav" id="tvT"><use href="#avT" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvK"><use href="#avK" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvP"><use href="#pair" x="-30" y="-40" width="60" height="60"/></g><path class="tsplit" d=""/></svg>');
 const TSEC=['#hero','#route','#palette','#days','#journal','#gallery','#film','#end'];let TH=0,TW=0,TY0=78,TY1=0,tx=y=>0,tTk=[];
