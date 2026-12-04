@@ -375,10 +375,12 @@ const I={
  credits:['Hà Nội · Ninh Bình · Tràng An · Tam Cốc · Hang Múa<br>18 — 22.11.2026 · chín số tạp chí, một bộ phim','Hà Nội · Ninh Bình · Tràng An · Tam Cốc · Hang Múa<br>18 — 22.11.2026 · nine issues, one film'],
  b_plan:['Kế hoạch ban đầu','The original plan'],live:['VIDEO','LIVE'],g_hint:['Vuốt hoặc kéo để lật trang · chạm để mở bài','Swipe or drag to turn · tap to open the issue'],fs:['Toàn màn hình','Fullscreen']};
 const FSI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-function fs(v){if(!v)return;const on=()=>{v.muted=false;v.controls=true;v.play().catch(()=>{});if(want&&!bgm.paused){window._fsResume=true;fade(0,300).then(()=>bgm.pause())}};
- const off=()=>{v.controls=false;v.muted=true;if(window._fsResume&&want){window._fsResume=false;load(target()).then(state)}};
- if(v.webkitEnterFullscreen&&/iPhone|iPod/.test(navigator.userAgent)){on();v.addEventListener('webkitendfullscreen',off,{once:true});v.webkitEnterFullscreen();return}
- const r=v.requestFullscreen||v.webkitRequestFullscreen;if(r){on();const h=()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement){off();document.removeEventListener('fullscreenchange',h);document.removeEventListener('webkitfullscreenchange',h)}};document.addEventListener('fullscreenchange',h);document.addEventListener('webkitfullscreenchange',h);r.call(v)}}
+function fs(v){if(!v)return;const src=v.currentSrc||v.getAttribute('src')||v.dataset.src;if(!src)return;const t=v.currentTime||0;v.pause();
+ const p=$('#player video');p.src=src;p.poster=v.poster||'';p.muted=false;p.controls=true;
+ $('#player').classList.add('open');document.body.classList.add('lock');resume=want&&!bgm.paused;if(resume){fade(0,400).then(()=>bgm.pause())}
+ p.addEventListener('loadedmetadata',()=>{try{p.currentTime=t}catch(e){}},{once:true});p.play().catch(()=>{});
+ if(p.webkitEnterFullscreen&&/iPhone|iPod/.test(navigator.userAgent)){p.addEventListener('webkitendfullscreen',()=>$('#player .x').click(),{once:true});try{p.webkitEnterFullscreen()}catch(e){}}
+ else{const r=p.requestFullscreen||p.webkitRequestFullscreen;if(r){window._fsPlayer=true;try{const pr=r.call(p);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}}}
 const T=k=>(I[k]||[k,k])[LANG=='vi'?0:1];
 const DAYS=[
  {no:'01',v:'trailer',d:'18 — 19.11',p:'Hà Nội · 21°02′N 105°51′E',t:['Đêm đầu tiên','The First Night'],x:['Khôi bay ra trước. Tối đó ăn lề đường, dạo Hồ Tây, bún chả và nhân trần cùng Long. Hai giờ sáng Thư tới, sáng ra chúng mình bắt xe khách về Ninh Bình.','Khôi flew in first: street food, a night ride around West Lake, bún chả and herbal tea with Long. Thư landed at 2 a.m., and in the morning we caught the coach to Ninh Bình.']},
@@ -547,11 +549,12 @@ addEventListener('keydown',e=>{if($('#viewer').classList.contains('open')){if(e.
  else if(e.key=='Escape'&&$('#player').classList.contains('open'))$('#player .x').click()});
 
 /* ---------- player (trailer / film) ---------- */
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(window._fsPlayer&&!document.fullscreenElement&&!document.webkitFullscreenElement){window._fsPlayer=false;if($('#player').classList.contains('open'))$('#player .x').click()}}));
 let resume=false;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const k=b.dataset.play,v=$('#player video');
  v.src=`assets/film/${k}.mp4`;v.poster=`assets/film/${k}.jpg`;$('#player').classList.add('open');document.body.classList.add('lock');
  resume=want&&!bgm.paused;if(resume){fade(0,400).then(()=>bgm.pause())}v.play().catch(()=>{})});
-$('#player .x').onclick=()=>{const v=$('#player video');v.pause();$('#player').classList.remove('open');document.body.classList.remove('lock');if(resume&&want)load(target()).then(state)};
+$('#player .x').onclick=()=>{const v=$('#player video');v.pause();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});$('#player').classList.remove('open');document.body.classList.remove('lock');if(resume&&want)load(target()).then(state)};
 $('#player video').onended=()=>$('#player .x').click();
 
 /* ---------- tabs ---------- */
