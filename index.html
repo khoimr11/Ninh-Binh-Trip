@@ -417,8 +417,8 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 body.rg #top,body.rg #tabs,body.rg #thread,body.rg #cur{opacity:0!important;pointer-events:none}
 #gfull svg{width:20px;height:20px}
 .endp{display:none;position:absolute;left:0;top:0;width:50%;height:100%;z-index:2;border-radius:8px 2px 2px 8px;background:linear-gradient(90deg,#efe6d8,#e6dccb);color:#4A3223;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;pointer-events:none}
-.flip.spread.first .endp{display:flex}.endp b{font:400 clamp(44px,4.6vw,84px)/1 'Great Vibes','Dancing Script',cursive;color:var(--terra)}
-.endp span{font:600 9.5px var(--sans);letter-spacing:.3em;opacity:.7}.endp svg{width:44%;max-width:220px;opacity:.75}.endp i{font:italic 300 16px var(--serif);opacity:.8}
+.flip{container-type:inline-size}.flip.spread.first .endp{display:flex}.endp b{font:400 7.2cqw/1 'Great Vibes','Dancing Script',cursive;color:var(--terra)}
+.endp span{font:600 max(6px,.85cqw) var(--sans);letter-spacing:.3em;opacity:.7}.endp svg{width:44%;max-width:220px;opacity:.75}.endp i{font:italic 300 max(9px,1.4cqw) var(--serif);opacity:.8}@media(max-height:520px){.pmk .slug,.pmk .cbar,.pmk .reg{display:none}}
 /* motion / a11y / polish */
 #mot{pointer-events:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;color:inherit;border:0;cursor:pointer;margin-right:8px}#mot svg{width:14px;height:14px}#mot .pl{display:none}body.still #mot .pa{display:none}body.still #mot .pl{display:block}
 body.still *,body.still *::before,body.still *::after{animation-play-state:paused!important}
@@ -435,12 +435,19 @@ body.still .route .rider>use,body.still #thread .tav>use{animation:none!importan
 @media(max-width:520px){#tabs{width:calc(100vw - 20px)}#tabs a{padding:9px 4px 8px}}
 /* reading mode: book dead-centre, controls pinned low */
 #gallery.reading{justify-content:center;gap:0}
-#gallery.reading .flip{--pw:min(90vw,calc((100vh - 270px) * .75))}#gallery.reading .flip.spread{--pw:min(44vw,calc((100vh - 250px) * .75))}
+#gallery.reading .flip{--pw:min(90vw,calc((100vh - 270px) * .75))}#gallery.reading .flip.spread{--pw:min(44vw,calc((100vh - 2 * max(86px,13vh)) * .75))}
 #gallery.reading .gbar{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0}
 /* no horizontal overflow on mobile */
 html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 .route,#days,#journal,#gallery,footer{overflow-x:clip}
 @media(max-width:520px){#top .r{gap:6px}#mot{width:34px;height:34px;margin-right:0}#mus .t{max-width:50px;overflow:hidden;text-overflow:ellipsis}#brand{padding-left:14px;padding-right:14px}#lang button{padding-left:10px;padding-right:10px}}
+/* watercolour wall backgrounds */
+#journal,#gallery,footer#end{position:relative;isolation:isolate}
+.wcbg{position:absolute;inset:0;z-index:-1;background:center/cover no-repeat;pointer-events:none}
+#gallery{background:#241d14}#journal{background:#4A2A1E}footer#end{background:#3A1D16}
+#gallery.reading .wcbg{filter:brightness(.7)}
+.rotate-tip{display:none}
+@media(max-width:700px) and (orientation:portrait){#gallery.reading .rotate-tip{display:flex;position:absolute;top:max(22px,env(safe-area-inset-top));left:16px;align-items:center;gap:8px;padding:10px 14px;font:600 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;border-radius:999px}#gallery.reading .rotate-tip svg{width:16px;height:16px}}
 /* global thread */
 #thread{position:fixed;left:0;top:0;width:28px;height:100vh;z-index:40;pointer-events:none;opacity:0;transition:opacity 1s;overflow:visible}
 body.go #thread{opacity:1}#thread .t0{fill:none;stroke:var(--terra);stroke-width:1;stroke-dasharray:2 6;opacity:.45}
@@ -657,7 +664,7 @@ const I={
  g_eb:['Lật từng trang · ảnh và video chạy trong cùng khung','Turn the pages · photos and video in the same frame'],g_now:['Đang phát: Martini With Olives','Now playing: Martini With Olives'],
  end:['Rồi sẽ có chuyến sau.','There will be a next trip.'],
  credits:['Hà Nội · Ninh Bình · Tràng An · Tam Cốc · Hang Múa<br>18 — 22.11.2026 · chín số tạp chí, một bộ phim','Hà Nội · Ninh Bình · Tràng An · Tam Cốc · Hang Múa<br>18 — 22.11.2026 · nine issues, one film'],
- b_plan:['Kế hoạch ban đầu','The original plan'],live:['VIDEO','LIVE'],r_eb:['Lộ trình · 18—22.11','The route · 18—22.11'],r_h:['Năm ngày,<br><em>một vòng</em>','Five days,<br><em>one loop</em>'],g_hint:['Vuốt hoặc kéo để lật trang · chạm để mở bài','Swipe or drag to turn · tap to open the issue'],fs:['Toàn màn hình','Fullscreen']};
+ b_plan:['Kế hoạch ban đầu','The original plan'],live:['VIDEO','LIVE'],r_eb:['Lộ trình · 18—22.11','The route · 18—22.11'],r_h:['Năm ngày,<br><em>một vòng</em>','Five days,<br><em>one loop</em>'],g_hint:['Vuốt, kéo hoặc chạm hai bên để lật trang','Swipe, drag or tap either side to turn'],fs:['Toàn màn hình','Fullscreen']};
 const FSI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 function fs(v){if(!v)return;const src=v.currentSrc||v.getAttribute('src')||v.dataset.src;if(!src)return;const t=v.currentTime||0;v.pause();
  const p=$('#player video');p.src=src;p.poster=v.poster||'';p.muted=false;p.controls=true;
@@ -759,7 +766,7 @@ function renderShelf(){const sh=$('#shelf');if(!MAN.length)return;sh.innerHTML='
   const cv=d.querySelector('.cv');d.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;cv.style.setProperty('--ry',((x-.5)*16)+'deg');cv.style.setProperty('--rx',((.5-y)*12)+'deg');cv.style.setProperty('--gx',x*100+'%');cv.style.setProperty('--gy',y*100+'%')});
   d.addEventListener('pointerleave',()=>{cv.style.setProperty('--ry','0deg');cv.style.setProperty('--rx','0deg')});sh.appendChild(d)});requestAnimationFrame(()=>window._shelfUpd&&window._shelfUpd())}
 const poster=s=>s.replace(/\.mp4$/,'.poster.jpg');
-let PAGES=[],gi=0,busy=false,SPREAD=false;const book=$('#book');const mqSp=matchMedia('(min-width:900px) and (min-aspect-ratio:4/3)');
+let PAGES=[],gi=0,busy=false,SPREAD=false;const book=$('#book');const mqSp=matchMedia('(min-width:900px) and (min-aspect-ratio:4/3), (min-width:600px) and (min-aspect-ratio:3/2) and (pointer:coarse)');
 function setMode(){SPREAD=mqSp.matches;book.classList.toggle('spread',SPREAD);if(!book.querySelector('.spine')){const sp=document.createElement('div');sp.className='spine';book.appendChild(sp)}if(PAGES.length&&!busy)setPages()}
 mqSp.addEventListener?mqSp.addEventListener('change',setMode):mqSp.addListener(setMode);
 function pageEl(i){const p=PAGES[i];if(!p)return null;const d=document.createElement('div');d.className='pg';d.dataset.i=i;
@@ -784,7 +791,7 @@ book.addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x,dy
  if(!dg.dir){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){dg=null;return}dg.dir=dx<0?1:-1;dg.moved=true;try{book.setPointerCapture(dg.id)}catch(_){}
   if(dg.dir>0&&gi<PAGES.length-1)dg.el=$('#book .pg.cur');else if(dg.dir<0&&gi>0){swapLeft();dg.el=pageEl(gi-1);dg.el.classList.add('top');book.appendChild(dg.el)}}
  if(!dg.el)return;const pw=book.offsetWidth/(SPREAD?2:1),k=Math.max(0,Math.min(1,Math.abs(dx)/pw));setRot(dg.el,dg.dir>0?-k*180:-180+k*180)});
-function endDrag(e){if(!dg)return;const d=dg;dg=null;if(!d.moved){const r=book.getBoundingClientRect(),onLeft=SPREAD&&e.clientX<r.left+r.width/2&&gi>0;const p=PAGES[onLeft?gi-1:gi],m=MAN.find(x=>x.no==p.no);if(p&&m)openViewer(m,m.slides.indexOf(p.s));return}
+function endDrag(e){if(!dg)return;const d=dg;dg=null;if(!d.moved){if(e.target.closest&&e.target.closest('button'))return;const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;turn(x<(SPREAD?.5:.33)?-1:1);return}
  if(!d.el)return;const dx=e.clientX-d.x,pw=book.offsetWidth/(SPREAD?2:1),k=Math.abs(dx)/pw,fast=Math.abs(dx)/(performance.now()-d.t)>.45,cur=d.dir>0?-k*180:-180+k*180;
  if(k>.33||fast){if(d.dir>0){d.el.querySelector('video')?.pause();animTo(d.el,cur,-180,380,()=>{gi++;setPages()})}else animTo(d.el,cur,0,380,()=>{gi--;setPages()})}
  else{if(d.dir>0)animTo(d.el,cur,0,300);else animTo(d.el,cur,-180,300,()=>{d.el.remove();setPages()})}}
@@ -1039,6 +1046,35 @@ if(window.Lenis&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-red
  const ln=new Lenis({lerp:.085,smoothWheel:true});window._ln=ln;let stp=false;
  (function r(t){const lock=document.body.classList.contains('lock')||document.body.classList.contains('rg');if(lock!==stp){stp=lock;lock?ln.stop():ln.start()}ln.raf(t);requestAnimationFrame(r)})(performance.now());
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();ln.scrollTo(t,{duration:1.5})}}))}catch(e){console.warn(e)}}
+/* ---- watercolour painted-wall backgrounds (Journal, Gallery, Fin) ---- */
+{const F=(id,bf,sc,seed)=>`<filter id="${id}" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="${bf}" numOctaves="4" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="${sc}" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.4"/></filter>`;
+ const GR=`<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .16"/></feComponentTransfer></filter>
+ <filter id="cv" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .035" numOctaves="1" seed="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
+ <filter id="pl" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .8  0 0 0 -1.1 .62"/></filter><filter id="bl"><feGaussianBlur stdDeviation="40"/></filter>`;
+ const TEX=`<rect width="1600" height="1000" filter="url(#pl)" opacity=".14"/><rect width="1600" height="1000" filter="url(#cv)"/><rect width="1600" height="1000" filter="url(#gr)"/>`;
+ const hill=(d,c1,c2,f,edge)=>`<g filter="url(#${f})"><path d="${d}" fill="url(#${c1})"/><path d="${d}" fill="none" stroke="${edge}" stroke-width="3" opacity=".55"/></g>`;
+ const lg=(id,a,b,x2=1,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ const SV=(defs,body,dim)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>${F('w1','.006 .02',46,3)}${F('w2','.009 .025',38,7)}${F('w3','.007 .03',52,11)}${GR}${defs}</defs>${body}<rect width="1600" height="1000" fill="#160d08" opacity="${dim}"/>${TEX}</svg>`;
+ const J=SV(lg('a','#8A5430','#6B3A26')+lg('b','#B07A34','#8C5420')+lg('c','#A0462C','#7A2E1E')+lg('d','#6E2E1F','#4E2216')+lg('e','#3A1E15','#2A140E'),
+  `<rect width="1600" height="1000" fill="url(#a)"/><circle cx="1250" cy="160" r="260" fill="#C88E4A" opacity=".35" filter="url(#bl)"/>`+
+  hill('M-40 300C200 200 420 170 640 220C860 270 1000 170 1250 140C1420 120 1520 160 1640 190V1040H-40Z','b','','w1','#7A4818')+
+  hill('M-40 480C220 400 400 380 600 420C820 460 960 380 1180 410C1380 440 1500 400 1640 420V1040H-40Z','c','','w2','#5E2214')+
+  hill('M-40 660C260 590 520 600 780 660C1000 710 1220 640 1640 690V1040H-40Z','d','','w3','#3A160E')+
+  hill('M-40 840C300 780 620 800 920 850C1220 890 1420 840 1640 860V1040H-40Z','e','','w1','#1E0E08'),.32);
+ const G=SV(lg('a','#4A3B2E','#2B2418')+lg('b','#7C7432','#3F4A24',1,.4)+lg('c','#2E3A1E','#1E2414'),
+  `<rect width="1600" height="1000" fill="url(#a)"/><ellipse cx="1180" cy="180" rx="520" ry="260" fill="#8A6A58" opacity=".35" filter="url(#bl)"/>
+  <g filter="url(#w2)"><path d="M-60 360C200 300 380 420 640 520C900 620 1160 640 1660 600V760C1200 820 900 800 620 700C360 610 160 520-60 560Z" fill="url(#b)" opacity=".9"/></g>
+  <g filter="url(#bl)"><path d="M-60 420C260 380 420 520 700 600C980 680 1240 680 1660 650V700C1240 740 960 740 680 660C400 580 200 500-60 520Z" fill="#B08A3A" opacity=".45"/></g>
+  <g filter="url(#w3)"><path d="M-60 470C240 440 420 560 700 640C980 720 1240 720 1660 690V730C1240 770 960 770 680 700C420 630 200 560-60 560Z" fill="url(#c)" opacity=".85"/></g>
+  <ellipse cx="300" cy="880" rx="700" ry="220" fill="#3A2A1E" opacity=".6" filter="url(#bl)"/>`,.28);
+ const E=SV(lg('a','#5A2E20','#3A1D16')+lg('b','#A0462C','#6E2A1C')+lg('c','#4A2418','#2A140E'),
+  `<rect width="1600" height="1000" fill="url(#a)"/><ellipse cx="800" cy="420" rx="620" ry="300" fill="#B4532F" opacity=".42" filter="url(#bl)"/><circle cx="1300" cy="140" r="220" fill="#C9922E" opacity=".3" filter="url(#bl)"/>`+
+  hill('M-40 720C260 650 520 660 780 710C1020 760 1240 690 1640 730V1040H-40Z','b','','w2','#5E2214')+
+  hill('M-40 860C300 810 640 830 940 870C1240 905 1440 860 1640 880V1040H-40Z','c','','w3','#1E0E08'),.3);
+ const put=(sel,svg)=>{const s=$(sel);if(!s)return;const d=document.createElement('div');d.className='wcbg';d.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;s.prepend(d)};
+ put('#journal',J);put('#gallery',G);put('footer#end',E)}
+
+{const t=document.createElement('div');t.className='rotate-tip glass';t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 14a9 9 0 0 0 6 6M21 10a9 9 0 0 0-6-6"/></svg><span></span>';$('#gallery').appendChild(t);const u=()=>t.querySelector('span').textContent=LANG=='vi'?'Xoay ngang để xem trang đôi':'Rotate for the spread';u();$$('#lang button').forEach(b=>b.addEventListener('click',u))}
 /* ---- global thread ---- */
 document.body.insertAdjacentHTML('beforeend','<svg id="thread" aria-hidden="true"><defs><clipPath id="thc"><rect id="thcr" x="-20" y="0" width="120" height="0"/></clipPath></defs><line class="spine"/><g class="rb"></g><g class="rp" clip-path="url(#thc)"></g><g id="ttk"></g><g class="tip"><path d="M0 0H22"/><circle r="2.6"/></g><text id="tlab"></text><g class="tav" id="tvT"><use href="#avT" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvK"><use href="#avK" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvP"><use href="#pair" x="-30" y="-40" width="60" height="60"/></g><path class="tsplit" d=""/></svg>');
 const TSEC=['#hero','#route','#palette','#days','#journal','#gallery','#film','#end'];let TH=0,TW=0,TY0=78,TY1=0,tx=y=>0,tTk=[];
