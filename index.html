@@ -507,7 +507,7 @@ function setMode(){SPREAD=mqSp.matches;book.classList.toggle('spread',SPREAD);if
 mqSp.addEventListener?mqSp.addEventListener('change',setMode):mqSp.addListener(setMode);
 function pageEl(i){const p=PAGES[i];if(!p)return null;const d=document.createElement('div');d.className='pg';d.dataset.i=i;
  d.innerHTML=`<div class="face">${p.s.endsWith('.mp4')?`<video src="${p.s}" poster="${poster(p.s)}" muted loop playsinline preload="metadata"></video><div class="glass live"><i></i><span>${T('live')}</span></div><button class="glass btn fsb" aria-label="${T('fs')}">${FSI}</button>`:`<img src="${p.s}" alt="" draggable="false">`}<div class="gloss"></div><div class="shade"></div></div><div class="back">${SPREAD?`<img src="${p.s.endsWith('.mp4')?poster(p.s):p.s}" alt="" draggable="false">`:''}</div>`;
- const b=d.querySelector('.fsb');if(b){b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();fs(d.querySelector('video'))};const gv=d.querySelector('video');const sc=scrubber(()=>gv);sc.style.bottom='64px';d.querySelector('.face').appendChild(sc)}return d}
+ const b=d.querySelector('.fsb');if(b){b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();fs(d.querySelector('video'))}}return d}
 function setPages(){$$('#book .pg').forEach(x=>x.remove());const c=pageEl(gi),n=pageEl(gi+1);if(n){n.style.transform='none';book.prepend(n)}if(c){c.classList.add('cur');book.appendChild(c)}
  if(SPREAD){const l=pageEl(gi-1);if(l){l.classList.add('left');l.querySelector('video')?.removeAttribute('src');book.prepend(l)}}
  const v=c&&c.querySelector('video');if(v)v.play().catch(()=>{});
@@ -587,7 +587,7 @@ function openViewer(m,start=0){const tr=$('#viewer .track'),nv=$('#viewer .nav2'
  m.slides.forEach(s=>{const d=document.createElement('div');d.className='sl';
   d.innerHTML=s.endsWith('.mp4')?`<video src="${s}" poster="${poster(s)}" muted loop playsinline preload="metadata"></video><button class="glass btn mute">${T('sound')}</button><button class="glass btn fsb" aria-label="fullscreen">${FSI}</button>`:`<img src="${s}" alt="">`;
   tr.appendChild(d);nv.appendChild(document.createElement('i'));
-  const fb=d.querySelector('.fsb');if(fb){fb.onclick=()=>fs(d.querySelector('video'));const vv=d.querySelector('video');d.appendChild(scrubber(()=>vv))}const mb=d.querySelector('.mute');if(mb)mb.onclick=()=>{const v=d.querySelector('video');v.muted=!v.muted;mb.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff()}});
+  const fb=d.querySelector('.fsb');if(fb){fb.onclick=()=>fs(d.querySelector('video'))}const mb=d.querySelector('.mute');if(mb)mb.onclick=()=>{const v=d.querySelector('video');v.muted=!v.muted;mb.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff()}});
  $('#viewer').classList.add('open');document.body.classList.add('lock');requestAnimationFrame(()=>{tr.scrollLeft=start*tr.clientWidth;upd()})}
 function upd(){const tr=$('#viewer .track'),i=Math.round(tr.scrollLeft/tr.clientWidth);$$('#viewer .nav2 i').forEach((d,k)=>d.classList.toggle('on',k==i));
  $$('#viewer .sl').forEach((s,k)=>{const v=s.querySelector('video');if(v){k==i?v.play().catch(()=>{}):v.pause()}})}
