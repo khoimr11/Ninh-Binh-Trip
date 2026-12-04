@@ -145,7 +145,7 @@ font:400 clamp(90px,23vw,380px)/.8 var(--serif);letter-spacing:-.04em;transform:
 .mq .tr{display:inline-flex;gap:5vw;font:300 clamp(56px,9vw,150px)/1 var(--serif);font-style:italic;will-change:transform}
 .mq .tr span:nth-child(5n+1){color:var(--terra)}.mq .tr span:nth-child(5n+3){color:var(--olive)}.mq .tr span:nth-child(5n+4){color:var(--taupe)}
 .mq .tr b{font-weight:300;font-style:normal;opacity:.35}
-.route{height:320vh;position:relative}
+.route{position:relative}.route .pin{position:relative!important}.route svg{transition:opacity .7s}.route svg.rs *{transition:none!important}
 .route .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:4vw;align-items:center;width:min(1240px,92vw);margin:0 auto;color:var(--fg)}
 .route h2{font:300 clamp(52px,7vw,120px)/.9 var(--serif);margin:16px 0 30px}
 .route ol{list-style:none;display:grid;gap:14px;counter-reset:leg}
@@ -178,7 +178,7 @@ font:400 clamp(90px,23vw,380px)/.8 var(--serif);letter-spacing:-.04em;transform:
 .route .veh{opacity:0;transition:opacity .3s}
 .route .pulse{transform-box:fill-box;transform-origin:center;animation:pls 2.4s ease-out infinite}@keyframes pls{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
 
-@media(max-width:860px){.route{height:300vh}.route .pin{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:start;padding-top:10vh;gap:0}
+@media(max-width:860px){.route{}.route .pin{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:start;padding-top:10vh;gap:0}
 .route h2{font-size:44px;margin:8px 0 10px}.route ol{display:none}.route svg{height:56vh}.route .lbl{font-size:40px}}
 /* ---------- palette ---------- */
 #palette{padding:14vh 0}
@@ -735,7 +735,7 @@ const RSEG=[['rA',0,.14],['rB',.17,.32],['rC',.35,.62],['rD',.66,.78],['rE',.8,.
  RDOT=[['dHN','lHN',.14],['dNB',null,.32],['dHL','lHL',.37],['dTA','lTA',.45],['dHM','lHM',.53],['dTC','lTC',.61]],RLEG=[0,.17,.35,.43,.64,.8],
  RICO=[['iSG',0],['iHN',.13],['stHN',.15],['iHL',.37],['iTA',.45],['iHM',.53],['iTC',.61],['stSG',.95]];
 $$('.route .ico path').forEach(e=>e.setAttribute('pathLength',1));
-function routeFx(h){const r=$('#route').getBoundingClientRect(),p=clamp(-r.top/(r.height-h));
+function routeFx(p){
   RSEG.forEach(([id,a,b])=>{const el=document.getElementById(id),k=clamp((p-a)/(b-a));if(el.classList.contains('fly'))document.getElementById('mk'+id[1]).style.strokeDashoffset=1-k;else el.style.strokeDashoffset=1-k});
  RDOT.forEach(([d,l,t])=>{document.getElementById(d).classList.toggle('on',p>=t);if(l)document.getElementById(l).classList.toggle('on',p>=t)});
  RICO.forEach(([id,t])=>document.getElementById(id).classList.toggle('on',p>=t));
@@ -745,6 +745,12 @@ function routeFx(h){const r=$('#route').getBoundingClientRect(),p=clamp(-r.top/(
  const act=RSEG.find(([id,a,b])=>p>=a&&p<=b);['vPlane','vBus','vBoat'].forEach(v=>document.getElementById(v).style.opacity=0);
  if(act){const [id,a,b]=act,path=document.getElementById(id),k=clamp((p-a)/(b-a)),L=path.getTotalLength(),pt=path.getPointAtLength(L*k),pt2=path.getPointAtLength(Math.min(L,L*k+2)),pt0=path.getPointAtLength(Math.max(0,L*k-2)),ang=Math.atan2(pt2.y-pt0.y,pt2.x-pt0.x)*180/Math.PI+90,v=document.getElementById(RVEH[id]);
   v.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${ang}) scale(${id[1]=='A'||id[1]=='E'?2.2:1.5})`);v.style.opacity=k>0&&k<1?1:0}}
+/* route: autoplay, infinite */
+{const T=20,HOLD=3.5;let t0=null,vis=false;const sv=$('.route svg');
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.05}).observe($('#route'));
+ (function rl(ts){requestAnimationFrame(rl);if(!vis)return;if(t0==null)t0=ts;let t=(ts-t0)/1000;
+  if(t>T+HOLD){t0=ts;t=0;sv.classList.add('rs');setTimeout(()=>sv.classList.remove('rs'),80)}
+  sv.style.opacity=t>T+HOLD-.7?0:1;routeFx(Math.min(1,t/T))})(performance.now())}
 /* ---------- scroll effects ---------- */
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
 function onScroll(){const y=scrollY,h=innerHeight;vel=y-lastY;lastY=y;
@@ -758,7 +764,6 @@ function onScroll(){const y=scrollY,h=innerHeight;vel=y-lastY;lastY=y;
  const fl=$('#film'),fr=fl.getBoundingClientRect(),fp=clamp(-fr.top/(fr.height-h)),e=ss(0,.7,fp);
  fl.style.setProperty('--ci',(22*(1-e))+'%');fl.style.setProperty('--cx',(26*(1-e))+'%');fl.style.setProperty('--cr',(28*(1-e))+'px');fl.style.setProperty('--fs',1.25-.25*e);fl.style.setProperty('--fo',ss(.45,.8,fp));
  // tabs
- routeFx(h);
  {const gr=$('#gallery').getBoundingClientRect(),g=gr.top<h*.6&&gr.bottom>h*.4;if(g!==inGal){inGal=g;if(want&&cur>=0&&!$('#player').classList.contains('open'))load(target()).then(state)}}
  let act=TABS[0];TABS.forEach(a=>{const s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<h*.5)act=a});tabOn(act)}
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);
