@@ -164,6 +164,14 @@ box-shadow:0 0 0 10px #1b1410,0 0 0 11px rgba(255,255,255,.12),0 50px 100px rgba
 #journal{padding:16vh 0 12vh;background:var(--walnut);color:var(--ivory);overflow:hidden}
 .jhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:6vh}
 .jhead h2{font:300 clamp(56px,8vw,140px)/.9 var(--serif)}
+.shelfwrap{position:relative}
+.shelfbar{display:flex;align-items:center;gap:16px;width:min(1240px,90vw);margin:4px auto 0}
+.shelfbar .btn{width:52px;height:52px;padding:0;justify-content:center;font-size:20px;flex:none}
+.shelfbar .btn[disabled]{opacity:.3;pointer-events:none}
+.shelfbar .trk{flex:1;height:2px;background:rgba(243,233,220,.2);border-radius:2px;overflow:hidden}
+.shelfbar .trk i{display:block;height:100%;width:var(--sw,20%);margin-left:var(--sl,0%);background:var(--ivory);border-radius:2px;transition:margin .2s}
+.shelf.drag{scroll-snap-type:none;cursor:grabbing}.shelf.drag .issue{pointer-events:none}
+@media(hover:hover) and (pointer:fine){.shelf{cursor:grab}}
 .shelf{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 5vw 40px;scrollbar-width:none;perspective:1200px}
 .shelf::-webkit-scrollbar{display:none}
 .issue{flex:0 0 min(330px,70vw);scroll-snap-align:center;cursor:pointer}
@@ -316,7 +324,8 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 
 <section id="journal">
   <div class="wrap jhead"><h2 class="serif reveal" data-tr="j_h"></h2><div class="eyebrow reveal" style="opacity:.8" data-tr="j_eb"></div></div>
-  <div class="shelf" id="shelf"></div>
+  <div class="shelfwrap"><div class="shelf" id="shelf"></div></div>
+  <div class="shelfbar"><button class="glass btn" id="shL" aria-label="Previous">‹</button><div class="trk"><i></i></div><button class="glass btn" id="shR" aria-label="Next">›</button></div>
 </section>
 
 <section id="gallery">
@@ -359,7 +368,7 @@ const I={
  north:['Miền Bắc · cuối thu 2026','The north · late autumn 2026'],th_eb:['18 — 22.11.2026','18 — 22.11.2026'],th_h:['Năm ngày, một mùa thu.','Five days, one autumn.'],
  n_days:['ngày','days'],n_issues:['số tạp chí','issues'],n_moments:['khoảnh khắc','moments kept'],n_us:['là chúng mình','of us'],
  pal:['Màu của mùa thu này','The colours of this autumn'],sound:['Bật tiếng','Sound on'],mute:['Tắt tiếng','Mute'],
- j_h:['Tạp <em>chí</em>','The <em>Journal</em>'],j_eb:['Chín số · vuốt để đọc →','Nine issues · swipe to read →'],slides:['trang','pages'],
+ j_h:['Tạp <em>chí</em>','The <em>Journal</em>'],j_eb:['Chín số · kéo, lăn chuột hoặc bấm ‹ › để xem','Nine issues · drag, scroll or use ‹ ›'],slides:['trang','pages'],
  f_eb:['Toàn bộ chuyến đi · 5 phút 35 giây · Một Thời','The whole trip · 5 min 35 s · Một Thời'],
  g_eb:['Lật từng trang · ảnh và video chạy trong cùng khung','Turn the pages · photos and video in the same frame'],g_now:['Đang phát: Martini With Olives','Now playing: Martini With Olives'],
  end:['Rồi sẽ có chuyến sau.','There will be a next trip.'],
@@ -441,12 +450,28 @@ $('#mq').innerHTML=[...MQ,...MQ,...MQ].map(w=>`<span>${w}</span><b>✦</b>`).joi
 
 /* ---------- palette & shelf & gallery (manifest) ---------- */
 let MAN=[];
+(function(){const sh=$('#shelf');const step=()=>{const it=sh.querySelector('.issue');return it?it.offsetWidth+28:340};
+ const upd=()=>{const max=sh.scrollWidth-sh.clientWidth;const vis=sh.clientWidth/sh.scrollWidth;const bar=$('.shelfbar .trk i');
+  bar.style.setProperty('--sw',(vis*100)+'%');bar.style.setProperty('--sl',(max>0?sh.scrollLeft/max*(1-vis)*100:0)+'%');
+  $('#shL').disabled=sh.scrollLeft<4;$('#shR').disabled=sh.scrollLeft>max-4};
+ sh.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);window._shelfUpd=upd;
+ $('#shL').onclick=()=>sh.scrollBy({left:-step()*2,behavior:'smooth'});$('#shR').onclick=()=>sh.scrollBy({left:step()*2,behavior:'smooth'});
+ // mouse drag
+ let d=null;sh.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'||e.button)return;d={x:e.clientX,s:sh.scrollLeft,m:false}});
+ addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(!d.m&&Math.abs(dx)>5){d.m=true;sh.classList.add('drag')}if(d.m)sh.scrollLeft=d.s-dx});
+ addEventListener('pointerup',()=>{if(!d)return;const m=d.m;d=null;if(m){sh.classList.remove('drag');sh._nc=1;setTimeout(()=>sh._nc=0,60);const st=step(),i=Math.round(sh.scrollLeft/st);sh.scrollTo({left:i*st,behavior:'smooth'})}});
+ sh.addEventListener('click',e=>{if(sh._nc){e.stopPropagation();e.preventDefault()}},true);
+ // vertical wheel over the shelf scrolls it sideways until an end is reached
+ sh.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const max=sh.scrollWidth-sh.clientWidth;
+  if((e.deltaY>0&&sh.scrollLeft<max-2)||(e.deltaY<0&&sh.scrollLeft>2)){e.preventDefault();sh.scrollLeft+=e.deltaY}},{passive:false});
+ addEventListener('keydown',e=>{const r=sh.getBoundingClientRect();if(r.top>innerHeight*.7||r.bottom<innerHeight*.3||$('#viewer').classList.contains('open'))return;
+  if(e.key=='ArrowRight')$('#shR').click();if(e.key=='ArrowLeft')$('#shL').click()})})();
 function renderShelf(){const sh=$('#shelf');if(!MAN.length)return;sh.innerHTML='';
  MAN.forEach(m=>{const d=document.createElement('div');d.className='issue';const ti=(ITITLE[m.no]||[m.title,m.title])[LANG=='vi'?0:1];
   d.innerHTML=`<div class="cv"><img loading="lazy" src="${m.cover}" alt="${ti}"></div><div class="cap"><span class="eyebrow">N° ${String(m.no).padStart(2,'0')}</span><span class="eyebrow" style="opacity:.7">${m.slides.length} ${T('slides')}</span></div><div class="serif it" style="font-size:28px;margin-top:8px">${ti}</div>`;
   d.onclick=()=>openViewer(m);
   const cv=d.querySelector('.cv');d.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;cv.style.setProperty('--ry',((x-.5)*16)+'deg');cv.style.setProperty('--rx',((.5-y)*12)+'deg');cv.style.setProperty('--gx',x*100+'%');cv.style.setProperty('--gy',y*100+'%')});
-  d.addEventListener('pointerleave',()=>{cv.style.setProperty('--ry','0deg');cv.style.setProperty('--rx','0deg')});sh.appendChild(d)})}
+  d.addEventListener('pointerleave',()=>{cv.style.setProperty('--ry','0deg');cv.style.setProperty('--rx','0deg')});sh.appendChild(d)});requestAnimationFrame(()=>window._shelfUpd&&window._shelfUpd())}
 const poster=s=>s.replace(/\.mp4$/,'.poster.jpg');
 let PAGES=[],gi=0,busy=false,SPREAD=false;const book=$('#book');const mqSp=matchMedia('(min-width:900px) and (min-aspect-ratio:4/3)');
 function setMode(){SPREAD=mqSp.matches;book.classList.toggle('spread',SPREAD);if(!book.querySelector('.spine')){const sp=document.createElement('div');sp.className='spine';book.appendChild(sp)}if(PAGES.length&&!busy)setPages()}
