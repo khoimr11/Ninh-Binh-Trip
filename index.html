@@ -169,7 +169,10 @@ background:linear-gradient(180deg,rgba(30,20,14,.55),rgba(30,20,14,.4));backdrop
 .scrub .knob{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);left:0;transition:transform .2s}
 .scrub.drag .knob,.scrub .rail:hover .knob{transform:scale(1.35)}
 .scrub .tm{font:500 10px/1 var(--sans);font-variant-numeric:tabular-nums;opacity:.85;white-space:nowrap;min-width:64px;text-align:right}
-.phone .scrub{bottom:84px}.pg .scrub{left:10px;right:10px}.day .mobvid .scrub{bottom:66px}#viewer .sl .scrub{bottom:68px}
+.phonewrap{position:sticky;top:9vh;width:fit-content;max-width:100%}.phonewrap .phone{position:relative;top:auto;height:70vh}.phl{margin-top:10px;text-align:center;opacity:.7}
+.scrub.static{position:relative;left:auto;right:auto;bottom:auto;margin-top:12px}
+.scrub .ib{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;flex:none;border-radius:50%}.scrub .ib:hover{background:rgba(255,255,255,.14)}.scrub .ib svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#phbar .scrub,.mobvid .scrub{background:linear-gradient(180deg,rgba(50,34,24,.72),rgba(50,34,24,.58))}.pg .scrub{left:10px;right:10px}#viewer .sl .scrub{bottom:68px}
 @media(max-width:520px){.scrub .tm{min-width:0;font-size:9px}.scrub .sb{padding:7px 4px}}
 /* ---------- days ---------- */
 #days{padding:10vh 0}
@@ -185,8 +188,8 @@ box-shadow:0 0 0 10px #1b1410,0 0 0 11px rgba(255,255,255,.12),0 50px 100px rgba
 .day h3{font:300 clamp(40px,5.4vw,84px)/1 var(--serif);font-style:italic}
 .day p{font:300 19px/1.7 var(--serif);max-width:44ch}
 .day .mobvid{display:none;position:relative}
-.day .mobvid .snd{position:absolute;right:62px;bottom:12px;padding:10px 14px}
-@media(max-width:860px){.days{grid-template-columns:1fr}.days>div:first-child{display:none}.day{min-height:auto}.day .mobvid{display:block;border-radius:28px;overflow:hidden;aspect-ratio:9/16;max-height:78vh;background:#000}.day .mobvid video{width:100%;height:100%;object-fit:cover}}
+.day .mobvid .vbox{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:9/16;max-height:76vh;background:#000;margin:0 auto}
+@media(max-width:860px){.days{grid-template-columns:1fr}.days>div:first-child{display:none}.day{min-height:auto}.day .mobvid{display:block}.day .mobvid video{width:100%;height:100%;object-fit:cover}}
 /* ---------- journal ---------- */
 #journal{padding:16vh 0 12vh;background:var(--walnut);color:var(--ivory);overflow:hidden}
 .jhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:6vh}
@@ -345,7 +348,7 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 </div></section>
 
 <section id="days" class="wrap"><div class="days">
-  <div><div class="phone" id="phone"><div class="prog"></div><div class="glass ctl"><span class="eyebrow" id="phlbl">N° 01</span><span style="display:flex;gap:6px"><button class="glass btn" style="padding:10px 14px" id="phsnd"></button><button class="glass btn" style="width:40px;height:40px;padding:0;justify-content:center" id="phfs"></button></span></div></div></div>
+  <div><div class="phonewrap"><div class="phone" id="phone"><div class="prog"></div></div><div id="phbar"></div><div class="eyebrow phl" id="phlbl">N° 01</div><span hidden><button id="phsnd"></button><button id="phfs"></button></span></div></div>
   <div id="daylist"></div>
 </div></section>
 
@@ -547,8 +550,9 @@ new IntersectionObserver(es=>es.forEach(e=>{const was=inGal;inGal=e.isIntersecti
 /* ---------- scrubber ---------- */
 const SCR=new Set();const fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-function scrubber(getV){const w=document.createElement('div');w.className='scrub';
- w.innerHTML=`<button class="pp" aria-label="Play/Pause"></button><button class="sb" data-d="-5">−5s</button><div class="rail"><i class="fill"></i><b class="knob"></b></div><button class="sb" data-d="5">+5s</button><span class="tm">0:00</span>`;
+const SND_ON='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff" stroke="none"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>',SND_OFF='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff" stroke="none"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>',FSI2='<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+function scrubber(getV,full){const w=document.createElement('div');w.className='scrub'+(full?' static':'');
+ w.innerHTML=`<button class="pp" aria-label="Play/Pause"></button><button class="sb" data-d="-5">−5s</button><div class="rail"><i class="fill"></i><b class="knob"></b></div><button class="sb" data-d="5">+5s</button><span class="tm">0:00</span>${full?'<button class="ib snd" aria-label="Sound"></button><button class="ib fsx" aria-label="Fullscreen">'+FSI2+'</button>':''}`;
  const rail=w.querySelector('.rail'),fill=w.querySelector('.fill'),knob=w.querySelector('.knob'),tm=w.querySelector('.tm'),pp=w.querySelector('.pp');let drag=false,last=-1,lastP=null;
  w.upd=()=>{const v=getV();if(!v)return;const d=v.duration||0,c=v.currentTime||0,p=d?c/d:0;
   if(Math.abs(p-last)>.0005){fill.style.width=p*100+'%';knob.style.left=p*100+'%';last=p}tm.textContent=fmt(c)+' / '+fmt(d);
@@ -563,6 +567,10 @@ function scrubber(getV){const w=document.createElement('div');w.className='scrub
  rail.addEventListener('pointerup',end);rail.addEventListener('pointercancel',end);
  w.querySelectorAll('.sb').forEach(b=>b.onclick=()=>{const v=getV();if(v&&v.duration){v.currentTime=Math.max(0,Math.min(v.duration-.1,v.currentTime+ +b.dataset.d));w.upd()}});
  pp.onclick=()=>{const v=getV();if(!v)return;v.paused?v.play().catch(()=>{}):v.pause();w.upd()};
+ const sn=w.querySelector('.snd'),fx=w.querySelector('.fsx');let lastM=null;
+ if(sn)sn.onclick=()=>{const v=getV();if(!v)return;v.muted=!v.muted;if(!v.muted){musOff();if(v.paused)v.play().catch(()=>{})}w.upd()};
+ if(fx)fx.onclick=()=>fs(getV());
+ const u0=w.upd;w.upd=()=>{u0();const v=getV();if(sn&&v&&v.muted!==lastM){sn.innerHTML=v.muted?SND_OFF:SND_ON;lastM=v.muted}};
  SCR.add(w);return w}
 (function sl(){SCR.forEach(w=>{if(!w.isConnected){SCR.delete(w);return}const r=w.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.width)w.upd()});requestAnimationFrame(sl)})();
 
@@ -571,8 +579,8 @@ const ph=$('#phone');let phv=null,dcur=-1;
 function renderDays(){const dl=$('#daylist');const L=LANG=='vi'?0:1;
  if(!$$('#phone video').length)DAYS.forEach((d,i)=>{const v=document.createElement('video');v.src=`assets/film/${d.v}.mp4`;v.poster=`assets/film/${d.v}.jpg`;v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.dataset.i=i;ph.prepend(v)});
  dl.innerHTML='';DAYS.forEach((d,i)=>{const el=document.createElement('article');el.className='day';el.dataset.i=i;
- el.innerHTML=`<div class="no reveal">${d.no}</div><div class="eyebrow reveal">${d.d} · ${d.p}</div><h3 class="reveal">${d.t[L]}</h3><p class="reveal">${d.x[L]}</p><div class="mobvid"><video src="assets/film/${d.v}.mp4" poster="assets/film/${d.v}.jpg" muted loop playsinline preload="none"></video><button class="glass btn snd">${T('sound')}</button><button class="glass btn fsb">${FSI}</button></div>`;dl.appendChild(el);dio.observe(el)});
- $$('.mobvid').forEach(m=>{const v=m.querySelector('video');m.appendChild(scrubber(()=>v))});$$('.mobvid .fsb').forEach(b=>b.onclick=()=>fs(b.parentElement.querySelector('video')));$$('.mobvid .snd').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;v.muted=!v.muted;b.textContent=T(v.muted?'sound':'mute');if(!v.muted)musOff();v.play()});
+ el.innerHTML=`<div class="no reveal">${d.no}</div><div class="eyebrow reveal">${d.d} · ${d.p}</div><h3 class="reveal">${d.t[L]}</h3><p class="reveal">${d.x[L]}</p><div class="mobvid"><div class="vbox"><video src="assets/film/${d.v}.mp4" poster="assets/film/${d.v}.jpg" muted loop playsinline preload="none"></video></div></div>`;dl.appendChild(el);dio.observe(el)});
+ $$('.mobvid').forEach(m=>{const v=m.querySelector('video');m.appendChild(scrubber(()=>v,true))});$$('.mobvid .fsb_none').forEach(b=>b.onclick=()=>fs(b.parentElement.querySelector('video')));
  if(dcur>=0)$('#phlbl').textContent='N° '+DAYS[dcur].no+' · '+DAYS[dcur].t[L];watch()}
 const dio=new IntersectionObserver(es=>es.forEach(e=>{const mv=e.target.querySelector('.mobvid video');
  if(!e.isIntersecting){mv&&mv.pause();return}const i=+e.target.dataset.i;
@@ -580,7 +588,7 @@ const dio=new IntersectionObserver(es=>es.forEach(e=>{const mv=e.target.querySel
  if(i===dcur)return;dcur=i;const vids=$$('#phone video').reverse();
  vids.forEach((v,k)=>{if(k===i){v.classList.add('on');v.currentTime=0;v.muted=phv?phv.muted:true;v.play().catch(()=>{});phv=v}else{v.classList.remove('on');v.pause();v.muted=true}});
  ph.style.setProperty('--dp',(i+1)/DAYS.length);$('#phlbl').textContent='N° '+DAYS[i].no+' · '+DAYS[i].t[LANG=='vi'?0:1]}),{rootMargin:'-45% 0px -45% 0px'});
-ph.appendChild(scrubber(()=>phv));$('#phfs').innerHTML=FSI;$('#phfs').onclick=()=>fs(phv);$('#phsnd').onclick=()=>{if(!phv)return;phv.muted=!phv.muted;$('#phsnd').textContent=T(phv.muted?'sound':'mute');if(!phv.muted)musOff()};
+$('#phbar').appendChild(scrubber(()=>phv||$$('#phone video').pop(),true));$('#phfs').innerHTML=FSI;$('#phfs').onclick=()=>fs(phv);$('#phsnd').onclick=()=>{if(!phv)return;phv.muted=!phv.muted;$('#phsnd').textContent=T(phv.muted?'sound':'mute');if(!phv.muted)musOff()};
 
 /* ---------- viewer ---------- */
 function openViewer(m,start=0){const tr=$('#viewer .track'),nv=$('#viewer .nav2');tr.innerHTML='';nv.innerHTML='';
