@@ -445,9 +445,13 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 #journal,#gallery,footer#end{position:relative;isolation:isolate}
 .wcbg{position:absolute;inset:0;z-index:-1;background:center/cover no-repeat;pointer-events:none}
 #gallery{background:#241d14}#journal{background:#4A2A1E}footer#end{background:#3A1D16}
-#gallery.reading .wcbg{filter:brightness(.7)}
+
 .rotate-tip{display:none}
 @media(max-width:700px) and (orientation:portrait){#gallery.reading .rotate-tip{display:flex;position:absolute;top:max(22px,env(safe-area-inset-top));left:16px;align-items:center;gap:8px;padding:10px 14px;font:600 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;border-radius:999px}#gallery.reading .rotate-tip svg{width:16px;height:16px}}
+/* light watercolour sections: dark ink where the paint is pale */
+#gallery{color:var(--ink)}#gallery .pmk{color:rgba(36,30,26,.5)}#gallery .gauto{background:rgba(36,30,26,.15)}
+#journal .jhead{color:var(--ink)}#journal .hand{color:#F0A57C}
+#gallery.reading .wcbg{filter:brightness(.88)}
 /* global thread */
 #thread{position:fixed;left:0;top:0;width:28px;height:100vh;z-index:40;pointer-events:none;opacity:0;transition:opacity 1s;overflow:visible}
 body.go #thread{opacity:1}#thread .t0{fill:none;stroke:var(--terra);stroke-width:1;stroke-dasharray:2 6;opacity:.45}
@@ -1046,34 +1050,8 @@ if(window.Lenis&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-red
  const ln=new Lenis({lerp:.085,smoothWheel:true});window._ln=ln;let stp=false;
  (function r(t){const lock=document.body.classList.contains('lock')||document.body.classList.contains('rg');if(lock!==stp){stp=lock;lock?ln.stop():ln.start()}ln.raf(t);requestAnimationFrame(r)})(performance.now());
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();ln.scrollTo(t,{duration:1.5})}}))}catch(e){console.warn(e)}}
-/* ---- watercolour painted-wall backgrounds (Journal, Gallery, Fin) ---- */
-{const F=(id,bf,sc,seed)=>`<filter id="${id}" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="${bf}" numOctaves="4" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="${sc}" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.4"/></filter>`;
- const GR=`<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .16"/></feComponentTransfer></filter>
- <filter id="cv" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .035" numOctaves="1" seed="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
- <filter id="pl" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .8  0 0 0 -1.1 .62"/></filter><filter id="bl"><feGaussianBlur stdDeviation="40"/></filter>`;
- const TEX=`<rect width="1600" height="1000" filter="url(#pl)" opacity=".14"/><rect width="1600" height="1000" filter="url(#cv)"/><rect width="1600" height="1000" filter="url(#gr)"/>`;
- const hill=(d,c1,c2,f,edge)=>`<g filter="url(#${f})"><path d="${d}" fill="url(#${c1})"/><path d="${d}" fill="none" stroke="${edge}" stroke-width="3" opacity=".55"/></g>`;
- const lg=(id,a,b,x2=1,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
- const SV=(defs,body,dim)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>${F('w1','.006 .02',46,3)}${F('w2','.009 .025',38,7)}${F('w3','.007 .03',52,11)}${GR}${defs}</defs>${body}<rect width="1600" height="1000" fill="#160d08" opacity="${dim}"/>${TEX}</svg>`;
- const J=SV(lg('a','#8A5430','#6B3A26')+lg('b','#B07A34','#8C5420')+lg('c','#A0462C','#7A2E1E')+lg('d','#6E2E1F','#4E2216')+lg('e','#3A1E15','#2A140E'),
-  `<rect width="1600" height="1000" fill="url(#a)"/><circle cx="1250" cy="160" r="260" fill="#C88E4A" opacity=".35" filter="url(#bl)"/>`+
-  hill('M-40 300C200 200 420 170 640 220C860 270 1000 170 1250 140C1420 120 1520 160 1640 190V1040H-40Z','b','','w1','#7A4818')+
-  hill('M-40 480C220 400 400 380 600 420C820 460 960 380 1180 410C1380 440 1500 400 1640 420V1040H-40Z','c','','w2','#5E2214')+
-  hill('M-40 660C260 590 520 600 780 660C1000 710 1220 640 1640 690V1040H-40Z','d','','w3','#3A160E')+
-  hill('M-40 840C300 780 620 800 920 850C1220 890 1420 840 1640 860V1040H-40Z','e','','w1','#1E0E08'),.32);
- const G=SV(lg('a','#4A3B2E','#2B2418')+lg('b','#7C7432','#3F4A24',1,.4)+lg('c','#2E3A1E','#1E2414'),
-  `<rect width="1600" height="1000" fill="url(#a)"/><ellipse cx="1180" cy="180" rx="520" ry="260" fill="#8A6A58" opacity=".35" filter="url(#bl)"/>
-  <g filter="url(#w2)"><path d="M-60 360C200 300 380 420 640 520C900 620 1160 640 1660 600V760C1200 820 900 800 620 700C360 610 160 520-60 560Z" fill="url(#b)" opacity=".9"/></g>
-  <g filter="url(#bl)"><path d="M-60 420C260 380 420 520 700 600C980 680 1240 680 1660 650V700C1240 740 960 740 680 660C400 580 200 500-60 520Z" fill="#B08A3A" opacity=".45"/></g>
-  <g filter="url(#w3)"><path d="M-60 470C240 440 420 560 700 640C980 720 1240 720 1660 690V730C1240 770 960 770 680 700C420 630 200 560-60 560Z" fill="url(#c)" opacity=".85"/></g>
-  <ellipse cx="300" cy="880" rx="700" ry="220" fill="#3A2A1E" opacity=".6" filter="url(#bl)"/>`,.28);
- const E=SV(lg('a','#5A2E20','#3A1D16')+lg('b','#A0462C','#6E2A1C')+lg('c','#4A2418','#2A140E'),
-  `<rect width="1600" height="1000" fill="url(#a)"/><ellipse cx="800" cy="420" rx="620" ry="300" fill="#B4532F" opacity=".42" filter="url(#bl)"/><circle cx="1300" cy="140" r="220" fill="#C9922E" opacity=".3" filter="url(#bl)"/>`+
-  hill('M-40 720C260 650 520 660 780 710C1020 760 1240 690 1640 730V1040H-40Z','b','','w2','#5E2214')+
-  hill('M-40 860C300 810 640 830 940 870C1240 905 1440 860 1640 880V1040H-40Z','c','','w3','#1E0E08'),.3);
- const put=(sel,svg)=>{const s=$(sel);if(!s)return;const d=document.createElement('div');d.className='wcbg';d.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;s.prepend(d)};
- put('#journal',J);put('#gallery',G);put('footer#end',E)}
-
+/* ---- watercolour backgrounds (painted, see assets/bg) ---- */
+[['#journal','journal'],['#gallery','gallery'],['footer#end','fin']].forEach(([q,f])=>{const sc=$(q);if(!sc)return;const d=document.createElement('div');d.className='wcbg';d.style.backgroundImage=`url(assets/bg/${f}.jpg?v=2)`;sc.prepend(d)});
 {const t=document.createElement('div');t.className='rotate-tip glass';t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 14a9 9 0 0 0 6 6M21 10a9 9 0 0 0-6-6"/></svg><span></span>';$('#gallery').appendChild(t);const u=()=>t.querySelector('span').textContent=LANG=='vi'?'Xoay ngang để xem trang đôi':'Rotate for the spread';u();$$('#lang button').forEach(b=>b.addEventListener('click',u))}
 /* ---- global thread ---- */
 document.body.insertAdjacentHTML('beforeend','<svg id="thread" aria-hidden="true"><defs><clipPath id="thc"><rect id="thcr" x="-20" y="0" width="120" height="0"/></clipPath></defs><line class="spine"/><g class="rb"></g><g class="rp" clip-path="url(#thc)"></g><g id="ttk"></g><g class="tip"><path d="M0 0H22"/><circle r="2.6"/></g><text id="tlab"></text><g class="tav" id="tvT"><use href="#avT" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvK"><use href="#avK" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvP"><use href="#pair" x="-30" y="-40" width="60" height="60"/></g><path class="tsplit" d=""/></svg>');
