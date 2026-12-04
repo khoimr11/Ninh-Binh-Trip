@@ -109,6 +109,9 @@ background:linear-gradient(180deg,rgba(50,34,24,.55),rgba(50,34,24,.42))}
 /* ---------- hero ---------- */
 #hero{position:relative;height:100vh;min-height:620px;overflow:hidden;color:#fff;background:#120d0a}
 #hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--hs,1.08));filter:brightness(.7)}
+.amb{display:none;position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(38px) brightness(.42) saturate(1.1)}
+@media (min-aspect-ratio:1/1){.amb{display:block}
+#hero video{object-fit:contain;transform:none}}
 #hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,8,.5),transparent 32%,transparent 50%,rgba(20,12,8,.85))}
 #hero .in{position:absolute;inset:auto 0 0 0;padding:0 6vw calc(var(--tabh) + 7vh);display:grid;gap:22px}
 #hero h1{font:300 clamp(58px,11.5vw,200px)/.86 var(--serif);letter-spacing:-.02em}
@@ -265,6 +268,7 @@ transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .
 #film .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
 #film .clip{position:absolute;inset:0;clip-path:inset(var(--ci,22%) var(--cx,26%) round var(--cr,28px));background:#000}
 #film .clip video{width:100%;height:100%;object-fit:cover;filter:brightness(.55);transform:scale(var(--fs,1.25))}
+@media (min-aspect-ratio:1/1){#film .clip video{object-fit:contain;transform:none;filter:brightness(.62)}}
 #film .in{position:relative;text-align:center;padding:0 6vw;opacity:var(--fo,0)}
 #film h2{font:300 clamp(48px,9vw,150px)/.9 var(--serif)}
 #film .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -347,6 +351,7 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 <audio id="bgm" preload="none"></audio>
 
 <section id="hero">
+  <div class="amb" style="background-image:url(assets/film/trailer.jpg)"></div>
   <video class="bgv" src="assets/film/trailer.mp4" poster="assets/film/trailer.jpg" autoplay muted loop playsinline></video>
   <div class="veil"></div>
   <div class="in">
@@ -426,7 +431,7 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 </section>
 
 <section id="film"><div class="pin">
-  <div class="clip"><video class="bgv" src="assets/film/tamcoc.mp4" poster="assets/film/tamcoc.jpg" muted loop playsinline preload="none"></video></div>
+  <div class="clip"><div class="amb" style="background-image:url(assets/film/tamcoc.jpg)"></div><video class="bgv" src="assets/film/tamcoc.mp4" poster="assets/film/tamcoc.jpg" muted loop playsinline preload="none"></video></div>
   <div class="in"><div>
     <div class="eyebrow" data-tr="f_eb"></div>
     <h2 style="margin:22px 0 34px">Five Days,<br><em>One Autumn</em></h2>
