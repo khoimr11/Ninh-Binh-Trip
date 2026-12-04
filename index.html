@@ -447,6 +447,17 @@ body.go #thread{opacity:1}#thread .t0{fill:none;stroke:var(--terra);stroke-width
 #thread .t1{fill:none;stroke:var(--terra);stroke-width:1.6;stroke-linecap:round}#thread .tip{fill:var(--terra)}#thread .tav{transition:opacity .45s}#thread .tsplit{fill:none;stroke:var(--terra);stroke-width:1.2;stroke-dasharray:2 3;transition:opacity .45s}
 #thread .tk2{fill:var(--bg,var(--ivory));stroke:var(--terra);stroke-width:1.2;transition:fill .4s}#thread .tk2.on{fill:var(--terra)}
 @media(max-width:700px){#thread{width:16px}}
+#thread{width:46px;color:#A48F7A}
+#thread .spine{stroke:currentColor;stroke-width:1;opacity:.35}
+#thread .rb path{stroke:currentColor;stroke-width:1;opacity:.5}
+#thread .rp line{stroke:var(--terra);stroke-width:1.6}#thread .rp path{stroke:var(--terra);stroke-width:1.2}
+#thread .tip path{stroke:var(--terra);stroke-width:1.6}#thread .tip circle{fill:var(--terra)}
+#thread .mk{pointer-events:auto;cursor:pointer}#thread .mk path{stroke:currentColor;stroke-width:1;opacity:.7}#thread .mk rect{fill:var(--bg,var(--ivory));stroke:currentColor;stroke-width:1.1;transition:all .4s}
+#thread .mk .hit{fill:transparent;stroke:none}#thread .mk text{font:600 8px var(--sans);letter-spacing:.12em;fill:currentColor;opacity:.8;transition:fill .4s}
+#thread .mk.on rect:not(.hit){fill:var(--terra);stroke:var(--terra)}#thread .mk.on path{stroke:var(--terra);opacity:1}#thread .mk.on text{fill:var(--terra)}
+#thread .mk.cur rect:not(.hit){transform:rotate(45deg) scale(1.5)}#thread .mk:hover text{fill:var(--terra);opacity:1}
+#tlab{font:600 8.5px var(--sans);letter-spacing:.32em;fill:var(--terra);opacity:0}#tlab.sw{animation:tlab .7s var(--ease) forwards}@keyframes tlab{from{opacity:0;translate:0 -8px}to{opacity:.95;translate:0 0}}
+@media(max-width:700px){#thread{width:18px}}
 /* plane cursor */
 #cur svg{display:none;width:100%;height:100%;transform:rotate(var(--ang,0deg));color:var(--terra);overflow:visible}
 #cur.pl{background:none;mix-blend-mode:normal;width:30px;height:30px;margin:-15px 0 0 -15px}#cur.pl svg{display:block}
@@ -1029,19 +1040,24 @@ if(window.Lenis&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-red
  (function r(t){const lock=document.body.classList.contains('lock')||document.body.classList.contains('rg');if(lock!==stp){stp=lock;lock?ln.stop():ln.start()}ln.raf(t);requestAnimationFrame(r)})(performance.now());
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();ln.scrollTo(t,{duration:1.5})}}))}catch(e){console.warn(e)}}
 /* ---- global thread ---- */
-document.body.insertAdjacentHTML('beforeend','<svg id="thread" aria-hidden="true"><path class="t0"/><path class="t1" pathLength="1" stroke-dasharray="1 1"/><g id="ttk"></g><circle class="tip" r="3.6"/><g class="tav" id="tvT"><use href="#avT" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvK"><use href="#avK" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvP"><use href="#pair" x="-30" y="-40" width="60" height="60"/></g><path class="tsplit" d=""/></svg>');
+document.body.insertAdjacentHTML('beforeend','<svg id="thread" aria-hidden="true"><defs><clipPath id="thc"><rect id="thcr" x="-20" y="0" width="120" height="0"/></clipPath></defs><line class="spine"/><g class="rb"></g><g class="rp" clip-path="url(#thc)"></g><g id="ttk"></g><g class="tip"><path d="M0 0H22"/><circle r="2.6"/></g><text id="tlab"></text><g class="tav" id="tvT"><use href="#avT" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvK"><use href="#avK" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvP"><use href="#pair" x="-30" y="-40" width="60" height="60"/></g><path class="tsplit" d=""/></svg>');
 const TSEC=['#hero','#route','#palette','#days','#journal','#gallery','#film','#end'];let TH=0,TW=0,TY0=78,TY1=0,tx=y=>0,tTk=[];
-function buildThread(){const th=$('#thread');TW=innerWidth<=700?16:28;TH=innerHeight;TY1=TH-24;const A=TW<20?2.6:4.5;tx=y=>TW/2+Math.sin(y/70)*A+Math.sin(y/23)*A*.25;
- let d='';for(let y=TY0;y<=TY1;y+=6)d+=(d?'L':'M')+tx(y).toFixed(1)+' '+y;th.querySelector('.t0').setAttribute('d',d);th.querySelector('.t1').setAttribute('d',d);
- const docH=document.documentElement.scrollHeight-TH;tTk=TSEC.map(s=>{const el=$(s);if(!el)return null;const f=Math.min(1,el.offsetTop/docH),y=TY0+f*(TY1-TY0);return {f,y}}).filter(Boolean);
- $('#ttk').innerHTML=tTk.map(k=>`<circle class="tk2" cx="${tx(k.y)}" cy="${k.y}" r="3.2"/>`).join('');threadFx()}
+function buildThread(){const th=$('#thread'),sm=innerWidth<=700;TW=sm?18:46;TH=innerHeight;TY1=TH-26;const X=sm?6:12;tx=()=>X;
+ const sp=th.querySelector('.spine');sp.setAttribute('x1',X);sp.setAttribute('x2',X);sp.setAttribute('y1',TY0);sp.setAttribute('y2',TY1);
+ let d='';const st=sm?9:8;for(let y=TY0,i=0;y<=TY1;y+=st,i++){const L=i%5?(sm?3:4):(sm?6:9);d+=`M${X} ${y}h${L}`}
+ th.querySelector('.rb').innerHTML=`<path d="${d}"/>`;th.querySelector('.rp').innerHTML=`<line x1="${X}" x2="${X}" y1="${TY0}" y2="${TY1}"/><path d="${d}"/>`;
+ const docH=document.documentElement.scrollHeight-TH;tTk=TSEC.map((q,i)=>{const el=$(q);if(!el)return null;const f=Math.min(1,el.offsetTop/docH),y=TY0+f*(TY1-TY0);return {f,y,q,i}}).filter(Boolean);
+ $('#ttk').innerHTML=tTk.map(k=>`<g class="mk" data-q="${k.q}" transform="translate(${X} ${k.y})"><path d="M0 0H${sm?10:16}"/><rect x="-3" y="-3" width="6" height="6" transform="rotate(45)"/>${sm?'':`<text x="20" y="3">${String(k.i+1).padStart(2,'0')}</text>`}<rect class="hit" x="-6" y="-9" width="44" height="18"/></g>`).join('');
+ $$('#ttk .mk').forEach(g=>g.onclick=()=>{const t=$(g.dataset.q);if(!t)return;window._ln?window._ln.scrollTo(t,{duration:1.5}):t.scrollIntoView({behavior:'smooth'})});threadFx()}
+const TNAME=[['Mở đầu','Opening'],['Lộ trình','Route'],['Bảng màu','Palette'],['Từng ngày','Days'],['Tạp chí','Journal'],['Gallery','Gallery'],['Phim','Film'],['Kết','Fin']];
 function threadFx(){const docH=document.documentElement.scrollHeight-innerHeight,p=docH>0?Math.min(1,scrollY/docH):0,y=TY0+p*(TY1-TY0);
- $('#thread .t1').style.strokeDashoffset=1-p;
- {const dr=$('#days').getBoundingClientRect(),H2=innerHeight/2,pre=dr.top>H2,inD=!pre&&dr.bottom>H2,di=window.dIdx||0,sm=TW<20,x=tx(y),o=sm?16:22,sc=sm?.62:.8,scp=sm?.75:1;
+ $('#thcr').setAttribute('height',Math.max(0,y));$('#thread .tip').setAttribute('transform',`translate(${tx(y)} ${y})`);
+ {let ci=0;tTk.forEach((k,i)=>{if(p>=k.f-.002)ci=i});const nm=tTk[ci]?TNAME[tTk[ci].i]:null,lb=$('#tlab');if(nm&&TW>20){const t=String(tTk[ci].i+1).padStart(2,'0')+'  ·  '+nm[LANG=='vi'?0:1].toUpperCase();if(lb.textContent!==t){lb.textContent=t;lb.classList.remove('sw');void lb.getBBox;requestAnimationFrame(()=>lb.classList.add('sw'))}lb.setAttribute('transform',`translate(${tx(y)+50} ${Math.min(TY1-120,y+46)}) rotate(90)`)}else lb.textContent=''}
+ {const dr=$('#days').getBoundingClientRect(),H2=innerHeight/2,pre=dr.top>H2,inD=!pre&&dr.bottom>H2,di=window.dIdx||0,sm=TW<20,x=tx(y),o=sm?17:34,sc=sm?.62:.8,scp=sm?.75:1;
   const set=(id,dx,dy,k,show)=>{const g=document.getElementById(id);g.setAttribute('transform',`translate(${x+dx} ${y+dy}) scale(${k})`);g.style.opacity=show?1:0};
   const sK=pre||(inD&&(di==0||di==4)),sT=inD&&(di==0||di==4),sP=!sK;
   set('tvK',o,di==4&&inD?-20:0,sc,sK);set('tvT',o,inD&&di==0?-34:20,sc,sT);set('tvP',o+4,-6,scp*.75,sP);
-  const sp=$('#thread .tsplit');sp.setAttribute('d',`M${x+o} ${y-6}V${y+6}`);sp.style.opacity=inD&&di==4?1:0}const tp=$('#thread .tip');tp.setAttribute('cx',tx(y));tp.setAttribute('cy',y);$$('#ttk circle').forEach((c,i)=>c.classList.toggle('on',p>=tTk[i].f-.002))}
+  const sp=$('#thread .tsplit');sp.setAttribute('d',`M${x+o} ${y-6}V${y+6}`);sp.style.opacity=inD&&di==4?1:0}$$('#ttk .mk').forEach((c,i)=>{c.classList.toggle('on',p>=tTk[i].f-.002);c.classList.toggle('cur',p>=tTk[i].f-.002&&(!tTk[i+1]||p<tTk[i+1].f-.002))})}
 addEventListener('scroll',()=>requestAnimationFrame(threadFx),{passive:true});addEventListener('resize',()=>setTimeout(buildThread,100));addEventListener('load',buildThread);setTimeout(buildThread,1500);setTimeout(buildThread,5000);
 /* ---- plane cursor ---- */
 cursor.innerHTML=`<svg viewBox="-12 -12 24 24"><path d="${PLANE_D}" fill="currentColor"/></svg>`;{let ca=0,px0=0,py0=0;
