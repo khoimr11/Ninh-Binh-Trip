@@ -8,4 +8,4 @@ Hà Nội · Ninh Bình, 18–22.11.2026. Câu chuyện chuyến đi: 5 chương
 - `assets/photos/` — ảnh đã chọn
 - `assets/motthoi.m4a` — nhạc nền
 
-Trang: https://khoimr11.github.io/ninh-binh-trip/
+Trang: https://khoimr11.github.io/Ninh-Binh-Trip/
