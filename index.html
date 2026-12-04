@@ -139,6 +139,26 @@ font:400 clamp(90px,23vw,380px)/.8 var(--serif);letter-spacing:-.04em;transform:
 .mq .tr{display:inline-flex;gap:5vw;font:300 clamp(56px,9vw,150px)/1 var(--serif);font-style:italic;will-change:transform}
 .mq .tr span:nth-child(5n+1){color:var(--terra)}.mq .tr span:nth-child(5n+3){color:var(--olive)}.mq .tr span:nth-child(5n+4){color:var(--taupe)}
 .mq .tr b{font-weight:300;font-style:normal;opacity:.35}
+.route{height:240vh;position:relative}
+.route .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:4vw;align-items:center;width:min(1240px,92vw);margin:0 auto;color:var(--fg)}
+.route h2{font:300 clamp(52px,7vw,120px)/.9 var(--serif);margin:16px 0 30px}
+.route ol{list-style:none;display:grid;gap:14px;counter-reset:leg}
+.route li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline;opacity:.28;transform:translateX(-6px);transition:opacity .6s,transform .6s var(--ease)}
+.route li.on{opacity:1;transform:none}
+.route li b{font:400 13px/1 var(--sans);letter-spacing:.12em;color:var(--terra)}
+.route li span{font:300 19px/1.35 var(--serif)}.route li small{display:block;font:500 10px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.route svg{width:100%;height:88svh;overflow:visible}
+.route .p{fill:none;stroke:var(--terra);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.route .p.dash{stroke-width:3;stroke-dasharray:.008 .012}
+.route .p.ret{stroke:var(--olive)}
+.route .ring{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:2}
+.route .dot{fill:var(--terra);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s var(--ease)}
+.route .dot.on{transform:scale(1)}
+.route .lbl{font:400 34px var(--serif);fill:currentColor;opacity:0;transition:opacity .6s}.route .lbl.on{opacity:1}
+.route .sm{font:500 15px var(--sans);letter-spacing:.2em;fill:currentColor;opacity:.6}
+.route .plane{transition:opacity .4s}
+@media(max-width:860px){.route{height:260vh}.route .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:12svh;gap:0}
+.route h2{font-size:44px;margin:8px 0 10px}.route ol{display:none}.route svg{height:58svh}}
 /* ---------- palette ---------- */
 #palette{padding:14vh 0}
 .pal{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;align-items:center}
@@ -323,7 +343,7 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 <audio id="bgm" preload="none"></audio>
 
 <section id="hero">
-  <video src="assets/film/trailer.mp4" poster="assets/film/trailer.jpg" autoplay muted loop playsinline></video>
+  <video class="bgv" src="assets/film/trailer.mp4" poster="assets/film/trailer.jpg" autoplay muted loop playsinline></video>
   <div class="veil"></div>
   <div class="in">
     <div class="eyebrow" data-tr="hero_eb"></div>
@@ -342,7 +362,7 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 </section>
 
 <section id="through"><div class="pin">
-  <video src="assets/film/hoalu.mp4" poster="assets/film/hoalu.jpg" muted loop playsinline autoplay preload="metadata"></video>
+  <video class="bgv" src="assets/film/hoalu.mp4" poster="assets/film/hoalu.jpg" muted loop playsinline preload="none"></video>
   <div class="knock"><span>Hà Nội</span><i>&amp; Ninh Bình</i><small data-tr="north"></small></div>
   <div class="after"><div class="eyebrow" data-tr="th_eb"></div><h2 data-tr="th_h"></h2></div>
 </div></section>
@@ -356,6 +376,28 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 
 <div class="mq"><div class="tr" id="mq"></div></div>
 
+<section class="route" id="route"><div class="pin">
+  <div><div class="eyebrow" data-tr="r_eb"></div><h2 class="serif" data-tr="r_h"></h2>
+   <ol id="legs"></ol></div>
+  <svg viewBox="0 0 1000 1250" aria-label="Route map">
+ <text class="sm" x="40" y="40">FIELD NOTES · ROUTE · 18—22.11.2026</text>
+ <circle class="ring" cx="520" cy="1040" r="230"/><circle class="ring" cx="520" cy="1040" r="238" stroke-dasharray="2 6"/>
+ <text class="sm" x="520" y="790" text-anchor="middle">NINH BINH · 1 : 60 000</text>
+ <path class="p dash" id="rA" pathLength="1" d="M440 40 C450 90 470 120 500 160"/>
+ <path class="p" id="rB" pathLength="1" d="M500 160 C430 330 600 520 560 760"/>
+ <path class="p" id="rC" pathLength="1" d="M651 974 C560 920 450 930 389 974 C420 1040 470 1060 520 1070 C560 1095 540 1115 530 1135"/>
+ <path class="p ret" id="rD" pathLength="1" d="M560 760 C660 560 540 330 512 170"/>
+ <path class="p dash" id="rE" pathLength="1" d="M500 160 C470 120 450 80 430 20"/>
+ <g class="dot" id="dHN"><circle cx="500" cy="160" r="14"/></g><text class="lbl" id="lHN" x="530" y="150">Hà Nội</text><text class="sm" x="530" y="185">21°02′N · 18 · 21 · 22.11</text>
+ <g class="dot" id="dNB"><circle cx="560" cy="760" r="12"/></g>
+ <g class="dot" id="dHL"><circle cx="651" cy="974" r="13"/></g><text class="lbl" id="lHL" x="672" y="970">Phố cổ Hoa Lư</text><text class="sm" x="672" y="1000">19.11</text>
+ <g class="dot" id="dTA"><circle cx="389" cy="974" r="13"/></g><text class="lbl" id="lTA" x="368" y="950" text-anchor="end">Tràng An</text><text class="sm" x="368" y="985" text-anchor="end">20.11 · 12:51</text>
+ <g class="dot" id="dHM"><circle cx="520" cy="1070" r="13"/></g><text class="lbl" id="lHM" x="545" y="1066">Hang Múa</text><text class="sm" x="545" y="1095">20.11 · 17:19</text>
+ <g class="dot" id="dTC"><circle cx="530" cy="1135" r="13"/></g><text class="lbl" id="lTC" x="555" y="1150">Tam Cốc</text><text class="sm" x="555" y="1180">21.11 · 10:41</text>
+ <text class="sm" id="kmA" x="610" y="470">~95 KM · XE KHÁCH</text>
+ <g class="plane" id="rplane"><path d="M0-9 L3 -2 L11 2 L11 4 L3 2 L2 8 L5 10 L5 11 L0 10 L-5 11 L-5 10 L-2 8 L-3 2 L-11 4 L-11 2 L-3 -2 Z" fill="currentColor"/></g>
+</svg>
+</div></section>
 <section id="palette" class="wrap"><div class="pal">
   <div><div class="eyebrow reveal" style="margin-bottom:18px" data-tr="pal"></div><div class="sw" id="sw"></div></div>
   <div class="palimg reveal" id="palimg"><div class="glass tag eyebrow" id="paltag">Warm Ivory</div></div>
@@ -380,7 +422,7 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 </section>
 
 <section id="film"><div class="pin">
-  <div class="clip"><video src="assets/film/tamcoc.mp4" poster="assets/film/tamcoc.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+  <div class="clip"><video class="bgv" src="assets/film/tamcoc.mp4" poster="assets/film/tamcoc.jpg" muted loop playsinline preload="none"></video></div>
   <div class="in"><div>
     <div class="eyebrow" data-tr="f_eb"></div>
     <h2 style="margin:22px 0 34px">Five Days,<br><em>One Autumn</em></h2>
@@ -417,7 +459,7 @@ const I={
  g_eb:['Lật từng trang · ảnh và video chạy trong cùng khung','Turn the pages · photos and video in the same frame'],g_now:['Đang phát: Martini With Olives','Now playing: Martini With Olives'],
  end:['Rồi sẽ có chuyến sau.','There will be a next trip.'],
  credits:['Hà Nội · Ninh Bình · Tràng An · Tam Cốc · Hang Múa<br>18 — 22.11.2026 · chín số tạp chí, một bộ phim','Hà Nội · Ninh Bình · Tràng An · Tam Cốc · Hang Múa<br>18 — 22.11.2026 · nine issues, one film'],
- b_plan:['Kế hoạch ban đầu','The original plan'],live:['VIDEO','LIVE'],g_hint:['Vuốt hoặc kéo để lật trang · chạm để mở bài','Swipe or drag to turn · tap to open the issue'],fs:['Toàn màn hình','Fullscreen']};
+ b_plan:['Kế hoạch ban đầu','The original plan'],live:['VIDEO','LIVE'],r_eb:['Lộ trình · 18—22.11','The route · 18—22.11'],r_h:['Năm ngày,<br><em>một vòng</em>','Five days,<br><em>one loop</em>'],g_hint:['Vuốt hoặc kéo để lật trang · chạm để mở bài','Swipe or drag to turn · tap to open the issue'],fs:['Toàn màn hình','Fullscreen']};
 const FSI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 function fs(v){if(!v)return;const src=v.currentSrc||v.getAttribute('src')||v.dataset.src;if(!src)return;const t=v.currentTime||0;v.pause();
  const p=$('#player video');p.src=src;p.poster=v.poster||'';p.muted=false;p.controls=true;
@@ -445,7 +487,7 @@ function i18n(){document.documentElement.lang=LANG;$$('[data-tr]').forEach(e=>e.
  $$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==LANG));
  const wp=$('#words');wp.innerHTML=T('words').split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
  let ci=0;$('#endh').innerHTML=T('end').split(' ').map(w=>`<span style="display:inline-block;white-space:nowrap">${[...w].map(c=>`<span class="ch" style="transition-delay:${(ci++)*.035}s">${c}</span>`).join('')}</span>`).join(' ');
- renderDays();renderShelf();renderPL();if(PAGES.length&&!busy)setPages();$('#phsnd').textContent=T(phv&&!phv.muted?'mute':'sound');onScroll()}
+ renderDays();renderShelf();renderPL();renderLegs();if(PAGES.length&&!busy)setPages();$('#phsnd').textContent=T(phv&&!phv.muted?'mute':'sound');onScroll()}
 $$('#lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem('fn_lang',LANG)}catch(e){}i18n()});
 
 /* ---------- music ---------- */
@@ -633,6 +675,22 @@ $('#player video').onended=()=>$('#player .x').click();
 const TABS=$$('#tabs a:not([data-ext])'),blob=$('#tabs .blob');
 function tabOn(a){if(!a)return;TABS.forEach(t=>t.classList.toggle('on',t===a));const r=a.getBoundingClientRect(),p=$('#tabs').getBoundingClientRect();blob.style.width=r.width+'px';blob.style.transform=`translateX(${r.left-p.left}px)`}
 
+/* ---------- route map ---------- */
+const LEGS=[['18.11',['Nội Bài → Hà Nội','Noi Bai → Hanoi'],['Khôi tới trước, Thư tới lúc 2 giờ sáng','Khôi first, Thư at 2 a.m.']],
+ ['19.11',['Hà Nội → Ninh Bình','Hanoi → Ninh Binh'],['Xe khách · khoảng 95 km','Coach · about 95 km']],
+ ['19.11',['Phố cổ Hoa Lư','Hoa Lu Old Quarter'],['Pizza bên sông, đèn lồng','Riverside pizza, lanterns']],
+ ['20.11',['Tràng An → Hang Múa','Trang An → Hang Mua'],['Ba tiếng trên thuyền, 500 bậc đá','Three hours on a boat, 500 steps']],
+ ['21.11',['Tam Cốc → Hà Nội','Tam Coc → Hanoi'],['Sáng ở Tam Cốc, 13h lên xe','Morning in Tam Coc, coach at 1 p.m.']],
+ ['22.11',['Hà Nội → Nội Bài','Hanoi → Noi Bai'],['Ngày cuối, rồi bay về','Last day, then the flight home']]];
+function renderLegs(){const L=LANG=='vi'?0:1;$('#legs').innerHTML=LEGS.map(l=>`<li><b>${l[0]}</b><span>${l[1][L]}<small>${l[2][L]}</small></span></li>`).join('');$('#kmA').textContent=LANG=='vi'?'~95 KM · XE KHÁCH':'~95 KM · BY COACH'}
+const RSEG=[['rA',0,.1],['rB',.1,.32],['rC',.36,.66],['rD',.7,.86],['rE',.86,.97]],RDOT=[['dHN','lHN',.08],['dNB',null,.3],['dHL','lHL',.37],['dTA','lTA',.45],['dHM','lHM',.55],['dTC','lTC',.65]],RLEG=[0,.1,.34,.42,.66,.86];
+function routeFx(h){const r=$('#route').getBoundingClientRect(),p=clamp(-r.top/(r.height-h));
+ RSEG.forEach(([id,a,b])=>{const el=document.getElementById(id),k=clamp((p-a)/(b-a));el.style.strokeDashoffset=el.classList.contains('dash')?(k>0?0:1):1-k;el.style.opacity=el.classList.contains('dash')?k:1});
+ RDOT.forEach(([d,l,t])=>{document.getElementById(d).classList.toggle('on',p>=t);if(l)document.getElementById(l).classList.toggle('on',p>=t)});
+ $$('#legs li').forEach((li,i)=>li.classList.toggle('on',p>=RLEG[i]));
+ // plane: in on rA, out on rE
+ const pl=$('#rplane');let path=null,k=0;if(p<.12){path=$('#rA');k=clamp(p/.1)}else if(p>.86){path=$('#rE');k=clamp((p-.86)/.11)}
+ if(path){const L=path.getTotalLength(),pt=path.getPointAtLength(L*k),pt2=path.getPointAtLength(Math.min(L,L*k+1)),ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI+90;pl.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${p>.86?ang:ang}) scale(1.6)`);pl.style.opacity=1}else pl.style.opacity=0}
 /* ---------- scroll effects ---------- */
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
 function onScroll(){const y=scrollY,h=innerHeight;vel=y-lastY;lastY=y;
@@ -646,9 +704,11 @@ function onScroll(){const y=scrollY,h=innerHeight;vel=y-lastY;lastY=y;
  const fl=$('#film'),fr=fl.getBoundingClientRect(),fp=clamp(-fr.top/(fr.height-h)),e=ss(0,.7,fp);
  fl.style.setProperty('--ci',(22*(1-e))+'%');fl.style.setProperty('--cx',(26*(1-e))+'%');fl.style.setProperty('--cr',(28*(1-e))+'px');fl.style.setProperty('--fs',1.25-.25*e);fl.style.setProperty('--fo',ss(.45,.8,fp));
  // tabs
+ routeFx(h);
  let act=TABS[0];TABS.forEach(a=>{const s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<h*.5)act=a});tabOn(act)}
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);
 (function loop(){mqx-=1.1+Math.min(14,Math.abs(vel)*.4);vel*=.9;const w=$('#mq').scrollWidth/3;if(-mqx>w)mqx+=w;$('#mq').style.transform=`translateX(${mqx}px)`;requestAnimationFrame(loop)})();
+const bio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.05});$$('video.bgv').forEach(v=>bio.observe(v));
 i18n();onScroll();setTimeout(()=>tabOn(TABS[0]),300);
 </script>
 </body>
