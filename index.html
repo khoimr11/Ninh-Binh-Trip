@@ -323,7 +323,7 @@ transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .
 .flip.spread::before,.flip.spread::after{border-radius:8px}
 .flip.spread .spine{position:absolute;left:50%;top:0;bottom:0;width:40px;margin-left:-20px;z-index:6;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.28) 45%,rgba(255,255,255,.08) 52%,transparent)}
 .flip.spread .pg.left .face{border-radius:8px 2px 2px 8px}
-.flip .hint{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;opacity:.55}@media(max-width:700px){.hint{white-space:normal;width:100%;text-align:center;line-height:1.6;bottom:-44px}}
+.flip .hint{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;opacity:.55}@media(max-width:700px){.flip .hint{white-space:normal!important;width:100%;text-align:center;line-height:1.6;bottom:-44px}}
 .gbar{display:flex;justify-content:center;align-items:center;gap:14px}
 .gbar .btn{width:52px;height:52px;padding:0;justify-content:center}
 .gbar .pn{font:400 22px/1 var(--serif);font-style:italic;min-width:110px;text-align:center}
@@ -408,8 +408,17 @@ footer .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-
 .pg .face .dev{animation:develop 2.2s cubic-bezier(.3,0,.2,1)}
 @keyframes develop{0%{filter:brightness(2.3) contrast(.45) sepia(.7) saturate(.3) blur(2px)}60%{filter:brightness(1.15) contrast(.9) sepia(.25) saturate(.8) blur(0)}100%{filter:none}}
 .flip{transition:opacity .5s}.flip.rw{opacity:0}
-.gauto{width:min(220px,50vw);height:2px;margin:-3vh auto 3vh;background:rgba(243,233,220,.15);border-radius:2px;overflow:hidden}.gauto i{display:block;height:100%;width:0;background:var(--terra)}
-@media(max-width:700px){.pmk .tl,.pmk .bl{left:-20px}.pmk .tr,.pmk .br{right:-20px}.pmk .tl,.pmk .tr{top:-22px}.pmk .bl,.pmk .br{bottom:-22px}.pmk .c{width:14px;height:14px}.pmk .reg{display:none}.pmk .slug span:first-child{display:none}}
+.gauto{width:min(220px,50vw);height:2px;margin:-2vh auto 3vh;background:rgba(243,233,220,.15);border-radius:2px;overflow:hidden}.gauto i{display:block;height:100%;width:0;background:var(--terra)}
+@media(max-width:700px){.gauto{margin:5vh auto 2.5vh}.pmk .tl,.pmk .bl{left:-20px}.pmk .tr,.pmk .br{right:-20px}.pmk .tl,.pmk .tr{top:-22px}.pmk .bl,.pmk .br{bottom:-22px}.pmk .c{width:14px;height:14px}.pmk .reg{display:none}.pmk .slug span:first-child{display:none}}
+#gallery .gx{display:none;position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;width:48px;height:48px;padding:0;justify-content:center;z-index:9;font-size:16px}
+#gallery.reading{position:fixed;inset:0;z-index:78;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;background:radial-gradient(120% 90% at 50% 40%,#2a1d16,#0f0a07)}
+#gallery.reading .ghead,#gallery.reading .gauto,#gallery.reading .hint{display:none}#gallery.reading .gx{display:flex}
+#gallery.reading .flip{margin:0;--pw:min(86vw,calc(78vh * .75))}#gallery.reading .flip.spread{--pw:min(45vw,calc(80vh * .75))}
+body.rg #top,body.rg #tabs,body.rg #thread,body.rg #cur{opacity:0!important;pointer-events:none}
+#gfull svg{width:20px;height:20px}
+.endp{display:none;position:absolute;left:0;top:0;width:50%;height:100%;z-index:2;border-radius:8px 2px 2px 8px;background:linear-gradient(90deg,#efe6d8,#e6dccb);color:#4A3223;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;pointer-events:none}
+.flip.spread.first .endp{display:flex}.endp b{font:400 clamp(44px,4.6vw,84px)/1 'Great Vibes','Dancing Script',cursive;color:var(--terra)}
+.endp span{font:600 9.5px var(--sans);letter-spacing:.3em;opacity:.7}.endp svg{width:44%;max-width:220px;opacity:.75}.endp i{font:italic 300 16px var(--serif);opacity:.8}
 /* global thread */
 #thread{position:fixed;left:0;top:0;width:28px;height:100vh;z-index:40;pointer-events:none;opacity:0;transition:opacity 1s;overflow:visible}
 body.go #thread{opacity:1}#thread .t0{fill:none;stroke:var(--terra);stroke-width:1;stroke-dasharray:2 6;opacity:.45}
@@ -719,7 +728,7 @@ let PAGES=[],gi=0,busy=false,SPREAD=false;const book=$('#book');const mqSp=match
 function setMode(){SPREAD=mqSp.matches;book.classList.toggle('spread',SPREAD);if(!book.querySelector('.spine')){const sp=document.createElement('div');sp.className='spine';book.appendChild(sp)}if(PAGES.length&&!busy)setPages()}
 mqSp.addEventListener?mqSp.addEventListener('change',setMode):mqSp.addListener(setMode);
 function pageEl(i){const p=PAGES[i];if(!p)return null;const d=document.createElement('div');d.className='pg';d.dataset.i=i;
- d.innerHTML=`<div class="face">${p.s.endsWith('.mp4')?`<video src="${p.s}" poster="${poster(p.s)}" muted loop playsinline preload="metadata"></video><div class="glass live"><i></i><span>${T('live')}</span></div><button class="glass btn fsb" aria-label="${T('fs')}">${FSI}</button>`:`<img src="${p.s}" alt="" draggable="false">`}<div class="gloss"></div><div class="shade"></div></div><div class="back">${SPREAD?`<img src="${p.s.endsWith('.mp4')?poster(p.s):p.s}" alt="" draggable="false">`:''}</div>`;
+ d.innerHTML=`<div class="face">${p.s.endsWith('.mp4')?`<video src="${p.s}" poster="${poster(p.s)}" muted loop playsinline preload="metadata"></video><div class="glass live"><i></i><span>${T('live')}</span></div>`:`<img src="${p.s}" alt="" draggable="false">`}<div class="gloss"></div><div class="shade"></div></div><div class="back">${SPREAD?`<img src="${p.s.endsWith('.mp4')?poster(p.s):p.s}" alt="" draggable="false">`:''}</div>`;
  const b=d.querySelector('.fsb');if(b){b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();fs(d.querySelector('video'))}}return d}
 function setPages(){$$('#book .pg').forEach(x=>x.remove());const c=pageEl(gi),n=pageEl(gi+1);if(n){n.style.transform='none';book.prepend(n)}if(c){c.classList.add('cur');book.appendChild(c)}
  if(SPREAD){const l=pageEl(gi-1);if(l){l.classList.add('left');l.querySelector('video')?.removeAttribute('src');book.prepend(l)}}
@@ -855,8 +864,8 @@ function routeFx(p){
  {let i=0;RLEG.forEach((t,j)=>{if(p>=t)i=j});if(routeFx.i!==i||routeFx.l!==LANG){routeFx.i=i;routeFx.l=LANG;const L=LANG=='vi'?0:1,g=LEGS[i];$('#legnow b').textContent=g[0];$('#legnow span').innerHTML=`${g[1][L]}${AV(i)}<small>${g[2][L]}</small>`}}
  $('#compass').setAttribute('transform',`translate(1010 70) rotate(${p*360})`);
  const ptOn=(id,k)=>{const path=document.getElementById(id),L=path.getTotalLength(),pt=path.getPointAtLength(L*k),a=path.getPointAtLength(Math.min(L,L*k+2)),b=path.getPointAtLength(Math.max(0,L*k-2));return [pt,Math.atan2(a.y-b.y,a.x-b.x)*180/Math.PI+90]};
- const put=(el,pt,ang,sc,show)=>{el.setAttribute('transform',`translate(${pt.x} ${pt.y})`+(ang!=null?` rotate(${ang})`:'')+` scale(${sc})`);el.style.opacity=show?1:0};
- ['vPlane','vPlane2','vBus','vBoat','rK','rT','rP'].forEach(v=>document.getElementById(v).style.opacity=0);
+ const put=(el,pt,ang,sc,show)=>{el.setAttribute('transform',`translate(${pt.x} ${pt.y})`+(ang!=null?` rotate(${ang})`:'')+` scale(${sc})`);el._show=show};
+ const VEH=['vPlane','vPlane2','vBus','vBoat','rK','rT','rP'];VEH.forEach(v=>document.getElementById(v)._show=false);
  const $i=x=>document.getElementById(x);
  if(p<.17){// Khôi flies first, Thư follows; Khôi waits in Hà Nội
   const kK=clamp(p/.1),kT=clamp((p-.045)/.095);const [a1,g1]=ptOn('rA',kK),[a2,g2]=ptOn('rA',kT);
@@ -866,11 +875,11 @@ function routeFx(p){
  const act=RSEG.slice(1).find(([id,a,b])=>p>=a&&p<=b);
  if(act){const [id,a,b]=act,k=clamp((p-a)/(b-a)),[pt,ang]=ptOn(id,k),V=id=='rE'?$i('vPlane'):$i(RVEH[id]);put(V,pt,ang,id=='rE'?2.2:1.5,k>0&&k<1);put($i('rP'),{x:pt.x+(id=='rE'?-72:-56),y:pt.y-66},null,2.1,k<1)}
  else if(p>=.17){const stops=[[.32,'rC',0],[.62,'rC',1],[.75,'rD',1],[.96,'rE',1]];let s=null;stops.forEach(x=>{if(p>=x[0])s=x});if(s){const [pt]=ptOn(s[1],s[2]);put($i('rP'),{x:pt.x-56,y:pt.y-66},null,2.1,true)}}
- if(p>=.755&&p<.825){const [h]=ptOn('rE',0);$i('rP').style.opacity=p>=.805?1:0;
+ if(p>=.755&&p<.825){const [h]=ptOn('rE',0);$i('rP')._show=p>=.805;
   if(p<.805){put($i('rK'),{x:h.x-150,y:h.y+30},null,1.9,true);put($i('rT'),{x:h.x-150,y:h.y+150},null,1.9,true);$i('rK').querySelector('.rn').textContent=LANG=='vi'?'KHÔI · ĐÁM CƯỚI':'KHÔI · WEDDING';$i('rT').querySelector('.rn').textContent=LANG=='vi'?'THƯ · HỒ TÂY':'THƯ · WEST LAKE'}
   else put($i('rP'),{x:h.x-70,y:h.y-62},null,2.1,true)}
  else{$i('rK').querySelector('.rn').textContent='KHÔI';$i('rT').querySelector('.rn').textContent=LANG=='vi'?'THƯ · 2:00':'THƯ · 2 A.M.'}
- $i('rP').classList.toggle('nohat',!(p>=.45&&p<.66))}
+ $i('rP').classList.toggle('nohat',!(p>=.45&&p<.66));VEH.forEach(v=>{const e=$i(v),o=e._show?'1':'0';if(e.style.opacity!==o)e.style.opacity=o})}
 /* route: autoplay, infinite */
 {const T=20,HOLD=3.5;let t0=null,vis=false;const sv=$('.route svg');
  new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.05}).observe($('#route'));
@@ -954,19 +963,29 @@ const jIn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targ
   if(acc>=max){sh.scrollLeft=max;endT=t+3400;setTimeout(()=>{if(endT)sh.scrollTo({left:0,behavior:'smooth'})},1800);return}sh.scrollLeft=acc})(performance.now())})();
 /* ---- gallery ---- */
 book.insertAdjacentHTML('beforeend',`<div class="pmk"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><svg class="reg l" viewBox="-10 -10 20 20"><circle r="6"/><path d="M-10 0H10M0-10V10"/></svg><svg class="reg r" viewBox="-10 -10 20 20"><circle r="6"/><path d="M-10 0H10M0-10V10"/></svg><div class="slug"><span>FIELD NOTES — PRESS PROOF</span><span id="pslug">P.01</span></div><div class="cbar">${PAL.map(p=>`<i style="background:${p[1]}"></i>`).join('')}</div></div>
-<div class="apr"><svg class="pm" viewBox="-112 -52 224 104"><g filter="url(#ink)"><rect x="-106" y="-46" width="212" height="92" rx="10" class="o"/><rect x="-97" y="-37" width="194" height="74" rx="6" class="o d"/><text class="s" y="-19">FIELD NOTES · PRESS 2026</text><text class="a" y="13">APPROVED</text><text class="s" y="31" id="aprs"></text></g></svg></div>`);
+<div class="endp"><span>FIELD NOTES · VOL. 01</span><b>Field Notes</b><svg viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M10 50Q60 0 100 30T190 12" stroke-dasharray="2 4"/><circle cx="10" cy="50" r="3" fill="currentColor"/><circle cx="190" cy="12" r="3" fill="currentColor"/></svg><i>Hà Nội · Ninh Bình</i><span>18 — 22.11.2026 · 71 TRANG</span></div><div class="apr"><svg class="pm" viewBox="-112 -52 224 104"><g filter="url(#ink)"><rect x="-106" y="-46" width="212" height="92" rx="10" class="o"/><rect x="-97" y="-37" width="194" height="74" rx="6" class="o d"/><text class="s" y="-19">FIELD NOTES · PRESS 2026</text><text class="a" y="13">APPROVED</text><text class="s" y="31" id="aprs"></text></g></svg></div>`);
 const gbarEl=document.createElement('div');gbarEl.className='gauto';gbarEl.innerHTML='<i></i>';$('.gbar').before(gbarEl);
 let lastGi=-1,gEl=0;
-{const _sP=setPages;setPages=function(){_sP();if(!PAGES[gi])return;gEl=0;$('#pslug').textContent='P.'+String(gi+1).padStart(2,'0')+' / '+PAGES.length;
+{const _sP=setPages;setPages=function(){_sP();book.classList.toggle('first',gi==0);if(!PAGES[gi])return;gEl=0;$('#pslug').textContent='P.'+String(gi+1).padStart(2,'0')+' / '+PAGES.length;
  const apr=$('#book .apr'),cover=PAGES.findIndex(q=>q.no==PAGES[gi].no)===gi;apr.classList.remove('on');
  if(cover){$('#aprs').textContent=`ISSUE ${String(PAGES[gi].no).padStart(2,'0')} OF 09 · ${JD[PAGES[gi].no]||''}`;void apr.offsetWidth;apr.classList.add('on')}
  if(gi!==lastGi){const m=$('#book .pg.cur .face img, #book .pg.cur .face video');m&&m.classList.add('dev')}lastGi=gi}}
 (function(){let vis=false,lt=performance.now();const T=6500,bi=gbarEl.firstChild;new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.35}).observe(book);
  const poke=()=>{gEl=-7000};book.addEventListener('pointerdown',poke);$('#gl').addEventListener('click',poke);$('#gr').addEventListener('click',poke);
  (function f(t){requestAnimationFrame(f);const dt=Math.min(100,t-lt);lt=t;book.classList.toggle('busy',busy||!!(dg&&dg.el));
-  if(!vis||busy||dg||!PAGES.length||$('#viewer').classList.contains('open')||$('#player').classList.contains('open')||document.hidden)return;
+  if(!vis||busy||dg||!PAGES.length||(window._gRead&&window._gRead())||$('#viewer').classList.contains('open')||$('#player').classList.contains('open')||document.hidden)return;
   gEl+=dt;bi.style.width=Math.max(0,gEl/T*100)+'%';if(gEl<T)return;gEl=0;
   if(gi>=PAGES.length-1){book.classList.add('rw');setTimeout(()=>{gi=0;setPages();book.classList.remove('rw')},520)}else turn(1)})(lt)})();
+/* ---- gallery reading mode (one zoom button, whole book) ---- */
+{const gs=$('#gallery'),gfb=document.createElement('button'),gx=document.createElement('button'),SHR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+ gfb.className='glass btn';gfb.id='gfull';gfb.setAttribute('aria-label',T('fs'));gfb.innerHTML=FSI;$('#gr').after(gfb);gx.className='glass btn gx';gx.setAttribute('aria-label','Close');gx.textContent='✕';gs.appendChild(gx);
+ let rd=false,y0=0;const de=document.documentElement;
+ const on=()=>{if(rd)return;rd=true;y0=scrollY;gs.classList.add('reading');document.body.classList.add('rg');de.style.overflow='hidden';gfb.innerHTML=SHR;
+  const f=de.requestFullscreen||de.webkitRequestFullscreen;try{const r=f&&f.call(de);r&&r.catch&&r.catch(()=>{})}catch(_){}setTimeout(()=>{setMode()},60)};
+ const off=()=>{if(!rd)return;rd=false;gs.classList.remove('reading');document.body.classList.remove('rg');de.style.overflow='';gfb.innerHTML=FSI;
+  if(document.fullscreenElement||document.webkitFullscreenElement){const x=document.exitFullscreen||document.webkitExitFullscreen;try{const r=x.call(document);r&&r.catch&&r.catch(()=>{})}catch(_){}}setTimeout(()=>{scrollTo(0,y0);setMode()},60)};
+ gfb.onclick=()=>rd?off():on();gx.onclick=off;addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#viewer').classList.contains('open'))off()},true);
+ ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&rd)off()}));window._gRead=()=>rd}
 /* ---- global thread ---- */
 document.body.insertAdjacentHTML('beforeend','<svg id="thread" aria-hidden="true"><path class="t0"/><path class="t1" pathLength="1" stroke-dasharray="1 1"/><g id="ttk"></g><circle class="tip" r="3.6"/><g class="tav" id="tvT"><use href="#avT" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvK"><use href="#avK" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvP"><use href="#pair" x="-30" y="-40" width="60" height="60"/></g><path class="tsplit" d=""/></svg>');
 const TSEC=['#hero','#route','#palette','#days','#journal','#gallery','#film','#end'];let TH=0,TW=0,TY0=78,TY1=0,tx=y=>0,tTk=[];
