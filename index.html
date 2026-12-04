@@ -437,6 +437,10 @@ body.still .route .rider>use,body.still #thread .tav>use{animation:none!importan
 #gallery.reading{justify-content:center;gap:0}
 #gallery.reading .flip{--pw:min(90vw,calc((100vh - 270px) * .75))}#gallery.reading .flip.spread{--pw:min(44vw,calc((100vh - 250px) * .75))}
 #gallery.reading .gbar{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0}
+/* no horizontal overflow on mobile */
+html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
+.route,#days,#journal,#gallery,footer{overflow-x:clip}
+@media(max-width:520px){#top .r{gap:6px}#mot{width:34px;height:34px;margin-right:0}#mus .t{max-width:50px;overflow:hidden;text-overflow:ellipsis}#brand{padding-left:14px;padding-right:14px}#lang button{padding-left:10px;padding-right:10px}}
 /* global thread */
 #thread{position:fixed;left:0;top:0;width:28px;height:100vh;z-index:40;pointer-events:none;opacity:0;transition:opacity 1s;overflow:visible}
 body.go #thread{opacity:1}#thread .t0{fill:none;stroke:var(--terra);stroke-width:1;stroke-dasharray:2 6;opacity:.45}
