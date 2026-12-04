@@ -419,6 +419,17 @@ body.rg #top,body.rg #tabs,body.rg #thread,body.rg #cur{opacity:0!important;poin
 .endp{display:none;position:absolute;left:0;top:0;width:50%;height:100%;z-index:2;border-radius:8px 2px 2px 8px;background:linear-gradient(90deg,#efe6d8,#e6dccb);color:#4A3223;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;pointer-events:none}
 .flip.spread.first .endp{display:flex}.endp b{font:400 clamp(44px,4.6vw,84px)/1 'Great Vibes','Dancing Script',cursive;color:var(--terra)}
 .endp span{font:600 9.5px var(--sans);letter-spacing:.3em;opacity:.7}.endp svg{width:44%;max-width:220px;opacity:.75}.endp i{font:italic 300 16px var(--serif);opacity:.8}
+/* motion / a11y / polish */
+#mot{pointer-events:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;color:inherit;border:0;cursor:pointer;margin-right:8px}#mot svg{width:14px;height:14px}#mot .pl{display:none}body.still #mot .pa{display:none}body.still #mot .pl{display:block}
+body.still *,body.still *::before,body.still *::after{animation-play-state:paused!important}
+body.still .route .rider>use,body.still #thread .tav>use{animation:none!important}
+:focus-visible{outline:2px solid var(--terra)!important;outline-offset:3px;border-radius:8px}
+.route .rider{filter:drop-shadow(0 0 5px var(--bg,var(--ivory))) drop-shadow(0 0 2px var(--bg,var(--ivory)))}
+.dmap b.cur span{color:color-mix(in srgb,var(--terra) 65%,#fff)}
+.apr{right:4%;bottom:auto;top:36%;width:min(40%,210px)}
+#gate .tap.wait{opacity:.85!important}#gate .tap .bar{display:inline-block;width:70px;height:2px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden;vertical-align:middle;margin-left:4px}#gate .tap .bar b{display:block;height:100%;width:var(--lp,0%);background:#fff;transition:width .3s}
+@media(max-width:860px){.route svg{height:60vh}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* global thread */
 #thread{position:fixed;left:0;top:0;width:28px;height:100vh;z-index:40;pointer-events:none;opacity:0;transition:opacity 1s;overflow:visible}
 body.go #thread{opacity:1}#thread .t0{fill:none;stroke:var(--terra);stroke-width:1;stroke-dasharray:2 6;opacity:.45}
@@ -439,14 +450,14 @@ footer.on h2#endh{clip-path:inset(-25% -6% -25% -6%)}footer h2#endh .ch{opacity:
 <div id="wall"><i class="g"></i><i class="lf a"></i><i class="lf b"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="8" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.3" result="mm"/><feComposite in="d" in2="mm" operator="in"/></filter><path id="pmc" d="M0 0m-65 0a65 65 0 1 1 130 0a65 65 0 1 1-130 0"/></defs></svg>
 <div id="cur"></div>
-<div id="gate"><video src="assets/film/hug.mp4" poster="assets/film/hug.jpg" autoplay muted loop playsinline></video><div class="veil"></div><div class="loc eyebrow">Tràng An · 20.11.2026 · 12:51</div>
+<div id="gate"><video src="assets/film/hug.mp4?v=20261204" poster="assets/film/hug.jpg?v=20261204" autoplay muted loop playsinline></video><div class="veil"></div><div class="loc eyebrow">Tràng An · 20.11.2026 · 12:51</div>
  <div class="card glass"><h1><span style="animation-delay:.1s">Five</span> <span style="animation-delay:.25s">Days,</span><br><span style="animation-delay:.45s">One</span> <span style="animation-delay:.6s">Autumn</span></h1>
  <div class="eyebrow">Field Notes · Hà Nội — Ninh Bình · 18—22.11.2026</div><div class="tap eyebrow"><i></i><span data-tr="tap"></span></div></div></div>
 
 <header id="top">
  <a href="#hero" id="brand" class="glass"><b>Field Notes</b><span class="eyebrow" style="font-size:9px;opacity:.75">N° 01—09</span></a>
  <div class="r">
-  <div id="lang" class="glass"><button data-l="vi" class="on">VI</button><button data-l="en">EN</button></div>
+  <button id="mot" class="glass" aria-label="Motion" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button><div id="lang" class="glass"><button data-l="vi" class="on">VI</button><button data-l="en">EN</button></div>
   <button id="mus" class="glass" aria-label="Music">
    <svg class="key" viewBox="0 0 30 30"><rect x="3" y="6" width="24" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
     <g fill="currentColor"><rect class="k1" x="9" y="6" width="2.6" height="10" rx=".8"/><rect class="k2" x="14.2" y="6" width="2.6" height="10" rx=".8"/><rect class="k3" x="19.4" y="6" width="2.6" height="10" rx=".8"/></g>
@@ -468,8 +479,8 @@ footer.on h2#endh{clip-path:inset(-25% -6% -25% -6%)}footer h2#endh .ch{opacity:
 <audio id="bgm" preload="none"></audio>
 
 <section id="hero">
-  <div class="amb" style="background-image:url(assets/film/trailer.jpg)"></div>
-  <video class="bgv" src="assets/film/trailer.mp4" poster="assets/film/trailer.jpg" autoplay muted loop playsinline></video>
+  <div class="amb" style="background-image:url(assets/film/trailer.jpg?v=20261204)"></div>
+  <video class="bgv" src="assets/film/trailer.mp4?v=20261204" poster="assets/film/trailer.jpg?v=20261204" autoplay muted loop playsinline></video>
   <div class="veil"></div>
   <div class="in">
     <div class="eyebrow" data-tr="hero_eb"></div>
@@ -488,7 +499,7 @@ footer.on h2#endh{clip-path:inset(-25% -6% -25% -6%)}footer h2#endh .ch{opacity:
 </section>
 
 <section id="through"><div class="pin">
-  <video class="bgv" src="assets/film/hoalu.mp4" poster="assets/film/hoalu.jpg" muted loop playsinline preload="none"></video>
+  <video class="bgv" src="assets/film/hoalu.mp4?v=20261204" poster="assets/film/hoalu.jpg?v=20261204" muted loop playsinline preload="none"></video>
   <div class="knock"><span>Hà Nội</span><i>&amp; Ninh Bình</i><small data-tr="north"></small></div>
   <div class="after"><div class="eyebrow" data-tr="th_eb"></div><h2 data-tr="th_h"></h2></div>
 </div></section>
@@ -581,11 +592,11 @@ footer.on h2#endh{clip-path:inset(-25% -6% -25% -6%)}footer h2#endh .ch{opacity:
   <div class="wrap ghead"><h2 class="serif reveal">Gallery</h2>
    <div><div class="eyebrow reveal" style="opacity:.8;margin-bottom:14px" data-tr="g_eb"></div><div class="glass now eyebrow reveal" style="font-size:10px"><span class="bars" style="display:flex;gap:2px;align-items:flex-end;height:10px"></span>♪ <span data-tr="g_now"></span></div></div></div>
   <div class="flip" id="book"><div class="eyebrow hint" data-tr="g_hint"></div></div>
-  <div class="gbar"><button class="glass btn" id="gl">‹</button><div class="pn"><span id="gpn">01</span><small id="gis"></small></div><button class="glass btn" id="gr">›</button></div>
+  <div class="gbar"><button class="glass btn" id="gl" aria-label="Previous page">‹</button><div class="pn"><span id="gpn">01</span><small id="gis"></small></div><button class="glass btn" id="gr" aria-label="Next page">›</button></div>
 </section>
 
 <section id="film"><div class="pin">
-  <div class="clip"><div class="amb" style="background-image:url(assets/film/tamcoc.jpg)"></div><video class="bgv" src="assets/film/tamcoc.mp4" poster="assets/film/tamcoc.jpg" muted loop playsinline preload="none"></video></div>
+  <div class="clip"><div class="amb" style="background-image:url(assets/film/tamcoc.jpg?v=20261204)"></div><video class="bgv" src="assets/film/tamcoc.mp4?v=20261204" poster="assets/film/tamcoc.jpg?v=20261204" muted loop playsinline preload="none"></video></div>
   <div class="in"><div>
     <div class="eyebrow" data-tr="f_eb"></div>
     <h2 style="margin:22px 0 34px">Five Days,<br><em>One Autumn</em></h2>
@@ -728,7 +739,7 @@ let PAGES=[],gi=0,busy=false,SPREAD=false;const book=$('#book');const mqSp=match
 function setMode(){SPREAD=mqSp.matches;book.classList.toggle('spread',SPREAD);if(!book.querySelector('.spine')){const sp=document.createElement('div');sp.className='spine';book.appendChild(sp)}if(PAGES.length&&!busy)setPages()}
 mqSp.addEventListener?mqSp.addEventListener('change',setMode):mqSp.addListener(setMode);
 function pageEl(i){const p=PAGES[i];if(!p)return null;const d=document.createElement('div');d.className='pg';d.dataset.i=i;
- d.innerHTML=`<div class="face">${p.s.endsWith('.mp4')?`<video src="${p.s}" poster="${poster(p.s)}" muted loop playsinline preload="metadata"></video><div class="glass live"><i></i><span>${T('live')}</span></div>`:`<img src="${p.s}" alt="" draggable="false">`}<div class="gloss"></div><div class="shade"></div></div><div class="back">${SPREAD?`<img src="${p.s.endsWith('.mp4')?poster(p.s):p.s}" alt="" draggable="false">`:''}</div>`;
+ d.innerHTML=`<div class="face">${p.s.endsWith('.mp4')?`<video src="${p.s}" poster="${poster(p.s)}" muted loop playsinline preload="metadata"></video><div class="glass live"><i></i><span>${T('live')}</span></div>`:`<img src="${p.s}" alt="Field Notes N° ${p.no} · ${(ITITLE[p.no]||['',''])[LANG=='vi'?0:1]}" draggable="false">`}<div class="gloss"></div><div class="shade"></div></div><div class="back">${SPREAD?`<img src="${p.s.endsWith('.mp4')?poster(p.s):p.s}" alt="" draggable="false">`:''}</div>`;
  const b=d.querySelector('.fsb');if(b){b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();fs(d.querySelector('video'))}}return d}
 function setPages(){$$('#book .pg').forEach(x=>x.remove());const c=pageEl(gi),n=pageEl(gi+1);if(n){n.style.transform='none';book.prepend(n)}if(c){c.classList.add('cur');book.appendChild(c)}
  if(SPREAD){const l=pageEl(gi-1);if(l){l.classList.add('left');l.querySelector('video')?.removeAttribute('src');book.prepend(l)}}
@@ -754,7 +765,7 @@ function endDrag(e){if(!dg)return;const d=dg;dg=null;if(!d.moved){const r=book.g
  if(k>.33||fast){if(d.dir>0){d.el.querySelector('video')?.pause();animTo(d.el,cur,-180,380,()=>{gi++;setPages()})}else animTo(d.el,cur,0,380,()=>{gi--;setPages()})}
  else{if(d.dir>0)animTo(d.el,cur,0,300);else animTo(d.el,cur,-180,300,()=>{d.el.remove();setPages()})}}
 book.addEventListener('pointerup',endDrag);book.addEventListener('pointercancel',e=>{if(dg&&dg.el){const el=dg.el,dir=dg.dir;dg=null;dir>0?setRot(el,0):(el.remove(),setPages())}else dg=null});
-fetch('assets/posts/manifest.json').then(r=>r.json()).then(M=>{MAN=M;
+fetch('assets/posts/manifest.json?v=20261204').then(r=>r.json()).then(M=>{MAN=M;
  const covers=M.map(m=>m.cover);
  PAL.forEach(([n,c,ink],i)=>{const b=document.createElement('button');b.style.setProperty('--c',c);b.style.setProperty('--k',ink);b.style.setProperty('--cx',(-i*137)+'px');b.style.setProperty('--cy',(-i*61)+'px');b.innerHTML=`<span>${n}</span><small>${c}</small>`;
   b.onclick=()=>pick(i);$('#sw').appendChild(b);const im=new Image();im.src=covers[i%covers.length];im.alt=n;$('#palimg').prepend(im)});
@@ -798,9 +809,9 @@ function scrubber(getV,full){const w=document.createElement('div');w.className='
 /* ---------- days ---------- */
 const ph=$('#phone');let phv=null,dcur=-1;
 function renderDays(){const dl=$('#daylist');const L=LANG=='vi'?0:1;
- if(!$$('#phone video').length)DAYS.forEach((d,i)=>{const v=document.createElement('video');v.src=`assets/film/${d.v}.mp4`;v.poster=`assets/film/${d.v}.jpg`;v.muted=true;v.loop=true;v.playsInline=true;v.disablePictureInPicture=true;v.preload='none';v.dataset.i=i;ph.prepend(v)});
+ if(!$$('#phone video').length)DAYS.forEach((d,i)=>{const v=document.createElement('video');v.src=`assets/film/${d.v}.mp4?v=20261204`;v.poster=`assets/film/${d.v}.jpg?v=20261204`;v.muted=true;v.loop=true;v.playsInline=true;v.disablePictureInPicture=true;v.preload='none';v.dataset.i=i;ph.prepend(v)});
  dl.innerHTML='';DAYS.forEach((d,i)=>{const el=document.createElement('article');el.className='day';el.dataset.i=i;
- el.innerHTML=`<div class="no reveal">${d.no}</div><div class="eyebrow reveal">${d.d} · ${d.p}</div><h3 class="reveal">${d.t[L]}</h3><p class="reveal">${d.x[L]}</p><div class="mobvid"><div class="vbox"><video src="assets/film/${d.v}.mp4" poster="assets/film/${d.v}.jpg" muted loop playsinline disablepictureinpicture preload="none"></video></div></div>`;dl.appendChild(el);dio.observe(el)});
+ el.innerHTML=`<div class="no reveal">${d.no}</div><div class="eyebrow reveal">${L?(d.d+' · '+d.p).replace('tối','evening').replace('sáng','morning').replace('ngày cuối','last day'):d.d+' · '+d.p}</div><h3 class="reveal">${d.t[L]}</h3><p class="reveal">${d.x[L]}</p><div class="mobvid"><div class="vbox"><video src="assets/film/${d.v}.mp4?v=20261204" poster="assets/film/${d.v}.jpg?v=20261204" muted loop playsinline disablepictureinpicture preload="none"></video></div></div>`;dl.appendChild(el);dio.observe(el)});
  $$('.mobvid').forEach(m=>{const v=m.querySelector('video');m.querySelector('.vbox').appendChild(scrubber(()=>v,true))});$$('.mobvid .fsb_none').forEach(b=>b.onclick=()=>fs(b.parentElement.querySelector('video')));
  if(dcur>=0)$('#phlbl').textContent='N° '+DAYS[dcur].no+' · '+DAYS[dcur].t[L];watch()}
 let inDays=false;new IntersectionObserver(es=>es.forEach(e=>{inDays=e.isIntersecting&&e.intersectionRatio>0;if(!inDays)setBg(USERBG)}),{rootMargin:'-40% 0px -40% 0px'}).observe($('#days'));
@@ -832,7 +843,7 @@ addEventListener('keydown',e=>{if($('#viewer').classList.contains('open')){if(e.
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(window._fsPlayer&&!document.fullscreenElement&&!document.webkitFullscreenElement){window._fsPlayer=false;if($('#player').classList.contains('open'))$('#player .x').click()}}));
 let resume=false;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const k=b.dataset.play,v=$('#player video');
- v.src=`assets/film/${k}.mp4`;v.poster=`assets/film/${k}.jpg`;$('#player').classList.add('open');document.body.classList.add('lock');
+ v.src=`assets/film/${k}.mp4?v=20261204`;v.poster=`assets/film/${k}.jpg?v=20261204`;$('#player').classList.add('open');document.body.classList.add('lock');
  resume=want&&!bgm.paused;if(resume){fade(0,400).then(()=>bgm.pause())}v.play().catch(()=>{})});
 $('#player .x').onclick=()=>{const v=$('#player video');v.pause();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});$('#player').classList.remove('open');document.body.classList.remove('lock');if(resume&&want)load(target()).then(state)};
 $('#player video').onended=()=>$('#player .x').click();
@@ -851,7 +862,7 @@ const LEGS=[['18.11',['TP.HCM → Hà Nội','Saigon → Hanoi'],['Khôi bay 17:
 const AV=i=>`<i class="av">${(i==0?['avK','avT']:['avK','avT']).map(x=>`<svg viewBox="-18 -18 36 36"><use href="#${x}" x="-18" y="-18" width="36" height="36"/></svg>`).join(i==0?'<em style="font:400 11px var(--sans);opacity:.6;align-self:center">→</em>':'')}</i>`;
 function renderSince(){const d=Math.floor((Date.now()-new Date(2026,10,22).getTime())/864e5);const el=$('#since');if(!el)return;
  el.innerHTML=d<=0?(LANG=='vi'?'Chuyến đi vẫn đang diễn ra.':'The trip is still going.'):(LANG=='vi'?`Đã <b>${d}</b> ngày kể từ chuyến đi.`:`<b>${d}</b> days since the trip.`)}
-function renderLegs(){const L=LANG=='vi'?0:1;$('#legs').innerHTML=LEGS.map((l,i)=>`<li><b>${l[0]}</b><span>${l[1][L]}${AV(i)}<small>${l[2][L]}</small></span></li>`).join('');const V=LANG=='vi';$('#kmA').textContent=V?'~95 KM · XE KHÁCH':'~95 KM · BY COACH';$('#kmF').textContent=V?'18.11 · 17:00 & 23:30 · BAY ĐI':'18.11 · 5 & 11:30 P.M. · OUTBOUND';$('#kmR').textContent=V?'22.11 · 18:30 · BAY VỀ':'22.11 · 6:30 P.M. · FLIGHT HOME';$('#sHN').textContent=V?'21°02′N · THỦ ĐÔ · 18 · 21 · 22.11':'21°02′N · CAPITAL · 18 · 21 · 22.11';$('#sSG').textContent=V?'10°46′N · NHÀ · ĐI & VỀ':'10°46′N · HOME · OUT & BACK'}
+function renderLegs(){const L=LANG=='vi'?0:1;$('#legs').innerHTML=LEGS.map((l,i)=>`<li><b>${l[0]}</b><span>${l[1][L]}${AV(i)}<small>${l[2][L]}</small></span></li>`).join('');const V=LANG=='vi';$('#lHL').textContent=V?'Phố cổ Hoa Lư':'Hoa Lư Old Quarter';$('#kmA').textContent=V?'~95 KM · XE KHÁCH':'~95 KM · BY COACH';$('#kmF').textContent=V?'18.11 · 17:00 & 23:30 · BAY ĐI':'18.11 · 5 & 11:30 P.M. · OUTBOUND';$('#kmR').textContent=V?'22.11 · 18:30 · BAY VỀ':'22.11 · 6:30 P.M. · FLIGHT HOME';$('#sHN').textContent=V?'21°02′N · THỦ ĐÔ · 18 · 21 · 22.11':'21°02′N · CAPITAL · 18 · 21 · 22.11';$('#sSG').textContent=V?'10°46′N · NHÀ · ĐI & VỀ':'10°46′N · HOME · OUT & BACK'}
 const RSEG=[['rA',0,.14],['rB',.17,.32],['rC',.35,.62],['rD',.66,.75],['rE',.83,.96]],RVEH={rA:'vPlane',rB:'vBus',rC:'vBoat',rD:'vBus',rE:'vPlane'},
  RDOT=[['dHN','lHN',.14],['dNB',null,.32],['dHL','lHL',.37],['dTA','lTA',.45],['dHM','lHM',.53],['dTC','lTC',.61]],RLEG=[0,.17,.35,.43,.64,.83],
  RICO=[['iSG',0],['iHN',.13],['stHN',.15],['iHL',.37],['iTA',.45],['iHM',.53],['iTC',.61],['stSG',.96]];
@@ -883,7 +894,7 @@ function routeFx(p){
 /* route: autoplay, infinite */
 {const T=20,HOLD=3.5;let t0=null,vis=false;const sv=$('.route svg');
  new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.05}).observe($('#route'));
- (function rl(ts){requestAnimationFrame(rl);if(!vis)return;if(t0==null)t0=ts;let t=(ts-t0)/1000;
+ window.R0=p=>routeFx(p);(function rl(ts){requestAnimationFrame(rl);if(!vis)return;if(document.body.classList.contains('still')){t0=null;routeFx(1);sv.style.opacity=1;return}if(t0==null)t0=ts;let t=(ts-t0)/1000;
   if(t>T+HOLD){t0=ts;t=0;sv.classList.add('rs');setTimeout(()=>sv.classList.remove('rs'),80)}
   sv.style.opacity=t>T+HOLD-.7?0:1;routeFx(Math.min(1,t/T))})(performance.now())}
 /* ---------- scroll effects ---------- */
@@ -902,7 +913,7 @@ function onScroll(){const y=scrollY,h=innerHeight;vel=y-lastY;lastY=y;
  {const gr=$('#gallery').getBoundingClientRect(),g=gr.top<h*.6&&gr.bottom>h*.4;if(g!==inGal){inGal=g;if(want&&cur>=0&&!$('#player').classList.contains('open'))load(target()).then(state)}}
  let act=TABS[0];TABS.forEach(a=>{const s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<h*.5)act=a});tabOn(act)}
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);
-(function loop(){mqx-=1.1+Math.min(14,Math.abs(vel)*.4);vel*=.9;const w=$('#mq').scrollWidth/3;if(-mqx>w)mqx+=w;$('#mq').style.transform=`translateX(${mqx}px)`;requestAnimationFrame(loop)})();
+(function loop(){if(STILL()||$('#mq').getBoundingClientRect().bottom<-50||$('#mq').getBoundingClientRect().top>innerHeight+50){requestAnimationFrame(loop);return}mqx-=1.1+Math.min(14,Math.abs(vel)*.4);vel*=.9;const w=$('#mq').scrollWidth/3;if(-mqx>w)mqx+=w;$('#mq').style.transform=`translateX(${mqx}px)`;requestAnimationFrame(loop)})();
 const bio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.05});$$('video.bgv').forEach(v=>bio.observe(v));
 /* ================= ART PASS ================= */
 const PLANE_D='M0-9 L3 -2 L11 2 L11 4 L3 2 L2 8 L5 10 L5 11 L0 10 L-5 11 L-5 10 L-2 8 L-3 2 L-11 4 L-11 2 L-3 -2 Z';
@@ -957,23 +968,23 @@ const jIn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targ
  ['pointerdown','wheel','touchstart'].forEach(ev=>sh.addEventListener(ev,stop,{passive:true}));
  sh.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){hov=true;stop()}});sh.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse'){hov=false;hold=performance.now()+1200}});
  $('#shL').addEventListener('click',stop);$('#shR').addEventListener('click',stop);addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))stop()});
- (function f(t){requestAnimationFrame(f);if(!vis||hov||t<hold||$('#viewer').classList.contains('open')||document.hidden)return;
+ (function f(t){requestAnimationFrame(f);if(STILL()){if(acc!=null){acc=null;sh.classList.remove('auto')}return}if(!vis||hov||t<hold||$('#viewer').classList.contains('open')||document.hidden)return;
   const max=sh.scrollWidth-sh.clientWidth;if(max<=4)return;if(endT){if(t>endT){endT=0;acc=0}return}
   if(acc==null){acc=sh.scrollLeft;sh.classList.add('auto')}acc+=.55;
   if(acc>=max){sh.scrollLeft=max;endT=t+3400;setTimeout(()=>{if(endT)sh.scrollTo({left:0,behavior:'smooth'})},1800);return}sh.scrollLeft=acc})(performance.now())})();
 /* ---- gallery ---- */
 book.insertAdjacentHTML('beforeend',`<div class="pmk"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><svg class="reg l" viewBox="-10 -10 20 20"><circle r="6"/><path d="M-10 0H10M0-10V10"/></svg><svg class="reg r" viewBox="-10 -10 20 20"><circle r="6"/><path d="M-10 0H10M0-10V10"/></svg><div class="slug"><span>FIELD NOTES — PRESS PROOF</span><span id="pslug">P.01</span></div><div class="cbar">${PAL.map(p=>`<i style="background:${p[1]}"></i>`).join('')}</div></div>
-<div class="endp"><span>FIELD NOTES · VOL. 01</span><b>Field Notes</b><svg viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M10 50Q60 0 100 30T190 12" stroke-dasharray="2 4"/><circle cx="10" cy="50" r="3" fill="currentColor"/><circle cx="190" cy="12" r="3" fill="currentColor"/></svg><i>Hà Nội · Ninh Bình</i><span>18 — 22.11.2026 · 71 TRANG</span></div><div class="apr"><svg class="pm" viewBox="-112 -52 224 104"><g filter="url(#ink)"><rect x="-106" y="-46" width="212" height="92" rx="10" class="o"/><rect x="-97" y="-37" width="194" height="74" rx="6" class="o d"/><text class="s" y="-19">FIELD NOTES · PRESS 2026</text><text class="a" y="13">APPROVED</text><text class="s" y="31" id="aprs"></text></g></svg></div>`);
+<div class="endp"><span>FIELD NOTES · VOL. 01</span><b>Field Notes</b><svg viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M10 50Q60 0 100 30T190 12" stroke-dasharray="2 4"/><circle cx="10" cy="50" r="3" fill="currentColor"/><circle cx="190" cy="12" r="3" fill="currentColor"/></svg><i>Hà Nội · Ninh Bình</i><span id="endpn">18 — 22.11.2026</span></div><div class="apr"><svg class="pm" viewBox="-112 -52 224 104"><g filter="url(#ink)"><rect x="-106" y="-46" width="212" height="92" rx="10" class="o"/><rect x="-97" y="-37" width="194" height="74" rx="6" class="o d"/><text class="s" y="-19">FIELD NOTES · PRESS 2026</text><text class="a" y="13">APPROVED</text><text class="s" y="31" id="aprs"></text></g></svg></div>`);
 const gbarEl=document.createElement('div');gbarEl.className='gauto';gbarEl.innerHTML='<i></i>';$('.gbar').before(gbarEl);
 let lastGi=-1,gEl=0;
-{const _sP=setPages;setPages=function(){_sP();book.classList.toggle('first',gi==0);if(!PAGES[gi])return;gEl=0;$('#pslug').textContent='P.'+String(gi+1).padStart(2,'0')+' / '+PAGES.length;
+{const _sP=setPages;setPages=function(){_sP();book.classList.toggle('first',gi==0);{const e=$('#endpn');if(e)e.textContent='18 — 22.11.2026 · '+PAGES.length+(LANG=='vi'?' TRANG':' PAGES')}if(!PAGES[gi])return;gEl=0;$('#pslug').textContent='P.'+String(gi+1).padStart(2,'0')+' / '+PAGES.length;
  const apr=$('#book .apr'),cover=PAGES.findIndex(q=>q.no==PAGES[gi].no)===gi;apr.classList.remove('on');
  if(cover){$('#aprs').textContent=`ISSUE ${String(PAGES[gi].no).padStart(2,'0')} OF 09 · ${JD[PAGES[gi].no]||''}`;void apr.offsetWidth;apr.classList.add('on')}
  if(gi!==lastGi){const m=$('#book .pg.cur .face img, #book .pg.cur .face video');m&&m.classList.add('dev')}lastGi=gi}}
 (function(){let vis=false,lt=performance.now();const T=6500,bi=gbarEl.firstChild;new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.35}).observe(book);
  const poke=()=>{gEl=-7000};book.addEventListener('pointerdown',poke);$('#gl').addEventListener('click',poke);$('#gr').addEventListener('click',poke);
  (function f(t){requestAnimationFrame(f);const dt=Math.min(100,t-lt);lt=t;book.classList.toggle('busy',busy||!!(dg&&dg.el));
-  if(!vis||busy||dg||!PAGES.length||(window._gRead&&window._gRead())||$('#viewer').classList.contains('open')||$('#player').classList.contains('open')||document.hidden)return;
+  if(STILL()){bi.style.width='0%';return}if(!vis||busy||dg||!PAGES.length||(window._gRead&&window._gRead())||$('#viewer').classList.contains('open')||$('#player').classList.contains('open')||document.hidden)return;
   gEl+=dt;bi.style.width=Math.max(0,gEl/T*100)+'%';if(gEl<T)return;gEl=0;
   if(gi>=PAGES.length-1){book.classList.add('rw');setTimeout(()=>{gi=0;setPages();book.classList.remove('rw')},520)}else turn(1)})(lt)})();
 /* ---- gallery reading mode (one zoom button, whole book) ---- */
@@ -986,6 +997,17 @@ let lastGi=-1,gEl=0;
   if(document.fullscreenElement||document.webkitFullscreenElement){const x=document.exitFullscreen||document.webkitExitFullscreen;try{const r=x.call(document);r&&r.catch&&r.catch(()=>{})}catch(_){}}setTimeout(()=>{scrollTo(0,y0);setMode()},60)};
  gfb.onclick=()=>rd?off():on();gx.onclick=off;addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#viewer').classList.contains('open'))off()},true);
  ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&rd)off()}));window._gRead=()=>rd}
+/* ---- motion toggle (honours prefers-reduced-motion) ---- */
+function STILL(){return document.body.classList.contains('still')}
+{let st=matchMedia('(prefers-reduced-motion: reduce)').matches;try{const v=localStorage.getItem('fn_still');if(v!=null)st=v=='1'}catch(_){}
+ const ap=v=>{document.body.classList.toggle('still',v);$('#mot').setAttribute('aria-pressed',v);$('#mot').setAttribute('aria-label',LANG=='vi'?(v?'Bật chuyển động':'Tạm dừng chuyển động'):(v?'Resume motion':'Pause motion'));$('#mot').title=$('#mot').getAttribute('aria-label');if(v&&window.R0)R0(1)};
+ ap(st);$('#mot').onclick=()=>{const v=!STILL();try{localStorage.setItem('fn_still',v?'1':'0')}catch(_){}ap(v)}}
+/* ---- gate loader ---- */
+{const g=$('#gate'),hv=g&&g.querySelector('video'),tp=g&&g.querySelector('.tap');if(g&&hv&&tp){const sp=tp.querySelector('span');tp.classList.add('wait');const keep=sp.innerHTML;
+ sp.innerHTML=(LANG=='vi'?'Đang tải':'Loading')+' <span class="bar"><b></b></span>';let done=false;
+ const fin=()=>{if(done)return;done=true;tp.classList.remove('wait');sp.innerHTML=T('tap')};
+ const pr=()=>{try{const d=hv.duration||0,b=hv.buffered.length?hv.buffered.end(hv.buffered.length-1):0;tp.style.setProperty('--lp',(d?Math.min(100,b/d*100):10)+'%')}catch(_){}};
+ hv.addEventListener('progress',pr);hv.addEventListener('canplaythrough',fin);if(hv.readyState>=4)fin();setTimeout(fin,6000)}}
 /* ---- global thread ---- */
 document.body.insertAdjacentHTML('beforeend','<svg id="thread" aria-hidden="true"><path class="t0"/><path class="t1" pathLength="1" stroke-dasharray="1 1"/><g id="ttk"></g><circle class="tip" r="3.6"/><g class="tav" id="tvT"><use href="#avT" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvK"><use href="#avK" x="-18" y="-18" width="36" height="36"/></g><g class="tav" id="tvP"><use href="#pair" x="-30" y="-40" width="60" height="60"/></g><path class="tsplit" d=""/></svg>');
 const TSEC=['#hero','#route','#palette','#days','#journal','#gallery','#film','#end'];let TH=0,TW=0,TY0=78,TY1=0,tx=y=>0,tTk=[];
