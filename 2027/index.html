@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src blob:; style-src 'self' 'unsafe-inline'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6d6d6">
+<title>Một món quà nhỏ</title>
+<meta property="og:title" content="Một món quà nhỏ">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="glass" aria-hidden="true"></canvas>
+<canvas id="dust" aria-hidden="true"></canvas>
+<audio id="voice" preload="auto" playsinline></audio>
+
+<main id="lock" class="screen">
+  <h1>Có một món quà<br>đang chờ em</h1>
+  <p class="sub">Nhập sáu số để mở nhé</p>
+  <label id="cells">
+    <input id="code" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Sáu số" maxlength="12">
+    <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+  </label>
+  <div id="work" hidden><i></i></div>
+  <p id="msg" role="status"></p>
+</main>
+
+<section id="cardScreen" class="screen" hidden>
+  <img id="fallback" alt="" hidden>
+  <div id="card" tabindex="0" role="button" aria-label="Mở thiệp"></div>
+  <div class="bar">
+    <p id="cardHint">Kéo để mở</p>
+    <button id="autoBtn" class="ghost">tự mở</button>
+  </div>
+  <button id="onward" class="pill" hidden>Xem tiếp</button>
+</section>
+
+<section id="strip" class="screen" hidden>
+  <div id="scroller"><div id="track"><svg id="thread" aria-hidden="true"><path/></svg></div></div>
+  <button id="tap" hidden>Chạm để bật tiếng</button>
+</section>
+
+<section id="player" class="screen" hidden>
+  <div id="stage">
+    <video id="film" playsinline webkit-playsinline preload="auto"></video>
+    <div id="poster">
+      <img id="posterImg" alt="">
+      <div id="loading"><i class="ring"></i><p id="loadText">Phim đang tải, em đợi một chút nhé.</p><button id="retry" class="paperbtn" hidden>Thử lại</button></div>
+      <button id="play" class="paperbtn" hidden>Xem phim</button>
+    </div>
+    <div id="end" hidden><p id="closing"></p><button id="replay" class="paperbtn">Xem lại</button></div>
+    <div id="controls" hidden>
+      <button id="toggle" aria-label="Tạm dừng"></button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua phim">
+      <button id="mute" aria-label="Tắt tiếng"></button>
+      <button id="full" aria-label="Toàn màn hình"></button>
+    </div>
+  </div>
+</section>
+<script src="glass.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
