@@ -12,11 +12,14 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="game.css">
 </head>
 <body>
 <canvas id="glass" aria-hidden="true"></canvas>
 <canvas id="dust" aria-hidden="true"></canvas>
 <audio id="voice" preload="auto" playsinline></audio>
+
+<section id="game" class="screen" hidden></section>
 
 <main id="lock" class="screen">
   <h1>Có một món quà<br>đang chờ em</h1>
@@ -69,6 +72,7 @@
   </div>
 </section>
 <script src="glass.js"></script>
+<script src="game.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

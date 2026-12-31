@@ -156,7 +156,7 @@ $("voxRetry").onclick = loadVox;
 
 /* ---------- lock ---------- */
 const input = $("code"), cells = [...document.querySelectorAll(".cell")];
-let busy = false;
+let busy = false, gift;
 function paint() {
   const v = input.value;
   cells.forEach((c, i) => { c.textContent = v[i] || ""; c.classList.toggle("cur", i === Math.min(v.length, 5)); });
@@ -188,8 +188,30 @@ input.addEventListener("input", async () => {
   input.value = ""; input.readOnly = false; busy = false; paint(); input.focus();
 });
 paint();
-input.focus();
-(async () => { try { manifest ||= await (await get("data/manifest.json", { cache: "no-store" })).json(); if (manifest.link && !new URLSearchParams(location.hash.slice(1)).get("k")) { $("lock").innerHTML = '<p id="empty">Trang này không có gì ở đây.</p>'; } } catch {} })();
+(async () => {
+  const k = new URLSearchParams(location.hash.slice(1)).get("k");
+  try { manifest ||= await retry(async () => (await get("data/manifest.json", { cache: "no-store" })).json(), 3); } catch { input.focus(); return; }
+  if (manifest.link && !k) { $("lock").innerHTML = '<p id="empty">Trang này không có gì ở đây.</p>'; return; }
+  if (!manifest.game || !window.crypto?.subtle) { input.focus(); return; }
+  /* trò chơi: mở bằng mã trong link, thắng thì có mật khẩu để giải mã phần quà */
+  try {
+    const b = await crypto.subtle.importKey("raw", enc("game\n" + k), "PBKDF2", false, ["deriveKey"]);
+    const gk = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: hex(manifest.salt), iterations: 20000 }, b, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const pack = async (i, name) => {
+      const q = manifest.game[i], buf = await fetchPart(q), p = await crypto.subtle.decrypt({ name: "AES-GCM", iv: hex(q.n), additionalData: enc("game:" + name) }, gk, buf);
+      const n = new DataView(p).getUint32(0), idx = JSON.parse(new TextDecoder().decode(new Uint8Array(p, 4, n))), urls = {}, raw = {};
+      let at = 4 + n;
+      for (const f of idx.files) { const u = new Uint8Array(p, at, f.size); if (f.name === "music.m4a") raw.music = u.slice().buffer; else urls[f.name.replace(/\.\w+$/, "")] = URL.createObjectURL(new Blob([u], { type: f.type })); at += f.size; }
+      return { game: idx.game, urls, raw };
+    };
+    show("game"); $("glass").style.visibility = "hidden"; dust.hide(true);
+    await window.startGame({
+      first: () => pack(0, "a"), second: () => pack(1, "b"),
+      async tryCode(code) { const d = await unlock(code); if (d) { gift = d; loadVox(); } return !!d; },
+      done() { $("glass").style.visibility = ""; dust.hide(false); startCard(gift); }
+    });
+  } catch (e) { console.warn(e); $("glass").style.visibility = ""; dust.hide(false); show("lock"); input.focus(); }
+})();
 
 /* ---------- card: tấm kính lỏng ---------- */
 const SF = '-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif';
