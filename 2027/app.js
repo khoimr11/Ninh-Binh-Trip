@@ -67,10 +67,10 @@ const fetchPart = part => retry(async () => {
   return b;
 });
 
-async function unlock(code) {
+async function unlock(code, extra) {
   manifest ||= await retry(async () => (await get("data/manifest.json", { cache: "no-store" })).json(), 3);
   const link = manifest.link ? new URLSearchParams(location.hash.slice(1)).get("k") || "" : "";
-  const base = await crypto.subtle.importKey("raw", enc(code + (link ? "\n" + link : "")), "PBKDF2", false, ["deriveKey"]);
+  const base = await crypto.subtle.importKey("raw", enc(code + (link ? "\n" + link : "") + (extra ? "\n" + extra : "")), "PBKDF2", false, ["deriveKey"]);
   const headBuf = fetchPart(manifest.head);
   headBuf.catch(() => {});
   key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: hex(manifest.salt), iterations: manifest.iter },
@@ -207,7 +207,8 @@ paint();
     show("game"); $("glass").style.visibility = "hidden"; dust.hide(true);
     await window.startGame({
       first: () => pack(0, "a"), second: () => pack(1, "b"),
-      async tryCode(code) { const d = await unlock(code); if (d) { gift = d; loadVox(); } return !!d; },
+      gate: manifest.gate,
+      async tryCode(code, vals) { const d = await unlock(code, manifest.gate ? await chot.key(manifest.gate, vals) : ""); if (d) { gift = d; loadVox(); } return !!d; },
       done() { $("glass").style.visibility = ""; dust.hide(false); startCard(gift); }
     });
   } catch (e) { console.warn(e); $("glass").style.visibility = ""; dust.hide(false); show("lock"); input.focus(); }

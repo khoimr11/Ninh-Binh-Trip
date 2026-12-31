@@ -154,7 +154,7 @@ async function tease() {
   const paint = () => S.a.forEach((s, k) => { s.textContent = inp.value[k] || ""; s.classList.toggle("cur", document.activeElement === inp && k === inp.value.length); }); inp.onfocus = inp.onblur = paint;
   return new Promise(done => {
     again.onclick = async () => { snd.tap(); await new Promise(res => fx.wipe(() => { lay.replaceChildren(); video("idle" + (save.get().p || "")).then(res); })); done("again"); };
-    inp.oninput = async () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 6); paint(); if (inp.value.length < 6) return; inp.readOnly = true; snd.tap(); let ok = null; try { ok = await io.tryCode(inp.value); } catch {}
+    inp.oninput = async () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 6); paint(); if (inp.value.length < 6) return; inp.readOnly = true; snd.tap(); let ok = null; if (io.gate) { await wait(300); ok = inp.value === G.code; } else try { ok = await io.tryCode(inp.value); } catch {}
       if (ok) { inp.blur(); done("code"); return; } snd.bad(); msg.textContent = ok === null ? G.net : G.badcode; lb.classList.remove("bad"); void lb.offsetWidth; lb.classList.add("bad"); inp.value = ""; inp.readOnly = false; paint(); };
   });
 }
@@ -170,8 +170,24 @@ async function finale() {
       if (busy || put.includes(k)) return; put.push(k); snd.key(put.length * 2); paint(); if (put.length < 3) return; busy = true; await wait(260);
       if (put.map(x => G.tiles[x]).join("") !== G.code) { snd.bad(); w.classList.remove("bad"); void w.offsetWidth; w.classList.add("bad"); await wait(520); put = []; paint(); busy = false; if (++fails >= 3) { fails = 0; done("quit"); } return; }
       snd.good(); fx.burst(...mid(w), 90, 520); box.querySelector("h3").textContent = G.done;
+      if (io.gate) { await wait(1100); return done("code"); }
       for (;;) { let ok = null; try { [ok] = await Promise.all([io.tryCode(G.code), wait(900)]); } catch {} if (ok) return done("code"); box.querySelector("h3").textContent = G.net; await click(box); }
     });
+  });
+}
+
+async function gate() {
+  await new Promise(res => fx.wipe(() => { found.remove(); lay.replaceChildren(); video("idle3").then(res); }));
+  const box = el("div", "lay"), bd = el("form", "moonB gate"), g = el("div", "gg"), msg = el("p", "hint", esc(G.gateSub)), go = el("button", "go", esc(G.gateGo)), I = {}; msg.setAttribute("role", "status"); go.type = "submit"; bd.autocomplete = "off"; bd.noValidate = true;
+  bd.append(el("h3", "", esc(G.gate)), g);
+  io.gate.forEach((k, n) => { const dig = chot.F[k][1], l = el("label", dig ? "" : "wide", `<span>${esc(k === "q" ? G.gateQ : chot.F[k][0])}</span>`), i = el("input"); i.type = "text"; if (dig) { i.inputMode = "numeric"; i.maxLength = 4; } i.autocomplete = "off"; i.setAttribute("autocapitalize", "off"); i.spellcheck = false; i.enterKeyHint = n === io.gate.length - 1 ? "go" : "next"; l.append(i); g.append(l); I[k] = i;
+    i.oninput = () => { if (!dig) return; i.value = chot.clean(k, i.value); if (i.value.length === 4) I[io.gate[n + 1]]?.focus(); }; });
+  bd.append(go); box.append(bd, msg); lay.replaceChildren(box); let miss = 0;
+  return new Promise(done => bd.onsubmit = async e => {
+    e.preventDefault(); if (go.disabled) return; const lack = io.gate.find(k => { const c = chot.clean(k, I[k].value); return chot.F[k][1] ? c.length < 4 : !c; }); if (lack) { I[lack].focus(); return; }
+    go.disabled = true; document.activeElement?.blur(); snd.tap(); msg.textContent = G.gateWait; await wait(80); let ok = null; try { ok = await io.tryCode(G.code, Object.fromEntries(io.gate.map(k => [k, I[k].value]))); } catch {}
+    if (ok) { snd.good(); fx.burst(...mid(go), 90, 520); await wait(500); return done(); }
+    snd.bad(); g.classList.remove("bad"); void g.offsetWidth; g.classList.add("bad"); msg.textContent = ok === null ? G.net : G.gateBad; if (ok === false) await wait(Math.min(30000, 1000 * 2 ** miss++)); go.disabled = false;
   });
 }
 
@@ -197,5 +213,6 @@ else await new Promise(res => fx.wipe(() => { lay.replaceChildren(); video("idle
 road.show(false);
 let code = false;
 while (!code) { const r = pi < 3 ? await puzzle(pi) : await finale(); if (r === "ok") pi++; else if (r === "code") code = true; else if (await tease() === "code") code = true; }
+if (io.gate) await gate();
 await openBox(); io.done(); setTimeout(() => { snd.stop(.1); vids.forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); }); Object.values(U).forEach(u => URL.revokeObjectURL(u)); root.innerHTML = ""; }, 1500);
 };
