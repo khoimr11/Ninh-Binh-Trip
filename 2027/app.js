@@ -67,10 +67,10 @@ const fetchPart = part => retry(async () => {
   return b;
 });
 
-async function unlock(code, extra) {
+async function unlock(code) {
   manifest ||= await retry(async () => (await get("data/manifest.json", { cache: "no-store" })).json(), 3);
   const link = manifest.link ? new URLSearchParams(location.hash.slice(1)).get("k") || "" : "";
-  const base = await crypto.subtle.importKey("raw", enc(code + (link ? "\n" + link : "") + (extra ? "\n" + extra : "")), "PBKDF2", false, ["deriveKey"]);
+  const base = await crypto.subtle.importKey("raw", enc(code + (link ? "\n" + link : "") + (gateKey ? "\n" + gateKey : "")), "PBKDF2", false, ["deriveKey"]);
   const headBuf = fetchPart(manifest.head);
   headBuf.catch(() => {});
   key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: hex(manifest.salt), iterations: manifest.iter },
@@ -157,6 +157,7 @@ $("voxRetry").onclick = loadVox;
 /* ---------- lock ---------- */
 const input = $("code"), cells = [...document.querySelectorAll(".cell")];
 let busy = false, gift;
+var gateKey = "";
 function paint() {
   const v = input.value;
   cells.forEach((c, i) => { c.textContent = v[i] || ""; c.classList.toggle("cur", i === Math.min(v.length, 5)); });
@@ -195,20 +196,28 @@ paint();
   if (!manifest.game || !window.crypto?.subtle) { input.focus(); return; }
   /* trò chơi: mở bằng mã trong link, thắng thì có mật khẩu để giải mã phần quà */
   try {
-    const b = await crypto.subtle.importKey("raw", enc("game\n" + k), "PBKDF2", false, ["deriveKey"]);
-    const gk = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: hex(manifest.salt), iterations: 20000 }, b, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    let gk;
+    const setKey = async x => { const b = await crypto.subtle.importKey("raw", enc("game\n" + k + (x ? "\n" + x : "")), "PBKDF2", false, ["deriveKey"]);
+    gk = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: hex(manifest.salt), iterations: 20000 }, b, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); };
     const pack = async (i, name) => {
-      const q = manifest.game[i], buf = await fetchPart(q), p = await crypto.subtle.decrypt({ name: "AES-GCM", iv: hex(q.n), additionalData: enc("game:" + name) }, gk, buf);
+      const q = manifest.game[i], buf = i === 0 && head ? head[1] : await fetchPart(q), p = await crypto.subtle.decrypt({ name: "AES-GCM", iv: hex(q.n), additionalData: enc("game:" + name) }, gk, buf);
       const n = new DataView(p).getUint32(0), idx = JSON.parse(new TextDecoder().decode(new Uint8Array(p, 4, n))), urls = {}, raw = {};
       let at = 4 + n;
       for (const f of idx.files) { const u = new Uint8Array(p, at, f.size); if (f.name === "music.m4a") raw.music = u.slice().buffer; else urls[f.name.replace(/\.\w+$/, "")] = URL.createObjectURL(new Blob([u], { type: f.type })); at += f.size; }
       return { game: idx.game, urls, raw };
     };
     show("game"); $("glass").style.visibility = "hidden"; dust.hide(true);
+    let head;
+    if (manifest.gate) {
+      const part = async () => { const q = manifest.game[0]; return head ||= [q, await fetchPart(q)]; }; part().catch(() => {});
+      const test = async x => { await setKey(x); const [q, buf] = await part(); try { await crypto.subtle.decrypt({ name: "AES-GCM", iv: hex(q.n), additionalData: enc("game:a") }, gk, buf); return true; } catch { return false; } };
+      let x = ""; try { x = sessionStorage.getItem("g27k") || ""; } catch {}
+      if (!x || !(await test(x))) x = await chot.ask($("game"), test);
+      gateKey = x; try { sessionStorage.setItem("g27k", x); } catch {}
+    } else await setKey("");
     await window.startGame({
       first: () => pack(0, "a"), second: () => pack(1, "b"),
-      gate: manifest.gate,
-      async tryCode(code, vals) { const d = await unlock(code, manifest.gate ? await chot.key(manifest.gate, vals) : ""); if (d) { gift = d; loadVox(); } return !!d; },
+      async tryCode(code) { const d = await unlock(code); if (d) { gift = d; loadVox(); } return !!d; },
       done() { $("glass").style.visibility = ""; dust.hide(false); startCard(gift); }
     });
   } catch (e) { console.warn(e); $("glass").style.visibility = ""; dust.hide(false); show("lock"); input.focus(); }
