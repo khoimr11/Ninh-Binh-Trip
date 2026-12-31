@@ -113,6 +113,47 @@ async function loadFilm() {
   filmBusy = false;
 }
 
+/* ---------- vox: lá thư dạng video, tải trước phim ---------- */
+const vox = $("voxv"), vparts = [];
+let voxReady = false, voxBusy = false, voxWant = false, voxDone = false;
+async function loadVox() {
+  if (!manifest.vox) return loadFilm();
+  if (voxBusy || voxReady) return;
+  voxBusy = true; $("voxRetry").hidden = true; $("voxText").textContent = "Lá thư đang tới, em đợi một chút nhé.";
+  const total = manifest.vox.length;
+  try {
+    for (let i = vparts.length; i < total; i++) vparts.push(new Blob([await open(manifest.vox[i], await fetchPart(manifest.vox[i]), `vox:${i}/${total}`)]));
+    vox.src = URL.createObjectURL(new Blob(vparts, { type: "video/mp4" }));
+    voxReady = true; $("voxLoad").hidden = true;
+    if (voxWant) playVox();
+    loadFilm();
+  } catch {
+    $("voxText").textContent = "Mạng hơi yếu, chưa tải xong."; $("voxRetry").hidden = false;
+  }
+  voxBusy = false;
+}
+function playVox() { vox.muted = false; vox.play().then(() => { $("voxTap").hidden = true; }, () => { $("voxTap").hidden = false; }); }
+for (const e of ["pointerup", "touchend", "click"]) addEventListener(e, () => {   /* mở khoá tiếng bằng lần chạm sớm nhất */
+  if (!voxReady || voxWant || vox.dataset.ok) return;
+  vox.dataset.ok = 1; vox.muted = true;
+  vox.play().then(() => { if (!voxWant) { vox.pause(); vox.currentTime = 0; } vox.muted = false; }).catch(() => { delete vox.dataset.ok; });
+}, { passive: true });
+function startVox(data) {
+  const im = data.urls[data.config.frames.at(-1).image]; if (im) $("posterImg").src = im;
+  voxWant = true; show("voxScreen"); dust.hide(true);
+  if (voxReady) { vox.currentTime = 0; playVox(); }
+}
+function endVox() {
+  if (voxDone) return;
+  voxDone = true; vox.pause(); show("player");
+  setTimeout(() => { URL.revokeObjectURL(vox.src); vox.removeAttribute("src"); vox.load(); vparts.length = 0; }, 1200);
+}
+vox.onended = endVox;
+vox.ontimeupdate = () => { if (vox.duration) $("voxBar").style.transform = `scaleX(${vox.currentTime / vox.duration})`; };
+vox.onclick = () => { if (!voxReady) return; if (vox.paused) playVox(); else { vox.pause(); $("voxTap").hidden = false; } };
+$("voxTap").onclick = playVox;
+$("voxRetry").onclick = loadVox;
+
 /* ---------- lock ---------- */
 const input = $("code"), cells = [...document.querySelectorAll(".cell")];
 let busy = false;
@@ -136,7 +177,7 @@ input.addEventListener("input", async () => {
     input.blur();
     dust.burst($("cells").getBoundingClientRect());
     $("cells").classList.add("gone");
-    loadFilm();
+    loadVox();
     await sleep(calm ? 100 : 1100);
     startCard(data);
     return;
@@ -213,7 +254,7 @@ function startCard(data) {
   function next() {
     if (left) return;
     left = true; clearTimeout(idle); removeEventListener("resize", paint);
-    startStrip(data);
+    if (manifest.vox) startVox(data); else startStrip(data);
     setTimeout(() => { glass.want = 0; $("glass").hidden = true; }, 900);
   }
   const auto = ms => { if (done) return; clearTimeout(idle); tween(1, ms * (1 - p) + 300, opened); };
